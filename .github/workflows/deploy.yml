@@ -28,14 +28,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Bağımlılıkları kur
+      - name: Pages yapilandir
+        uses: actions/configure-pages@v5
+      - name: Bagimliliklari kur
         run: npm ci
-      - name: Üretim derlemesi
+      - name: Uretim derlemesi
         run: npm run build
-      - name: Pages artifact yükle
+      - name: Pages artifact yukle
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - name: Pages'e yayınla
+      - name: Pages yayinla
         id: deployment
         uses: actions/deploy-pages@v4
