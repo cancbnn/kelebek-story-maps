@@ -5452,11 +5452,11 @@ function SceneWheelControls({
       resetTimer = window.setTimeout(() => {
         accum = 0;
       }, 220);
-      if (Math.abs(accum) >= 36) {
+      if (Math.abs(accum) >= 70) {
         if (accum > 0) nextRef.current?.();
         else prevRef.current?.();
         accum = 0;
-        cooldownUntil = now + 320;
+        cooldownUntil = now + 520;
       }
     };
     const onDblClick = () => {
@@ -5557,6 +5557,7 @@ function CameraFollower({
 }) {
   const initialized = useRef(false);
   const introTimer = useRef(0);
+  const entryProgressRef = useRef(0);
   const currentArmDistRef = useRef(CAMERA_CFG.introDistance);
   const desiredArmDistRef = useRef(CAMERA_CFG.introDistance);
   const worldPos = useRef(new Vector3());
@@ -5605,27 +5606,29 @@ function CameraFollower({
     if (resetRequestedRef.current) {
       resetRequestedRef.current = false;
       desiredArmDistRef.current = speciesTargetDist;
-      currentArmDistRef.current = speciesTargetDist;
+      currentArmDistRef.current = speciesTargetDist + 0.62;
+      entryProgressRef.current = 0;
       controls.target.copy(focusPos.current);
       camera.position.set(
-        focusPos.current.x + speciesTargetDist * 0.56,
-        focusPos.current.y + CAMERA_CFG.initialHeight * 0.9,
-        focusPos.current.z + speciesTargetDist * 0.82,
+        focusPos.current.x + (speciesTargetDist + 0.62) * 0.56,
+        focusPos.current.y + CAMERA_CFG.initialHeight * 0.9 + 0.30,
+        focusPos.current.z + (speciesTargetDist + 0.62) * 0.82,
       );
-      introTimer.current = 1.05;
+      introTimer.current = 1.45;
     }
 
     if (!initialized.current) {
       controls.target.copy(focusPos.current);
       camera.position.set(
-        focusPos.current.x + speciesTargetDist * 0.56,
-        focusPos.current.y + CAMERA_CFG.initialHeight * 0.95,
-        focusPos.current.z + speciesTargetDist * 0.82,
+        focusPos.current.x + (speciesTargetDist + 0.62) * 0.56,
+        focusPos.current.y + CAMERA_CFG.initialHeight * 0.95 + 0.30,
+        focusPos.current.z + (speciesTargetDist + 0.62) * 0.82,
       );
       desiredArmDistRef.current = speciesTargetDist;
-      currentArmDistRef.current = speciesTargetDist;
+      currentArmDistRef.current = speciesTargetDist + 0.62;
+      entryProgressRef.current = 0;
       initialized.current = true;
-      introTimer.current = 1.05;
+      introTimer.current = 1.45;
     } else if (enabled) {
       shift.current
         .subVectors(focusPos.current, controls.target)
@@ -5658,7 +5661,12 @@ function CameraFollower({
     const rawLen = offset.current.length();
     if (rawLen > 1e-4) dir.current.copy(offset.current).divideScalar(rawLen);
     else dir.current.set(0.52, 0.3, 0.8).normalize();
-    const targetArm = speciesTargetDist;
+    // Sinematik giriş süzülmesi (1.45s cubic ease-out)
+    entryProgressRef.current = Math.min(1, entryProgressRef.current + delta / 1.45);
+    const entryEase = 1 - Math.pow(1 - entryProgressRef.current, 3);
+    const entryDistOffset = (1 - entryEase) * 0.62;
+    const entryHeightOffset = (1 - entryEase) * 0.30;
+    const targetArm = speciesTargetDist + entryDistOffset;
     desiredArmDistRef.current = targetArm;
     let allowed = evaluateCameraArm(
       dir.current,
@@ -5715,6 +5723,7 @@ function CameraFollower({
       1 - Math.exp(-CAMERA_CFG.armReleaseSharpness * delta));
     currentArmDistRef.current = Math.min(smoothed, Math.max(0.08, allowed - 0.005));
     camera.position.copy(controls.target).addScaledVector(dir.current, currentArmDistRef.current);
+    camera.position.y += entryHeightOffset;
     camera.lookAt(controls.target);
   });
 
@@ -7295,10 +7304,11 @@ export function HabitatScene({
             makeDefault
             target={[0, 0.45, 0]}
             enableDamping
-            dampingFactor={0.07}
+            dampingFactor={0.09}
             enablePan={false}
             enableZoom={!cameraFollowEnabled}
-            rotateSpeed={0.62}
+            rotateSpeed={0.44}
+            zoomSpeed={0.65}
             minDistance={CAMERA_CFG.minDistance}
             maxDistance={CAMERA_CFG.maxDistance}
             minPolarAngle={CAMERA_CFG.minPolarAngle}
@@ -7506,14 +7516,6 @@ export function HabitatScene({
             </>
           )}
         </div>
-      </div>
-      <div className="scene-caption">
-        <span className="scene-caption-pill">
-          {tur.ad} · ~{tur.aciklikCm.toFixed(1)} cm
-        </span>
-        <span className="scene-caption-hint">
-          Sürükle · Kaydır: tür değiştir · Dokun
-        </span>
       </div>
       <noscript>3B sahne için JavaScript etkin olmalıdır.</noscript>
     </div>

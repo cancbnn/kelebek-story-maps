@@ -626,21 +626,23 @@ function EarthSceneContent({
   userZoomTargetRef,
   directTargetRef,
   dragRotationRef,
+  dragTargetQuatRef,
+  effectiveHRef,
   markerButtonsRef,
   activeStop,
   manifest,
   calloutRef,
-  altitudeRef,
 }: {
   scrollProgressRef: { current: number };
   userZoomTargetRef: { current: number };
   directTargetRef: { current: number | null };
   dragRotationRef: { current: Quaternion };
+  dragTargetQuatRef: { current: Quaternion };
+  effectiveHRef: { current: number };
   markerButtonsRef: { current: Array<HTMLButtonElement | null> };
   activeStop: number;
   manifest: PatchManifest | null;
   calloutRef: { current: HTMLDivElement | null };
-  altitudeRef: { current: HTMLSpanElement | null };
 }) {
   const { camera } = useThree();
   const earthGroupRef = useRef<Group>(null);
@@ -694,11 +696,11 @@ function EarthSceneContent({
       smoothedProgressRef.current = targetProgress;
       initializedProgressRef.current = true;
     } else {
-      // Daha yavaş, pürüzsüz ve sinematik yaklaşım ataleti
+      // Akıcı ve tepkisel kaydırma ataleti
       smoothedProgressRef.current = MathUtils.lerp(
         smoothedProgressRef.current,
         targetProgress,
-        1 - Math.exp(-delta * 0.95),
+        1 - Math.exp(-delta * 3.8),
       );
     }
     userZoomSmoothedRef.current = MathUtils.lerp(
@@ -756,7 +758,7 @@ function EarthSceneContent({
         ? { quat: targetEarthQuaternion(39, 35), h: 0.22 }
         : STOP_KEYFRAMES[direct];
       if (goal) {
-      const blend = 1 - Math.exp(-delta * 3.2);
+      const blend = 1 - Math.exp(-delta * 5.2);
       directPoseRef.current.slerp(goal.quat, blend);
       desiredQuatRef.current.copy(directPoseRef.current);
       h = Math.exp(MathUtils.lerp(Math.log(lastHeightRef.current), Math.log(goal.h), blend));
@@ -766,6 +768,10 @@ function EarthSceneContent({
     }
     lastHeightRef.current = h;
 
+    dragRotationRef.current.slerp(
+      dragTargetQuatRef.current,
+      1 - Math.exp(-delta * 14),
+    );
     const earthGroup = earthGroupRef.current;
     if (earthGroup) {
       earthGroup.quaternion.copy(desiredQuatRef.current).premultiply(dragRotationRef.current);
@@ -776,6 +782,7 @@ function EarthSceneContent({
       0.00008,
       5.5,
     );
+    effectiveHRef.current = effectiveH;
     const camZ = SURFACE_R + effectiveH;
     // Çok yakında (50 km bandı) hedef tam merkezde kalsın
     const offsetFade = MathUtils.smoothstep(effectiveH, 0.04, 0.6);
@@ -859,28 +866,6 @@ function EarthSceneContent({
 
     if (pulseRingRef.current) {
       pulseRingRef.current.scale.setScalar(1.0);
-    }
-
-    // Canlı irtifa göstergesi (React re-render yok)
-    const altEl = altitudeRef.current;
-    if (altEl) {
-      const altKm = Math.round(effectiveH * EARTH_RADIUS_KM);
-      if (direct === -1) {
-        altEl.textContent = `İrtifa: ${altKm.toLocaleString("tr-TR")} km · Türkiye`;
-      } else if (direct !== null && direct > 0) {
-        const tur = TURLER[direct - 1];
-        altEl.textContent = `İrtifa: ${altKm.toLocaleString("tr-TR")} km · ${tur.bolge.split(",")[0].trim()}`;
-      } else if (p < 0.35) {
-        altEl.textContent = `İrtifa: ${altKm.toLocaleString("tr-TR")} km · Uzay Görünümü`;
-      } else {
-        const nearestIdx = MathUtils.clamp(
-          Math.round(p) - 1,
-          0,
-          TURLER.length - 1,
-        );
-        const tur = TURLER[nearestIdx];
-        altEl.textContent = `İrtifa: ${altKm.toLocaleString("tr-TR")} km · ${tur.lat.toFixed(2)}° K, ${tur.lon.toFixed(2)}° D · ${tur.bolge.split(",")[0].trim()}`;
-      }
     }
 
     // Aktif noktanın ekran koordinatını React re-render olmadan doğrudan güncelle
@@ -1013,15 +998,17 @@ export function SpaceEarthCanvas({
   active: boolean;
 }) {
   const calloutRef = useRef<HTMLDivElement>(null);
-  const altitudeRef = useRef<HTMLSpanElement>(null);
   const userZoomTargetRef = useRef(1.0);
   const dragRotationRef = useRef(new Quaternion());
+  const dragTargetQuatRef = useRef(new Quaternion());
+  const effectiveHRef = useRef(3.65);
   const dragRef = useRef<{ x: number; y: number; id: number } | null>(null);
   const markerButtonsRef = useRef<Array<HTMLButtonElement | null>>([]);
   const [manifest, setManifest] = useState<PatchManifest | null>(null);
   const activeTur = activeStop >= 1 ? TURLER[activeStop - 1] : null;
   useEffect(() => {
     dragRotationRef.current.identity();
+    dragTargetQuatRef.current.identity();
     directTargetRef.current = null;
     userZoomTargetRef.current = 1;
   }, [activeStop, directTargetRef]);
@@ -1038,6 +1025,7 @@ export function SpaceEarthCanvas({
     if (factor < 1 && activeStop === 0 && (directTargetRef.current === null || directTargetRef.current === 0)) {
       directTargetRef.current = -1;
       dragRotationRef.current.identity();
+      dragTargetQuatRef.current.identity();
       userZoomTargetRef.current = 1;
       return;
     }
@@ -1046,6 +1034,7 @@ export function SpaceEarthCanvas({
       const current = directTargetRef.current;
       directTargetRef.current = current > 0 ? -1 : 0;
       dragRotationRef.current.identity();
+      dragTargetQuatRef.current.identity();
       userZoomTargetRef.current = 1;
       return;
     }
@@ -1086,11 +1075,21 @@ export function SpaceEarthCanvas({
       onPointerMove={(e) => {
         const drag = dragRef.current;
         if (!drag || drag.id !== e.pointerId) return;
-        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-        drag.x = e.clientX; drag.y = e.clientY;
-        const yaw = new Quaternion().setFromAxisAngle(Y_AXIS, dx * 0.006);
-        const pitch = new Quaternion().setFromAxisAngle(X_AXIS, dy * 0.006);
-        dragRotationRef.current.premultiply(yaw).premultiply(pitch).normalize();
+        const rawDx = e.clientX - drag.x;
+        const rawDy = e.clientY - drag.y;
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        const dx = MathUtils.clamp(rawDx, -80, 80);
+        const dy = MathUtils.clamp(rawDy, -80, 80);
+        const viewportH = Math.max(240, e.currentTarget.clientHeight || 500);
+        const radPerPx = MathUtils.clamp(
+          (0.66 * effectiveHRef.current) / viewportH,
+          0.000006,
+          0.0046,
+        );
+        const yaw = new Quaternion().setFromAxisAngle(Y_AXIS, dx * radPerPx);
+        const pitch = new Quaternion().setFromAxisAngle(X_AXIS, dy * radPerPx);
+        dragTargetQuatRef.current.premultiply(yaw).premultiply(pitch).normalize();
       }}
       onPointerUp={() => { dragRef.current = null; }}
       onPointerCancel={() => { dragRef.current = null; }}
@@ -1120,11 +1119,12 @@ export function SpaceEarthCanvas({
               userZoomTargetRef={userZoomTargetRef}
               directTargetRef={directTargetRef}
               dragRotationRef={dragRotationRef}
+              dragTargetQuatRef={dragTargetQuatRef}
+              effectiveHRef={effectiveHRef}
               markerButtonsRef={markerButtonsRef}
               activeStop={activeStop}
               manifest={manifest}
               calloutRef={calloutRef}
-              altitudeRef={altitudeRef}
             />
           </Suspense>
         </Canvas>
@@ -1137,6 +1137,7 @@ export function SpaceEarthCanvas({
         aria-label={`${i + 1}. ${tur.ad} türüne yaklaş`}
         onClick={() => {
           dragRotationRef.current.identity();
+          dragTargetQuatRef.current.identity();
           userZoomTargetRef.current = 1;
           directTargetRef.current = i + 1;
         }}>{i + 1}</button>)}
@@ -1182,23 +1183,6 @@ export function SpaceEarthCanvas({
           </>
         )}
       </div>
-
-      <button type="button" className="earth-telemetry-pill"
-        title="Dünya görünümünü başlangıca döndür"
-        onClick={() => {
-          directTargetRef.current = null;
-          dragRotationRef.current.identity();
-          userZoomTargetRef.current = 1;
-        }}>
-        <i
-          style={{
-            backgroundColor: activeTur ? RENK[activeTur.kat] : "#cfb063",
-          }}
-        />
-        <span ref={altitudeRef}>
-          İrtifa: 23.254 km · Uzay Görünümü
-        </span>
-      </button>
     </div>
   );
 }

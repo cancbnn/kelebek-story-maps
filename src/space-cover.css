@@ -242,15 +242,17 @@ body:has(.is-space-cover) .site-header .header-button {
   transition: opacity 1800ms ease-in-out;
 }
 .is-space-cover .solar-sky { opacity: 1; }
-.presentation-fade { position: relative; width: 100%; margin-block: auto; }
+.presentation-fade { position: relative; width: 100%; }
 .earth-presentation-fade { position: absolute; inset: 0; }
 .presentation-fade-out {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   pointer-events: none;
-  animation: presentation-leave 800ms ease-in-out both;
+  animation: presentation-leave 220ms ease-out both;
 }
-.presentation-fade-in { animation: presentation-enter 1350ms ease-in-out 250ms both; }
+.presentation-fade-in { animation: presentation-enter 340ms ease-out 70ms both; }
 @keyframes presentation-leave { from { opacity: 1; } to { opacity: 0; } }
 @keyframes presentation-enter { from { opacity: 0; } to { opacity: 1; } }
 .solar-sky-canvas { position: absolute; inset: 0; pointer-events: none; }
@@ -291,6 +293,6 @@ body:has(.is-space-cover) .site-header .header-button {
 .sky-planet-hit:focus-visible { outline: 1px solid #d6e2f5; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .solar-sky { transition-duration: 1800ms !important; }
-  .presentation-fade-out { animation-duration: 800ms !important; }
-  .presentation-fade-in { animation-duration: 1350ms !important; }
+  .presentation-fade-out { animation-duration: 220ms !important; }
+  .presentation-fade-in { animation-duration: 340ms !important; }
 }

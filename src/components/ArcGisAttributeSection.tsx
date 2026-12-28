@@ -6,7 +6,7 @@ import { KAT_AD, RENK } from "@/theme";
 
 type MapTheme = "dark" | "light";
 type BaseLayerMode = "arcgis" | "atlas" | "topo";
-type LayerTab = "buffer" | "nokta";
+type LayerTab = "yya" | "ysa" | "nokta";
 
 interface ArcGisAttributeSectionProps {
   selectedIndex: number;
@@ -17,7 +17,6 @@ interface ArcGisAttributeSectionProps {
 }
 
 interface RawProperties {
-  OBJECTID?: number;
   Sira_No?: number;
   Turkce_Adi?: string;
   Bilimsel_Adi?: string;
@@ -31,9 +30,9 @@ interface RawProperties {
   Decimal_longitude?: number;
   YSA_KM2?: number;
   Yaricap_km?: number;
-  Buffer_dist?: string;
-  Shape_Length?: number;
-  Shape_Area?: number;
+  YYA_etiket?: string;
+  YYA_KM2?: number;
+  YYA_buffer?: number;
   [key: string]: unknown;
 }
 
@@ -53,7 +52,8 @@ interface GeoJsonCollection {
 
 interface LoadedArcGisData {
   provinces: GeoJsonCollection;
-  ranges: GeoJsonCollection;
+  yya: GeoJsonCollection;
+  ysa: GeoJsonCollection;
   points: GeoJsonCollection;
 }
 
@@ -65,7 +65,15 @@ const TURKEY_BOUNDS: L.LatLngBoundsExpression = [
 ];
 
 const ARCGIS_PROVINCE_COLOR = "#613382";
-const ARCGIS_BUFFER_STROKE = "#6e6e6e";
+// kelebek_turleri_buffer2.lyrx: CIMSolidStroke rgba(110,110,110,1.0), width 0.7, fill opacity 0.25
+const BUFFER2_STROKE = "#6e6e6e";
+
+// kelebek_turleri_nokta2.lyrx: CR=11, EN=10, VU=9; white stroke, IUCN fill
+const POINT2_SIZE: Record<string, number> = {
+  CR: 11,
+  EN: 10,
+  VU: 9,
+};
 
 const ESRI_LIGHT_GRAY_BASE =
   "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
@@ -83,56 +91,136 @@ function loadArcGisData(): Promise<LoadedArcGisData> {
         if (!r.ok) throw new Error(`il-sinirlari HTTP ${r.status}`);
         return r.json() as Promise<GeoJsonCollection>;
       }),
-      fetch(`${DATA_BASE}kelebek-yayilim-alanlari.geojson`).then((r) => {
-        if (!r.ok) throw new Error(`yayilim HTTP ${r.status}`);
+      fetch(`${DATA_BASE}kelebek-yya.geojson`).then((r) => {
+        if (!r.ok) throw new Error(`yya HTTP ${r.status}`);
+        return r.json() as Promise<GeoJsonCollection>;
+      }),
+      fetch(`${DATA_BASE}kelebek-ysa.geojson`).then((r) => {
+        if (!r.ok) throw new Error(`ysa HTTP ${r.status}`);
         return r.json() as Promise<GeoJsonCollection>;
       }),
       fetch(`${DATA_BASE}kelebek-noktalar.geojson`).then((r) => {
         if (!r.ok) throw new Error(`noktalar HTTP ${r.status}`);
         return r.json() as Promise<GeoJsonCollection>;
       }),
-    ]).then(([provinces, ranges, points]) => ({ provinces, ranges, points }));
+    ]).then(([provinces, yya, ysa, points]) => ({
+      provinces,
+      yya,
+      ysa,
+      points,
+    }));
   }
   return cachedDataPromise;
 }
 
-const BUFFER_FIELDS: ReadonlyArray<{ key: keyof RawProperties; label: string }> = [
-  { key: "OBJECTID", label: "OBJECTID" },
-  { key: "Sira_No", label: "Sira_No" },
-  { key: "Turkce_Adi", label: "Turkce_Adi" },
-  { key: "Bilimsel_Adi", label: "Bilimsel_Adi" },
-  { key: "IUCN_Kodu", label: "IUCN_Kodu" },
-  { key: "Tehdit_Durumu", label: "Tehdit_Durumu" },
-  { key: "Yasadigi_Bolge", label: "Yasadigi_Bolge" },
-  { key: "Rakim_m", label: "Rakim_m" },
-  { key: "Ucus_donemi", label: "Ucus_donemi" },
-  { key: "Baslica_Tehditler", label: "Baslica_Tehditler" },
-  { key: "Decimal_latitude", label: "Decimal_latitude" },
-  { key: "Decimal_longitude", label: "Decimal_longitude" },
-  { key: "YSA_KM2", label: "YSA_KM2" },
-  { key: "Yaricap_km", label: "Yaricap_km" },
-  { key: "Buffer_dist", label: "Buffer_dist" },
-  { key: "Shape_Length", label: "Shape_Length (m)" },
-  { key: "Shape_Area", label: "Shape_Area (m²)" },
-];
+function normalizeSpacing(text: string): string {
+  return text
+    .replace(/\s*,\s*/g, ", ")
+    .replace(/\s*-\s*/g, " – ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-const POINT_FIELDS = BUFFER_FIELDS.slice(0, 14);
+function cleanThreatStatus(raw: unknown): string {
+  const s = String(raw ?? "").trim().toLocaleLowerCase("tr-TR");
+  if (!s) return "—";
+  if (s.includes("kritik")) return "Kritik tehlikede";
+  if (s.includes("tehlike")) return "Tehlikede";
+  if (s.includes("duyar")) return "Duyarlı";
+  return s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1);
+}
 
-function formatValue(key: keyof RawProperties, value: unknown): string {
-  if (value === null || value === undefined || value === "") return "—";
-  if (typeof value === "number") {
-    if (key === "Shape_Length" || key === "Shape_Area") {
-      return value.toLocaleString("tr-TR", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-    }
-    if (key === "Decimal_latitude" || key === "Decimal_longitude") {
-      return value.toFixed(4);
-    }
-    return String(value);
+function formatNumberTr(value: unknown, digits = 2): string | null {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n)) return null;
+  return n.toLocaleString("tr-TR", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: digits,
+  });
+}
+
+interface AttributeRow {
+  label: string;
+  value: string;
+}
+
+function buildAttributeRows(
+  props: RawProperties,
+  layerTab: LayerTab,
+): AttributeRow[] {
+  const rows: AttributeRow[] = [
+    {
+      label: "Tehdit durumu",
+      value: cleanThreatStatus(props.Tehdit_Durumu),
+    },
+    {
+      label: "IUCN kodu",
+      value: String(props.IUCN_Kodu ?? "—"),
+    },
+    {
+      label: "Yaşadığı bölge",
+      value: props.Yasadigi_Bolge
+        ? normalizeSpacing(String(props.Yasadigi_Bolge))
+        : "—",
+    },
+    {
+      label: "Bulunduğu rakım",
+      value: props.Rakim_m ? `${normalizeSpacing(String(props.Rakim_m))} m` : "—",
+    },
+    {
+      label: "Uçuş dönemi",
+      value: props.Ucus_donemi
+        ? normalizeSpacing(String(props.Ucus_donemi))
+        : "—",
+    },
+    {
+      label: "Başlıca tehditler",
+      value: props.Baslica_Tehditler
+        ? normalizeSpacing(String(props.Baslica_Tehditler))
+        : "—",
+    },
+  ];
+
+  const ysaVal = formatNumberTr(props.YSA_KM2, 0);
+  const ysaRad = formatNumberTr(props.Yaricap_km, 2);
+  const yyaKm2Num = Number(props.YYA_KM2);
+  const yyaText =
+    String(props.YYA_etiket ?? "").trim().startsWith("<")
+      ? `${String(props.YYA_etiket).trim()} km²`
+      : Number.isFinite(yyaKm2Num)
+        ? `${yyaKm2Num.toLocaleString("tr-TR", { maximumFractionDigits: 0 })} km²`
+        : null;
+  const yyaRad = formatNumberTr(props.YYA_buffer, 2);
+
+  if (layerTab === "yya") {
+    if (yyaText) rows.push({ label: "Yayılım alanı", value: yyaText });
+    if (yyaRad) rows.push({ label: "Yayılım yarıçapı", value: `${yyaRad} km` });
+    if (ysaVal) rows.push({ label: "Yaşam alanı", value: `${ysaVal} km²` });
+  } else if (layerTab === "ysa") {
+    if (ysaVal) rows.push({ label: "Yaşam alanı", value: `${ysaVal} km²` });
+    if (ysaRad) rows.push({ label: "Yaşam alanı yarıçapı", value: `${ysaRad} km` });
+    if (yyaText) rows.push({ label: "Yayılım alanı", value: yyaText });
+  } else {
+    if (ysaVal) rows.push({ label: "Yaşam alanı", value: `${ysaVal} km²` });
+    if (yyaText) rows.push({ label: "Yayılım alanı", value: yyaText });
   }
-  return String(value);
+
+  const lat = Number(props.Decimal_latitude);
+  const lon = Number(props.Decimal_longitude);
+  if (Number.isFinite(lat)) {
+    rows.push({
+      label: "Enlem",
+      value: `${lat.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}° K`,
+    });
+  }
+  if (Number.isFinite(lon)) {
+    rows.push({
+      label: "Boylam",
+      value: `${lon.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}° D`,
+    });
+  }
+
+  return rows;
 }
 
 function buildCoordinateGraticule(): L.LayerGroup {
@@ -164,6 +252,22 @@ function buildCoordinateGraticule(): L.LayerGroup {
   return group;
 }
 
+function createPointSymbologyIcon(
+  code: string,
+  color: string,
+  isActive: boolean,
+) {
+  const baseSize = POINT2_SIZE[code] ?? 10;
+  const size = isActive ? baseSize + 5 : baseSize;
+  const stroke = isActive ? 2.2 : 1.5;
+  return L.divIcon({
+    className: `leaflet-lyrx-point${isActive ? " is-active" : ""}`,
+    html: `<span style="width:${size}px;height:${size}px;background:${color};border:${stroke}px solid #ffffff;"></span>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+  });
+}
+
 export function ArcGisAttributeSection({
   selectedIndex,
   theme,
@@ -176,7 +280,8 @@ export function ArcGisAttributeSection({
   const tileGroupRef = useRef<L.LayerGroup | null>(null);
   const graticuleRef = useRef<L.LayerGroup | null>(null);
   const provinceLayerRef = useRef<L.GeoJSON | null>(null);
-  const rangesLayerRef = useRef<L.GeoJSON | null>(null);
+  const yyaLayerRef = useRef<L.LayerGroup | null>(null);
+  const ysaLayerRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const onSelectRef = useRef(onSelectSpecies);
   const hasFittedRef = useRef(false);
@@ -185,17 +290,21 @@ export function ArcGisAttributeSection({
   const [loadError, setLoadError] = useState("");
   const [baseLayer, setBaseLayer] = useState<BaseLayerMode>("arcgis");
   const [panelOpen, setPanelOpen] = useState(initialPanelOpen);
-  const [layerTab, setLayerTab] = useState<LayerTab>("buffer");
+  const [layerTab, setLayerTab] = useState<LayerTab>("yya");
+  const [showYya, setShowYya] = useState(true);
+  const [showYsa, setShowYsa] = useState(true);
+  const [showPoints, setShowPoints] = useState(true);
   const [showGrid, setShowGrid] = useState(true);
   const [focusedView, setFocusedView] = useState(false);
 
   const activeTur = TURLER[selectedIndex] ?? TURLER[0];
+  const activeThumb = activeTur.galeri[0]?.src ?? null;
 
   useEffect(() => {
     onSelectRef.current = onSelectSpecies;
   }, [onSelectSpecies]);
 
-  // Haritayı kur ve gerçek GDB GeoJSON verilerini yükle
+  // Haritayı kur ve gerçek yeni GDB GeoJSON katmanlarını yükle
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -247,7 +356,8 @@ export function ArcGisAttributeSection({
       tileGroupRef.current = null;
       graticuleRef.current = null;
       provinceLayerRef.current = null;
-      rangesLayerRef.current = null;
+      yyaLayerRef.current = null;
+      ysaLayerRef.current = null;
       markersLayerRef.current = null;
       hasFittedRef.current = false;
       map.remove();
@@ -298,145 +408,214 @@ export function ArcGisAttributeSection({
     }
   }, [showGrid]);
 
-  // İl sınırları katmanı (ArcGIS Pro'daki #613382 mor çizgi sembolojisi)
+  // İl sınırları katmanı
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !geoData) return;
-
     if (provinceLayerRef.current) {
       map.removeLayer(provinceLayerRef.current);
+      provinceLayerRef.current = null;
     }
-
-    const strokeColor =
-      baseLayer === "arcgis"
-        ? theme === "dark"
-          ? "rgba(182, 134, 214, 0.58)"
-          : ARCGIS_PROVINCE_COLOR
-        : baseLayer === "topo"
-          ? "rgba(28, 38, 32, 0.36)"
-          : theme === "light"
-            ? "rgba(38, 52, 42, 0.34)"
-            : "rgba(228, 236, 232, 0.28)";
-
     provinceLayerRef.current = L.geoJSON(
       geoData.provinces as unknown as GeoJSON.GeoJsonObject,
       {
-        interactive: false,
         style: () => ({
-          color: strokeColor,
-          weight: baseLayer === "arcgis" ? 0.9 : 0.85,
-          opacity: baseLayer === "arcgis" ? 0.72 : 1,
+          color: ARCGIS_PROVINCE_COLOR,
+          weight: 0.7,
+          opacity: theme === "dark" ? 0.55 : 0.62,
         }),
+        interactive: false,
       },
     ).addTo(map);
-  }, [baseLayer, geoData, theme]);
+    if (!hasFittedRef.current) {
+      hasFittedRef.current = true;
+      map.fitBounds(TURKEY_BOUNDS, { padding: [20, 20], animate: false });
+    }
+  }, [geoData, theme]);
 
-  // Buffer poligonları ve nokta katmanı (tıklanınca sağda attribute table açılır)
+  // YYA (kelebek_turleri_yya1) — tam yuvarlak daireler, kelebek_turleri_buffer2.lyrx sembolojisi
   useEffect(() => {
     const map = mapRef.current;
-    const markers = markersLayerRef.current;
-    if (!map || !markers || !geoData) return;
-
-    if (rangesLayerRef.current) {
-      map.removeLayer(rangesLayerRef.current);
+    if (!map || !geoData) return;
+    if (yyaLayerRef.current) {
+      map.removeLayer(yyaLayerRef.current);
+      yyaLayerRef.current = null;
     }
+    if (!showYya) return;
+    const group = L.layerGroup();
+    for (const feature of geoData.points.features) {
+      const props = (feature.properties ?? {}) as RawProperties;
+      const geom = feature.geometry;
+      if (!geom || geom.type !== "Point" || !Array.isArray(geom.coordinates)) {
+        continue;
+      }
+      const [lon, lat] = geom.coordinates as [number, number];
+      const yyaKm = Number(props.YYA_buffer ?? 0);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || yyaKm <= 0) {
+        continue;
+      }
+      const sira = Number(props.Sira_No ?? 0);
+      const code = String(props.IUCN_Kodu ?? "VU") as "CR" | "EN" | "VU";
+      const isActive = sira === activeTur.siraNo;
+      const circle = L.circle([lat, lon], {
+        radius: yyaKm * 1000,
+        color: isActive ? RENK[code] ?? BUFFER2_STROKE : BUFFER2_STROKE,
+        weight: isActive ? 1.6 : 0.7,
+        opacity: isActive ? 0.95 : 0.85,
+        fillColor: RENK[code] ?? "#fbc02d",
+        fillOpacity: isActive ? 0.36 : 0.25,
+      });
+      const tur = TURLER.find((t) => t.siraNo === sira);
+      if (tur) {
+        circle.bindTooltip(`${tur.ad} · Yayılım alanı`, {
+          className: "leaflet-species-tooltip",
+          sticky: true,
+        });
+      }
+      circle.on("click", () => {
+        if (sira >= 1 && sira <= TURLER.length) {
+          onSelectRef.current(sira - 1);
+          setLayerTab("yya");
+          setPanelOpen(true);
+        }
+      });
+      circle.addTo(group);
+    }
+    group.addTo(map);
+    group.eachLayer((layer) => {
+      (layer as L.Path).bringToBack();
+    });
+    provinceLayerRef.current?.bringToBack();
+    yyaLayerRef.current = group;
+  }, [activeTur.siraNo, geoData, showYya]);
+
+  // YSA (kelebek_turleri_ysa1) — tam yuvarlak çekirdek yaşam alanı daireleri
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !geoData) return;
+    if (ysaLayerRef.current) {
+      map.removeLayer(ysaLayerRef.current);
+      ysaLayerRef.current = null;
+    }
+    if (!showYsa) return;
+    const group = L.layerGroup();
+    for (const feature of geoData.points.features) {
+      const props = (feature.properties ?? {}) as RawProperties;
+      const geom = feature.geometry;
+      if (!geom || geom.type !== "Point" || !Array.isArray(geom.coordinates)) {
+        continue;
+      }
+      const [lon, lat] = geom.coordinates as [number, number];
+      const ysaKm = Number(props.Yaricap_km ?? 0);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || ysaKm <= 0) {
+        continue;
+      }
+      const sira = Number(props.Sira_No ?? 0);
+      const code = String(props.IUCN_Kodu ?? "VU") as "CR" | "EN" | "VU";
+      const isActive = sira === activeTur.siraNo;
+      const color = RENK[code] ?? "#fbc02d";
+      const circle = L.circle([lat, lon], {
+        radius: ysaKm * 1000,
+        color,
+        weight: isActive ? 2.1 : 1.25,
+        opacity: isActive ? 1 : 0.85,
+        fillColor: color,
+        fillOpacity: isActive ? 0.62 : 0.45,
+      });
+      const tur = TURLER.find((t) => t.siraNo === sira);
+      if (tur) {
+        circle.bindTooltip(`${tur.ad} · Yaşam alanı`, {
+          className: "leaflet-species-tooltip",
+          sticky: true,
+        });
+      }
+      circle.on("click", () => {
+        if (sira >= 1 && sira <= TURLER.length) {
+          onSelectRef.current(sira - 1);
+          setLayerTab("ysa");
+          setPanelOpen(true);
+        }
+      });
+      circle.addTo(group);
+    }
+    group.addTo(map);
+    group.eachLayer((layer) => {
+      (layer as L.Path).bringToFront();
+    });
+    ysaLayerRef.current = group;
+  }, [activeTur.siraNo, geoData, showYsa]);
+
+  // Nokta (kelebek_turleri_nokta2) — kelebek_turleri_nokta2.lyrx sembolojisi
+  useEffect(() => {
+    const markers = markersLayerRef.current;
+    if (!markers || !geoData) return;
     markers.clearLayers();
+    if (!showPoints) return;
 
-    const boundsMap = new Map<number, L.LatLngBounds>();
-
-    const rangesLayer = L.geoJSON(
-      geoData.ranges as unknown as GeoJSON.GeoJsonObject,
-      {
-        style: (feature) => {
-          const order = Number(feature?.properties?.Sira_No ?? 0);
-          const tur = TURLER.find((t) => t.siraNo === order);
-          const isCurrent = order === activeTur.siraNo;
-          const fillColor = tur ? RENK[tur.kat] : "#fbc02d";
-          return {
-            color: isCurrent ? fillColor : ARCGIS_BUFFER_STROKE,
-            weight: isCurrent ? 2.4 : 1.0,
-            dashArray: isCurrent ? undefined : "5 3",
-            opacity: isCurrent ? 1 : 0.85,
-            fillColor,
-            fillOpacity: isCurrent ? 0.36 : 0.25,
-          };
-        },
-        onEachFeature: (feature, layer) => {
-          const order = Number(feature.properties?.Sira_No ?? 0);
-          const tur = TURLER.find((t) => t.siraNo === order);
-          if (!tur) return;
-
-          if ("getBounds" in layer && typeof layer.getBounds === "function") {
-            const b = layer.getBounds();
-            if (b.isValid()) boundsMap.set(order, b);
-          }
-
-          layer.on("click", () => {
-            setLayerTab("buffer");
-            setPanelOpen(true);
-            onSelectRef.current(tur.siraNo - 1);
-          });
-
-          layer.bindTooltip(
-            `${String(tur.siraNo).padStart(2, "0")} ${tur.ad} (${tur.kat}) · ${tur.ysaKm2} km²`,
-            {
-              direction: "top",
-              sticky: true,
-              className: "leaflet-species-tooltip",
-            },
-          );
-        },
-      },
-    ).addTo(map);
-    rangesLayerRef.current = rangesLayer;
-
-    for (const feat of geoData.points.features) {
-      const order = Number(feat.properties?.Sira_No ?? 0);
-      const tur = TURLER.find((t) => t.siraNo === order);
-      if (!tur || !feat.geometry || feat.geometry.type !== "Point") continue;
-      const [lon, lat] = feat.geometry.coordinates as number[];
+    for (const feature of geoData.points.features) {
+      const props = (feature.properties ?? {}) as RawProperties;
+      const geom = feature.geometry;
+      if (!geom || geom.type !== "Point" || !Array.isArray(geom.coordinates)) {
+        continue;
+      }
+      const [lon, lat] = geom.coordinates as [number, number];
       if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-      const isCurrent = order === activeTur.siraNo;
-      const color = RENK[tur.kat];
+      const sira = Number(props.Sira_No ?? 0);
+      const code = String(props.IUCN_Kodu ?? "VU") as "CR" | "EN" | "VU";
+      const isActive = sira === activeTur.siraNo;
+      const color = RENK[code] ?? "#fbc02d";
+      const tur = TURLER.find((t) => t.siraNo === sira);
+      const label = tur?.ad ?? String(props.Turkce_Adi ?? "");
 
-      const size = isCurrent ? 24 : 18;
       const marker = L.marker([lat, lon], {
-        zIndexOffset: isCurrent ? 500 : 120,
-        icon: L.divIcon({
-          className: `leaflet-species-pin arcgis-pin${isCurrent ? " is-active" : ""}`,
-          html: `<span style="width:${size}px;height:${size}px;background:${color};border-width:${isCurrent ? 2.5 : 1.5}px;font-size:${isCurrent ? 11 : 9}px;">${order}</span>`,
-          iconSize: [size, size],
-          iconAnchor: [size / 2, size / 2],
-        }),
+        icon: createPointSymbologyIcon(code, color, isActive),
+        zIndexOffset: isActive ? 500 : 100,
       }).addTo(markers);
 
-      marker.on("click", () => {
-        setLayerTab("nokta");
-        setPanelOpen(true);
-        onSelectRef.current(tur.siraNo - 1);
-      });
-      marker.bindTooltip(
-        `${String(order).padStart(2, "0")} ${tur.ad} — öznitelikleri görüntüle`,
-        {
-          direction: "top",
-          offset: [0, -10],
+      if (label) {
+        marker.bindTooltip(label, {
           className: "leaflet-species-tooltip",
-        },
-      );
-    }
-
-    if (!hasFittedRef.current) {
-      map.fitBounds(TURKEY_BOUNDS, { padding: [20, 20], animate: false });
-      hasFittedRef.current = true;
-    } else if (focusedView) {
-      const targetBounds = boundsMap.get(activeTur.siraNo);
-      if (targetBounds && targetBounds.isValid()) {
-        map.flyToBounds(targetBounds, {
-          padding: [48, 48],
-          maxZoom: 11,
-          animate: true,
-          duration: 0.75,
+          direction: "top",
+          offset: [0, -8],
         });
+      }
+      marker.on("click", () => {
+        if (sira >= 1 && sira <= TURLER.length) {
+          onSelectRef.current(sira - 1);
+          setLayerTab("nokta");
+          setPanelOpen(true);
+        }
+      });
+    }
+  }, [activeTur.siraNo, geoData, showPoints]);
+
+  // Seçili türe odaklanıldığında YYA daire sınırlarına yumuşakça uç
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !geoData || !focusedView) return;
+    const match = geoData.points.features.find(
+      (f) => Number(f.properties?.Sira_No ?? 0) === activeTur.siraNo,
+    );
+    const geom = match?.geometry;
+    if (match && geom && geom.type === "Point" && Array.isArray(geom.coordinates)) {
+      const [lon, lat] = geom.coordinates as [number, number];
+      const props = (match.properties ?? {}) as RawProperties;
+      const radiusKm = Number(props.YYA_buffer ?? props.Yaricap_km ?? 5);
+      if (Number.isFinite(lat) && Number.isFinite(lon) && radiusKm > 0) {
+        const dLat = radiusKm / 111.32;
+        const dLon =
+          radiusKm / (111.32 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)));
+        const bounds = L.latLngBounds(
+          [lat - dLat, lon - dLon],
+          [lat + dLat, lon + dLon],
+        );
+        if (bounds.isValid()) {
+          map.flyToBounds(bounds.pad(0.65), {
+            maxZoom: 11,
+            animate: true,
+            duration: 0.75,
+          });
+        }
       }
     }
   }, [activeTur.siraNo, focusedView, geoData]);
@@ -444,9 +623,11 @@ export function ArcGisAttributeSection({
   const activeRows = useMemo(() => {
     if (!geoData) return [];
     const list =
-      layerTab === "buffer"
-        ? geoData.ranges.features
-        : geoData.points.features;
+      layerTab === "yya"
+        ? geoData.yya.features
+        : layerTab === "ysa"
+          ? geoData.ysa.features
+          : geoData.points.features;
     return [...list].sort(
       (a, b) =>
         Number(a.properties?.Sira_No ?? 0) - Number(b.properties?.Sira_No ?? 0),
@@ -460,7 +641,10 @@ export function ArcGisAttributeSection({
     return found?.properties ?? null;
   }, [activeRows, activeTur.siraNo]);
 
-  const fields = layerTab === "buffer" ? BUFFER_FIELDS : POINT_FIELDS;
+  const tableRows = useMemo(
+    () => (selectedProps ? buildAttributeRows(selectedProps, layerTab) : []),
+    [layerTab, selectedProps],
+  );
 
   const handleResetTurkey = () => {
     setFocusedView(false);
@@ -483,7 +667,6 @@ export function ArcGisAttributeSection({
       </div>
 
       <div className="arcgis-frame">
-        {/* SOL: ArcGIS Pro Harita + Referans Izgarası */}
         <div
           className={`arcgis-map-pane${baseLayer === "arcgis" && theme === "dark" ? " is-arcgis-dark" : ""}${baseLayer === "atlas" && theme === "dark" ? " is-atlas-dark" : ""}${theme === "light" ? " is-light" : ""}`}
         >
@@ -500,7 +683,11 @@ export function ArcGisAttributeSection({
           )}
 
           <div className="explorer-map-controls">
-            <div className="map-glass-segment" role="group" aria-label="Altlık ve ızgara kontrolleri">
+            <div
+              className="map-glass-segment"
+              role="group"
+              aria-label="Altlık ve katman kontrolleri"
+            >
               <button
                 type="button"
                 className={`map-segment-btn${baseLayer === "arcgis" ? " is-active" : ""}`}
@@ -528,6 +715,33 @@ export function ArcGisAttributeSection({
               <span className="map-segment-divider" aria-hidden="true" />
               <button
                 type="button"
+                className={`map-segment-btn${showYya ? " is-active" : ""}`}
+                aria-pressed={showYya}
+                onClick={() => setShowYya((v) => !v)}
+                title="Yayılım alanı katmanını aç/kapat"
+              >
+                YYA
+              </button>
+              <button
+                type="button"
+                className={`map-segment-btn${showYsa ? " is-active" : ""}`}
+                aria-pressed={showYsa}
+                onClick={() => setShowYsa((v) => !v)}
+                title="Yaşam alanı katmanını aç/kapat"
+              >
+                YSA
+              </button>
+              <button
+                type="button"
+                className={`map-segment-btn${showPoints ? " is-active" : ""}`}
+                aria-pressed={showPoints}
+                onClick={() => setShowPoints((v) => !v)}
+                title="Nokta katmanını aç/kapat"
+              >
+                Nokta
+              </button>
+              <button
+                type="button"
                 className={`map-segment-btn${showGrid ? " is-active" : ""}`}
                 aria-pressed={showGrid}
                 onClick={() => setShowGrid((v) => !v)}
@@ -535,6 +749,7 @@ export function ArcGisAttributeSection({
               >
                 Izgara
               </button>
+              <span className="map-segment-divider" aria-hidden="true" />
               <button
                 type="button"
                 className={`map-segment-btn${focusedView ? " is-active" : ""}`}
@@ -548,7 +763,11 @@ export function ArcGisAttributeSection({
             </div>
           </div>
 
-          <div className="explorer-map-zoom" role="group" aria-label="Harita yakınlaştırma">
+          <div
+            className="explorer-map-zoom"
+            role="group"
+            aria-label="Harita yakınlaştırma"
+          >
             <button
               type="button"
               className="map-zoom-btn"
@@ -576,42 +795,107 @@ export function ArcGisAttributeSection({
               </span>
             ))}
             <small>
-              Not: Paket içinde ayrı bir fishnet/grid katmanı bulunmuyor; kesikli
-              ızgara WGS84 referans koordinat çizgileridir.
+              Açık dış halka: Yayılım alanı (YYA) · Koyu iç halka: Yaşam alanı
+              (YSA) · Merkez nokta: Tür kaydı
             </small>
           </div>
         </div>
 
         {panelOpen && (
-          <aside className="arcgis-table-pane" aria-label="Seçilen kayıt öznitelik tablosu">
+          <aside
+            className="arcgis-table-pane"
+            aria-label="Seçilen kayıt öznitelik tablosu"
+          >
             <div className="arcgis-table-toolbar">
-              <div className="arcgis-layer-tabs" role="tablist" aria-label="Katman">
-                <button type="button" role="tab" aria-selected={layerTab === "buffer"}
-                  className={`arcgis-layer-tab${layerTab === "buffer" ? " is-active" : ""}`}
-                  onClick={() => setLayerTab("buffer")}>Yayılım</button>
-                <button type="button" role="tab" aria-selected={layerTab === "nokta"}
+              <div
+                className="arcgis-layer-tabs"
+                role="tablist"
+                aria-label="Katman seçimi"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={layerTab === "yya"}
+                  className={`arcgis-layer-tab${layerTab === "yya" ? " is-active" : ""}`}
+                  onClick={() => setLayerTab("yya")}
+                >
+                  Yayılım Alanı
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={layerTab === "ysa"}
+                  className={`arcgis-layer-tab${layerTab === "ysa" ? " is-active" : ""}`}
+                  onClick={() => setLayerTab("ysa")}
+                >
+                  Yaşam Alanı
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={layerTab === "nokta"}
                   className={`arcgis-layer-tab${layerTab === "nokta" ? " is-active" : ""}`}
-                  onClick={() => setLayerTab("nokta")}>Nokta</button>
+                  onClick={() => setLayerTab("nokta")}
+                >
+                  Nokta
+                </button>
               </div>
-              <button type="button" className="attribute-close" aria-label="Tabloyu kapat"
-                onClick={() => setPanelOpen(false)}>×</button>
+              <button
+                type="button"
+                className="attribute-close"
+                aria-label="Tabloyu kapat"
+                onClick={() => setPanelOpen(false)}
+              >
+                ×
+              </button>
             </div>
+
             <div className="arcgis-selected-banner">
-              <div><h3>{activeTur.ad}</h3><p>{activeTur.latin}</p></div>
+              <div className="arcgis-selected-text">
+                <h3>{activeTur.ad}</h3>
+                <p>{activeTur.latin}</p>
+              </div>
+              {activeThumb && (
+                <img
+                  src={activeThumb}
+                  alt={activeTur.ad}
+                  className="arcgis-species-thumb"
+                />
+              )}
             </div>
+
             <div className="arcgis-kv-scroll">
               <table className="arcgis-kv-table">
-                <thead><tr><th>Alan</th><th>Değer</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Bilgi</th>
+                    <th>Değer</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  {selectedProps ? fields.map((field) => (
-                    <tr key={field.key}><td><code>{field.label}</code></td>
-                      <td>{formatValue(field.key, selectedProps[field.key])}</td></tr>
-                  )) : <tr><td colSpan={2}>Öznitelik verisi yükleniyor…</td></tr>}
+                  {tableRows.length > 0 ? (
+                    tableRows.map((row) => (
+                      <tr key={row.label}>
+                        <td>{row.label}</td>
+                        <td>{row.value}</td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={2}>Tür bilgileri yükleniyor…</td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
-            <button type="button" className="arcgis-open-3d-btn"
-              onClick={() => onOpenIn3D(activeTur.siraNo - 1)}>3B sahnede incele</button>
+
+            <button
+              type="button"
+              className="arcgis-open-3d-btn"
+              onClick={() => onOpenIn3D(activeTur.siraNo - 1)}
+            >
+              3B sahnede incele
+            </button>
           </aside>
         )}
       </div>

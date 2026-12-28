@@ -2,188 +2,258 @@
   "tur-01": [
     {
       "src": "gallery/tur-01/1.jpg",
-      "caption": "Polyommatus bollandi — saha fotoğrafı",
+      "caption": "Çokgözlü Hatay Mavisi — saha fotoğrafı",
       "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-01/2.jpg",
-      "caption": "Polyommatus bollandi — saha fotoğrafı",
+      "caption": "Çokgözlü Hatay Mavisi — saha fotoğrafı",
       "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-01/3.jpg",
-      "caption": "Polyommatus bollandi — saha fotoğrafı",
+      "caption": "Çokgözlü Hatay Mavisi — saha fotoğrafı",
       "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-01/4.jpg",
+      "caption": "Çokgözlü Hatay Mavisi — saha fotoğrafı",
+      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-02": [
     {
       "src": "gallery/tur-02/1.jpg",
-      "caption": "Aricia torulensis — saha fotoğrafı",
+      "caption": "Torul Çokgözlüsü — saha fotoğrafı",
       "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-02/2.jpg",
-      "caption": "Aricia torulensis — saha fotoğrafı",
-      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
+      "caption": "Torul Çokgözlüsü — saha fotoğrafı",
+      "credit": "Lale Çaktı (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-02/3.jpg",
-      "caption": "Aricia torulensis — saha fotoğrafı",
-      "credit": "Lale Çaktı (CC-BY-NC, iNaturalist)"
+      "caption": "Torul Çokgözlüsü — saha fotoğrafı",
+      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-02/4.jpg",
+      "caption": "Torul Çokgözlüsü — saha fotoğrafı",
+      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-03": [
     {
       "src": "gallery/tur-03/1.jpg",
-      "caption": "Polyommatus dama — saha fotoğrafı",
+      "caption": "Mezopotamya Çokgözlüsü — saha fotoğrafı",
       "credit": "Emine Aksoy (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-03/2.jpg",
-      "caption": "Polyommatus dama — saha fotoğrafı",
+      "caption": "Mezopotamya Çokgözlüsü — saha fotoğrafı",
       "credit": "Tülay Özdemir (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-03/3.jpg",
-      "caption": "Polyommatus dama — saha fotoğrafı",
+      "caption": "Mezopotamya Çokgözlüsü — saha fotoğrafı",
       "credit": "Lale Çaktı (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-03/4.jpg",
+      "caption": "Mezopotamya Çokgözlüsü — saha fotoğrafı",
+      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-04": [
     {
       "src": "gallery/tur-04/1.jpg",
-      "caption": "Polyommatus theresiae — saha fotoğrafı",
+      "caption": "Çokgözlü Teresya — saha fotoğrafı",
       "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-04/2.jpg",
-      "caption": "Polyommatus theresiae — saha fotoğrafı",
+      "caption": "Çokgözlü Teresya — saha fotoğrafı",
       "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-04/3.jpg",
-      "caption": "Polyommatus theresiae — saha fotoğrafı",
-      "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
+      "caption": "Çokgözlü Teresya — saha fotoğrafı",
+      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-04/4.jpg",
+      "caption": "Çokgözlü Teresya — saha fotoğrafı",
+      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-05": [
     {
       "src": "gallery/tur-05/1.jpg",
-      "caption": "Polyommatus tankeri — saha fotoğrafı",
+      "caption": "Tanker’in Çokgözlüsü — saha fotoğrafı",
       "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-05/2.jpg",
-      "caption": "Polyommatus tankeri — saha fotoğrafı",
+      "caption": "Tanker’in Çokgözlüsü — saha fotoğrafı",
       "credit": "ufuk karaca (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-05/3.jpg",
-      "caption": "Polyommatus tankeri — saha fotoğrafı",
-      "credit": "ufuk karaca (CC-BY-NC, iNaturalist)"
+      "caption": "Tanker’in Çokgözlüsü — saha fotoğrafı",
+      "credit": "Markus Dumke (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-05/4.jpg",
+      "caption": "Tanker’in Çokgözlüsü — saha fotoğrafı",
+      "credit": "Markus Dumke (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-06": [
     {
       "src": "gallery/tur-06/1.jpg",
-      "caption": "Polyommatus merhaba — saha fotoğrafı",
+      "caption": "Merhaba Çokgözlüsü — saha fotoğrafı",
       "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-06/2.jpg",
-      "caption": "Polyommatus merhaba — saha fotoğrafı",
+      "caption": "Merhaba Çokgözlüsü — saha fotoğrafı",
       "credit": "Markus Dumke (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-06/3.jpg",
-      "caption": "Polyommatus merhaba — saha fotoğrafı",
+      "caption": "Merhaba Çokgözlüsü — saha fotoğrafı",
       "credit": "ufuk karaca (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-06/4.jpg",
+      "caption": "Merhaba Çokgözlüsü — saha fotoğrafı",
+      "credit": "Emine Aksoy (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-07": [
     {
       "src": "gallery/tur-07/1.jpg",
-      "caption": "Polyommatus artvinensis — saha fotoğrafı",
+      "caption": "Artvin Çokgözlüsü — saha fotoğrafı",
       "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-07/2.jpg",
-      "caption": "Polyommatus artvinensis — saha fotoğrafı",
-      "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
+      "caption": "Artvin Çokgözlüsü — saha fotoğrafı",
+      "credit": "Markus Dumke (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-07/3.jpg",
-      "caption": "Polyommatus artvinensis — saha fotoğrafı",
-      "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
+      "caption": "Artvin Çokgözlüsü — saha fotoğrafı",
+      "credit": "Markus Dumke (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-07/4.jpg",
+      "caption": "Artvin Çokgözlüsü — saha fotoğrafı",
+      "credit": "ufuk karaca (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-08": [
     {
       "src": "gallery/tur-08/1.jpg",
-      "caption": "Polyommatus lycius — saha fotoğrafı",
+      "caption": "Carbonell Mavisi — saha fotoğrafı",
       "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-08/2.jpg",
-      "caption": "Polyommatus lycius — saha fotoğrafı",
+      "caption": "Carbonell Mavisi — saha fotoğrafı",
       "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-08/3.jpg",
-      "caption": "Polyommatus lycius — saha fotoğrafı",
-      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
+      "caption": "Carbonell Mavisi — saha fotoğrafı",
+      "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-08/4.jpg",
+      "caption": "Carbonell Mavisi — saha fotoğrafı",
+      "credit": "Emine Aksoy (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-09": [
     {
       "src": "gallery/tur-09/1.jpg",
-      "caption": "Polyommatus iphicarmon — saha fotoğrafı",
+      "caption": "Çokgözlü İfikarmon — saha fotoğrafı",
       "credit": "Graeme Davis (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-09/2.jpg",
-      "caption": "Polyommatus iphicarmon — saha fotoğrafı",
+      "caption": "Çokgözlü İfikarmon — saha fotoğrafı",
       "credit": "Lale Çaktı (CC-BY-NC, iNaturalist)"
     },
     {
       "src": "gallery/tur-09/3.jpg",
-      "caption": "Polyommatus iphicarmon — saha fotoğrafı",
-      "credit": "Lale Çaktı (CC-BY-NC, iNaturalist)"
+      "caption": "Çokgözlü İfikarmon — saha fotoğrafı",
+      "credit": "Mehmet Çelik (CC-BY-NC, iNaturalist)"
+    },
+    {
+      "src": "gallery/tur-09/4.jpg",
+      "caption": "Çokgözlü İfikarmon — saha fotoğrafı",
+      "credit": "Murat Kurtel (CC-BY-NC, iNaturalist)"
     }
   ],
   "tur-10": [
     {
       "src": "gallery/tur-10/1.png",
-      "caption": "Melanargia wiskotti — yan görünüm (3B model)",
-      "credit": "3B tür modeli stüdyo görüntüsü"
+      "caption": "Wiskott’un Akdeniz Melikesi — saha fotoğrafı",
+      "credit": "Türkiye Yaban Hayatı (turkiyeyabanhayati.org)"
     },
     {
-      "src": "gallery/tur-10/2.png",
-      "caption": "Melanargia wiskotti — üst kanat deseni (3B model)",
-      "credit": "3B tür modeli stüdyo görüntüsü"
+      "src": "gallery/tur-10/2.jpg",
+      "caption": "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)",
+      "credit": "Zeynel Cebeci (AdaMerOs Kelebek Türkiye)"
     },
     {
-      "src": "gallery/tur-10/3.png",
-      "caption": "Melanargia wiskotti — yakın çekim (3B model)",
-      "credit": "3B tür modeli stüdyo görüntüsü"
+      "src": "gallery/tur-10/3.jpg",
+      "caption": "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)",
+      "credit": "Zeynel Cebeci (AdaMerOs Kelebek Türkiye)"
+    },
+    {
+      "src": "gallery/tur-10/4.jpg",
+      "caption": "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)",
+      "credit": "Zeynel Cebeci (AdaMerOs Kelebek Türkiye)"
+    },
+    {
+      "src": "gallery/tur-10/5.jpg",
+      "caption": "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)",
+      "credit": "Zeynel Cebeci (AdaMerOs Kelebek Türkiye)"
     }
   ],
   "tur-11": [
     {
-      "src": "gallery/tur-11/1.png",
-      "caption": "Hyponephele urartua — yan görünüm (3B model)",
-      "credit": "3B tür modeli stüdyo görüntüsü"
+      "src": "gallery/tur-11/1.jpg",
+      "caption": "Urartu Esmer Perisi — saha fotoğrafı (Hakkâri)",
+      "credit": "Olcay Yeğin (AdaMerOs Kelebek Türkiye)"
     },
     {
-      "src": "gallery/tur-11/2.png",
-      "caption": "Hyponephele urartua — üst açı görünümü (3B model)",
-      "credit": "3B tür modeli stüdyo görüntüsü"
+      "src": "gallery/tur-11/2.jpg",
+      "caption": "Urartu Esmer Perisi — saha fotoğrafı (Hakkâri)",
+      "credit": "Halil İbrahim Sarı (AdaMerOs Kelebek Türkiye)"
     },
     {
-      "src": "gallery/tur-11/3.png",
-      "caption": "Hyponephele urartua — yakın çekim (3B model)",
-      "credit": "3B tür modeli stüdyo görüntüsü"
+      "src": "gallery/tur-11/3.jpg",
+      "caption": "Urartu Esmer Perisi — yakın görünüm (Hakkâri)",
+      "credit": "Halil İbrahim Sarı (AdaMerOs Kelebek Türkiye)"
+    },
+    {
+      "src": "gallery/tur-11/4.jpg",
+      "caption": "Urartu Esmer Perisi — saha fotoğrafı (Hakkâri)",
+      "credit": "Hayri Yıldırım (AdaMerOs Kelebek Türkiye)"
+    },
+    {
+      "src": "gallery/tur-11/5.jpg",
+      "caption": "Urartu Esmer Perisi — yakın görünüm (Hakkâri)",
+      "credit": "Hayri Yıldırım (AdaMerOs Kelebek Türkiye)"
+    },
+    {
+      "src": "gallery/tur-11/6.jpg",
+      "caption": "Urartu Esmer Perisi — saha fotoğrafı (Hakkâri)",
+      "credit": "Hayri Yıldırım (AdaMerOs Kelebek Türkiye)"
     }
   ]
 }

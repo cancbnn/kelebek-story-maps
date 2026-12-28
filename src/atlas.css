@@ -59,13 +59,10 @@
 }
 
 .atlas-mark {
-  width: 36px;
-  height: 36px;
-  color: var(--accent-text);
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
   flex: 0 0 auto;
 }
 
@@ -92,13 +89,15 @@
 
 .story-left-pane {
   justify-content: flex-start;
-  align-items: center;
+  align-items: stretch;
   gap: clamp(16px, 2vw, 28px);
-  height: 100%;
-  min-height: 0;
+  height: min(74svh, 690px);
+  min-height: 300px;
 }
 
 .story-progress-rail {
+  align-self: center;
+  justify-content: center;
   gap: 14px;
 }
 
@@ -149,6 +148,11 @@
 
 .story-species-block {
   --species-accent: color-mix(in srgb, var(--wing-primary) 72%, #f4f1eb);
+  padding-top: 4px;
+}
+
+.story-hero-block {
+  padding-top: clamp(20px, 6vh, 64px);
 }
 
 :root[data-theme="light"] .story-species-block {
@@ -285,11 +289,12 @@
 }
 
 .story-species-block h2 {
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 2.65vw, 2.6rem);
+  font-size: clamp(1.85rem, 2.35vw, 2.35rem);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.06;
+  line-height: 1.12;
 }
 
 .species-meta-top {
@@ -302,13 +307,40 @@
   display: none;
 }
 
+.species-latin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 6px 0 18px;
+}
+
 .story-species-block .latin-name {
-  margin: 2px 0 10px;
+  margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(14.5px, 1.15vw, 17px);
+  font-size: clamp(15px, 1.08vw, 16.5px);
+  line-height: 1.35;
   color: var(--species-accent);
+}
+
+.species-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+}
+
+.species-prose p {
+  margin: 0;
+  font-size: clamp(14px, 1.02vw, 15px);
+  line-height: 1.64;
+  color: var(--text-soft);
+}
+
+.species-prose p:first-child {
+  color: var(--ink);
 }
 
 .arcgis-header h2,
@@ -333,91 +365,6 @@
 .earth-telemetry-pill,
 .explorer-species-counter {
   font-family: var(--font-mono);
-}
-
-.story-species-block .species-details-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
-  margin-bottom: 10px;
-}
-
-.species-detail-block {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.species-detail-block h3,
-.species-threats h3 {
-  margin: 0 0 2px;
-  font-size: clamp(11px, 0.85vw, 12px);
-  font-weight: 600;
-  color: var(--species-accent, var(--accent-text));
-}
-
-.species-detail-block p,
-.species-threats p {
-  margin: 0;
-  font-size: clamp(11.5px, 0.88vw, 12.8px);
-  line-height: 1.4;
-  color: var(--text-soft);
-}
-
-.species-facts-inline {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 14px;
-  margin: 4px 0 10px;
-  padding: 9px 0 0;
-  border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--wing-primary) 26%, var(--line));
-  border-radius: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.species-facts-inline dt {
-  font-size: clamp(10.5px, 0.78vw, 11.5px);
-  color: var(--muted);
-}
-
-.species-facts-inline dd {
-  font-size: clamp(11.5px, 0.9vw, 13px);
-  line-height: 1.28;
-}
-
-.species-threats {
-  width: 100%;
-  margin-top: 4px;
-  padding: 9px 0 0;
-  border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--wing-primary) 26%, var(--line));
-  border-radius: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.species-threats h3 {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.species-threats h3::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--category-color);
-  flex: 0 0 6px;
 }
 
 .explorer-section,
@@ -482,8 +429,8 @@
     font-size: 17px;
   }
   .atlas-mark {
-    width: 29px;
-    height: 29px;
+    width: 34px;
+    height: 34px;
   }
   .header-actions {
     gap: 6px;
@@ -501,6 +448,7 @@
     align-items: stretch;
   }
   .story-left-pane {
+    height: auto;
     min-height: 0;
     align-items: stretch;
   }
@@ -596,8 +544,8 @@
     font-size: 15px;
   }
   .atlas-mark {
-    width: 25px;
-    height: 25px;
+    width: 28px;
+    height: 28px;
   }
 }
 

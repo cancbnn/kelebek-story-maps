@@ -104,8 +104,7 @@ export function ButterflyShowcase({
   const [selected, setSelected] = useState<number | null>(initialSelected);
   const tur = selected === null ? null : TURLER[selected];
   return <section className="butterfly-showcase" id="kelebek-sergisi" aria-labelledby="showcase-title">
-    <header><p>3B koleksiyon</p><h2 id="showcase-title">Kelebek sergisi</h2>
-      <span>Bir kelebeğe dokunarak yakından inceleyin.</span></header>
+    <header><h2 id="showcase-title">Kelebek sergisi</h2></header>
     {tur ? (
       <div className="showcase-gallery showcase-focus">
         <button className="showcase-back" type="button" onClick={() => setSelected(null)}>← Geri</button>
@@ -119,7 +118,6 @@ export function ButterflyShowcase({
             <OrbitControls makeDefault enablePan={false} minDistance={2.3} maxDistance={8} target={[0, 0, 0]} />
           </Canvas>
         </div>
-        <p className="showcase-focus-hint">Sürükleyerek döndürün · Kaydırarak yakınlaştırın</p>
       </div>
     ) : <div className="showcase-scroll">
       <div className="showcase-gallery">

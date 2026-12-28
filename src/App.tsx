@@ -12,10 +12,11 @@ import {
 import { TURLER, type Tur } from "@/data";
 import { KAT_AD, RENK } from "@/theme";
 import { stopSceneAudio, unlockSceneAudio } from "@/audio";
-import { ExplorerBufferMap } from "@/components/ExplorerBufferMap";
 import { ButterflyShowcase } from "@/components/ButterflyShowcase";
 import { PresentationBgVideo } from "@/components/PresentationBgVideo";
 import { RightFrameAmbientGlow } from "@/components/RightFrameAmbientGlow";
+import { ThreatsSwipeSection } from "@/components/ThreatsSwipeSection";
+import { ConservationActionsSection } from "@/components/ConservationActionsSection";
 import "./space-cover.css";
 
 const SolarSystemSky = lazy(() =>
@@ -34,7 +35,7 @@ function PresentationFade({ step, children }: { step: number; children: ReactNod
       timer.current = window.setTimeout(() => {
         setLeaving(null);
         timer.current = null;
-      }, 1700);
+      }, 460);
     }
     previous.current = { step, children };
   }, [step, children]);
@@ -96,16 +97,13 @@ async function toggleFullscreen(element: HTMLElement) {
   }
 }
 
-type Theme = "dark" | "light";
-type AutoStage = "idle" | "earth" | "gallery" | "map" | "explorer";
-
 // Parçalı kaydırma zaman çizelgesi sabitleri (ekran yüksekliği birimi cinsinden)
 const HERO_UNITS = 1.0;
 const SPECIES_SPAN = 1.4;
 const LAST_SPECIES_SPAN = 1.0;
 const TOTAL_UNITS =
   HERO_UNITS + (TURLER.length - 1) * SPECIES_SPAN + LAST_SPECIES_SPAN; // 16.0
-const SENTINEL_VH = 88; // 1 birim ≈ 88svh -> rahat, net duraklı ve ortalanan geçişler
+const SENTINEL_VH = 44; // 1 birim ≈ 44svh -> daha hafif ve akıcı kaydırma
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
   const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
@@ -239,20 +237,16 @@ function getHeaderHeight(): number {
   );
 }
 
-const STAGE_LABEL: Record<AutoStage, string> = {
-  idle: "",
-  earth: "3B Dünya",
-  gallery: "Galeri",
-  map: "ArcGIS Harita ve Tablo",
-  explorer: "3B inceleme",
-};
-
 function AtlasMark() {
   return (
-    <svg className="atlas-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <path d="M19.9 19.5C15.3 11.6 9.3 7.2 4 6.5c.4 7.2 3.6 12 11.4 15.1C9.8 21.1 7.1 24 7.8 29c4.8.8 9.2-2.5 12.1-8.1M20.1 19.5C24.7 11.6 30.7 7.2 36 6.5c-.4 7.2-3.6 12-11.4 15.1 5.6-.5 8.3 2.4 7.6 7.4-4.8.8-9.2-2.5-12.1-8.1" />
-      <path d="M20 15.5v12M20 16l-3.2-4M20 16l3.2-4M8.6 11.1l8.2 8.4M31.4 11.1l-8.2 8.4" />
-    </svg>
+    <img
+      className="atlas-mark"
+      src={`${import.meta.env.BASE_URL}kanat-izleri-icon.png`}
+      alt=""
+      width={42}
+      height={42}
+      aria-hidden="true"
+    />
   );
 }
 
@@ -261,8 +255,6 @@ type IconName =
   | "chevron-right"
   | "close"
   | "arrow-down"
-  | "sun"
-  | "moon"
   | "photo"
   | "globe"
   | "expand";
@@ -284,15 +276,6 @@ function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
       {name === "chevron-right" && <path d="m6 3.5 4.5 4.5L6 12.5" />}
       {name === "close" && <path d="m4.5 4.5 7 7m0-7-7 7" />}
       {name === "arrow-down" && <path d="M8 3v10m0 0-4-4m4 4 4-4" />}
-      {name === "sun" && (
-        <>
-          <circle cx="8" cy="8" r="2.75" />
-          <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" />
-        </>
-      )}
-      {name === "moon" && (
-        <path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" />
-      )}
       {name === "photo" && (
         <>
           <rect x="2" y="3" width="12" height="10" rx="2" />
@@ -313,38 +296,7 @@ function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
   );
 }
 
-function ThemeButton({
-  theme,
-  onToggle,
-}: {
-  theme: Theme;
-  onToggle: () => void;
-}) {
-  const isLight = theme === "light";
-  return (
-    <button
-      className="header-button theme-toggle-btn"
-      type="button"
-      onClick={onToggle}
-      aria-pressed={isLight}
-      aria-label={isLight ? "Koyu temaya geç" : "Açık temaya geç"}
-      title={isLight ? "Koyu temaya geç" : "Açık temaya geç"}
-    >
-      <Icon name={isLight ? "moon" : "sun"} size={15} />
-      <span>{isLight ? "Koyu tema" : "Açık tema"}</span>
-    </button>
-  );
-}
-
-function ReferencePage({
-  theme,
-  onThemeToggle,
-  onBack,
-}: {
-  theme: Theme;
-  onThemeToggle: () => void;
-  onBack: () => void;
-}) {
+function ReferencePage({ onBack }: { onBack: () => void }) {
   useEffect(() => {
     stopSceneAudio();
   }, []);
@@ -365,9 +317,6 @@ function ReferencePage({
           <span>Kanat İzleri</span>
         </a>
         <span className="reference-header-title">Kaynakça</span>
-        <div className="header-actions">
-          <ThemeButton theme={theme} onToggle={onThemeToggle} />
-        </div>
       </header>
       <main className="references-page">
         <h1>Kaynakça</h1>
@@ -418,12 +367,13 @@ function ReferencePage({
               poligonları ve il sınırları görünümü.
             </li>
             <li>
-              Tür kayıtları <code>kelebek_türleri_endemik.xlsx</code> tablosundan;
-              nokta, yayılım alanı (<code>Buffer_dist</code>,{" "}
-              <code>Shape_Length</code>, <code>Shape_Area</code>) ve il sınırları{" "}
-              <code>kelebek_turleri_stroymaps.ppkx</code> /{" "}
-              <code>kelebek_analiz.gdb</code> katmanlarından WGS84 GeoJSON
-              biçimine aktarılmıştır.
+              Tür kayıtları <code>kelebek_analiz.gdb</code> içindeki{" "}
+              <code>kelebek_turleri_yya1</code> (Yayılım Alanı),{" "}
+              <code>kelebek_turleri_ysa1</code> (Yaşam Alanı) ve{" "}
+              <code>kelebek_turleri_nokta2</code> (Tür Noktaları) katmanları ile{" "}
+              <code>kelebek_turleri_buffer2.lyrx</code> /{" "}
+              <code>kelebek_turleri_nokta2.lyrx</code> semboloji paketlerinden
+              WGS84 GeoJSON biçimine aktarılmıştır.
             </li>
           </ul>
         </section>
@@ -531,17 +481,32 @@ function ReferencePage({
               CC-BY-NC gözlemlerinden; 10. tür (<em>Melanargia wiskotti</em>){" "}
               saha fotoğrafları{" "}
               <a
-                href="https://commons.wikimedia.org/"
+                href="https://turkiyeyabanhayati.org/"
                 target="_blank"
                 rel="noreferrer"
               >
-                Wikimedia Commons
+                Türkiye Yaban Hayatı
               </a>{" "}
-              üzerinden Zeynel Cebeci (CC BY-SA 3.0 / 4.0, Adana) arşivinden
-              alınmıştır. Fotoğrafçı atıfları her galeri önizlemesinde
-              gösterilir. 11. tür (<em>Hyponephele urartua</em>) için açık
-              lisanslı ve doğrulanmış bir saha fotoğrafı kaydı bulunamadığından
-              galeri boş bırakılmıştır.
+              ve{" "}
+              <a
+                href="https://www.adamerkelebek.org/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                AdaMerOs Kelebek Türkiye
+              </a>{" "}
+              (Zeynel Cebeci, Adana) arşivinden; 11. tür (
+              <em>Hyponephele urartua</em>) saha fotoğrafları ise{" "}
+              <a
+                href="https://www.adamerkelebek.org/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                AdaMerOs Kelebek Türkiye
+              </a>{" "}
+              (Olcay Yeğin, Halil İbrahim Sarı, Hayri Yıldırım — Hakkâri)
+              arşivinden alınmıştır. Fotoğrafçı atıfları her galeri
+              önizlemesinde gösterilir.
             </li>
             <li>
               Ortam sesleri: Gravity Sound (CC BY 4.0, Wikimedia Commons),
@@ -558,6 +523,22 @@ function ReferencePage({
               </a>{" "}
               ücretsiz stok video arşivi (Mixkit Free Stock Video License — uçuş
               ve doğal ortam kelebek klipleri).
+            </li>
+            <li>
+              Tehdit karşılaştırma fotoğrafları:{" "}
+              <a
+                href="https://earth.google.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Google Earth fotoğraf galerisi
+              </a>{" "}
+              (Yusufeli / Yusufeli Barajı, Mastra Madeni, Gülek Boğazı —
+              Ahmet Semen, Hasan Yüksel ve ilgili katkı sahipleri) ve Torul,
+              Gümüşhane yamacı için Dr. Zeynel Cebeci (CC BY-SA 3.0, Wikimedia
+              Commons). Koruma görselleri (Wikimedia Commons): Sinan Şahin (CC
+              BY 3.0), Yasinybayol (CC BY-SA 4.0), Dr. Zeynel Cebeci (CC BY-SA
+              3.0 / 4.0).
             </li>
           </ul>
         </section>
@@ -577,13 +558,23 @@ function ReferencePage({
   );
 }
 
+function ExplorerInfoPane({ tur }: { tur: Tur }) {
+  return (
+    <aside className="explorer-info-pane" aria-label={`${tur.ad} tür bilgileri`}>
+      <h3>{tur.ad}</h3>
+      <p className="explorer-info-latin">{tur.latin}</p>
+      {tur.anlatim.map((paragraph, idx) => (
+        <p key={idx} className="explorer-info-text">
+          {paragraph}
+        </p>
+      ))}
+    </aside>
+  );
+}
+
 function Story({
-  theme,
-  onThemeToggle,
   initialTurIndex = null,
 }: {
-  theme: Theme;
-  onThemeToggle: () => void;
   initialTurIndex?: number | null;
 }) {
   // 0 = Uzay/Hero giriş, 1..11 = TURLER[0..10]
@@ -597,7 +588,6 @@ function Story({
   const [explorerActive, setExplorerActive] = useState(false);
   const [explorerAudioActive, setExplorerAudioActive] = useState(false);
   const [explorerIndex, setExplorerIndex] = useState(initialTurIndex ?? 0);
-  const [explorerMapOverview, setExplorerMapOverview] = useState(false);
   const [explorerRevealed, setExplorerRevealed] = useState(false);
   const [arcgisSelectedIndex, setArcgisSelectedIndex] = useState(
     initialTurIndex ?? 0,
@@ -609,11 +599,6 @@ function Story({
     null,
   );
 
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [autoStage, setAutoStage] = useState<AutoStage>("idle");
-  const [autoIndex, setAutoIndex] = useState(0);
-  const [autoGalleryIndex, setAutoGalleryIndex] = useState(0);
-
   const trackRef = useRef<HTMLElement>(null);
   const textCardRef = useRef<HTMLDivElement>(null);
   const earthFadeRef = useRef<HTMLDivElement>(null);
@@ -622,23 +607,16 @@ function Story({
   const scrollProgressRef = useRef(0);
   const directEarthTargetRef = useRef<number | null>(null);
   const scrollTweenRef = useRef<number | null>(null);
-  const isPlayingRef = useRef(isPlaying);
   const explorerSectionRef = useRef<HTMLElement>(null);
   const explorerFrameRef = useRef<HTMLDivElement>(null);
   const lastManualScrollYRef = useRef(0);
   const prevStopRef = useRef(0);
 
-  useEffect(() => {
-    isPlayingRef.current = isPlaying;
-  }, [isPlaying]);
-
   // Tür değişince manuel sağ-çerçeve geçersiz kılmasını sıfırla
   useEffect(() => {
     if (prevStopRef.current !== activeStop) {
       prevStopRef.current = activeStop;
-      if (!isPlayingRef.current) {
-        setManualRightView(null);
-      }
+      setManualRightView(null);
     }
   }, [activeStop]);
 
@@ -733,8 +711,8 @@ function Story({
     if (previousEarthStep.current === activeStop) return;
     previousEarthStep.current = activeStop;
     const animation = earthFadeRef.current?.animate(
-      [{ opacity: 1 }, { opacity: 0.12, offset: 0.38 }, { opacity: 1 }],
-      { duration: 1600, easing: "ease-in-out" },
+      [{ opacity: 1 }, { opacity: 0.58, offset: 0.35 }, { opacity: 1 }],
+      { duration: 520, easing: "ease-out" },
     );
     return () => animation?.cancel();
   }, [activeStop]);
@@ -751,13 +729,6 @@ function Story({
       rightPhotoCount
     : 0;
 
-  const stopAutoPlay = useCallback(() => {
-    setIsPlaying(false);
-    setAutoStage("idle");
-    setAutoGalleryIndex(0);
-    setManualRightView(null);
-  }, []);
-
   const cancelScrollTween = useCallback(() => {
     if (scrollTweenRef.current !== null) {
       window.cancelAnimationFrame(scrollTweenRef.current);
@@ -766,7 +737,7 @@ function Story({
   }, []);
 
   const scrollToStop = useCallback(
-    (stopIdx: number, durationMs = 2600) => {
+    (stopIdx: number, durationMs = 850) => {
       cancelScrollTween();
       const track = trackRef.current;
       if (!track) return;
@@ -812,25 +783,22 @@ function Story({
     setExplorerActive(true);
     setExplorerIndex(safeIdx);
     setArcgisSelectedIndex(safeIdx);
-    setExplorerMapOverview(false);
   }, []);
 
 
   const openSpeciesIn3D = useCallback(
     (idx: number) => {
-      if (isPlayingRef.current) stopAutoPlay();
       selectExplorerIndex(idx);
       document
         .getElementById("sahne-3b")
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
     },
-    [selectExplorerIndex, stopAutoPlay],
+    [selectExplorerIndex],
   );
 
   const stepExplorerSpecies = useCallback((delta: number) => {
     setExplorerRevealed(true);
     setExplorerActive(true);
-    setExplorerMapOverview(false);
     setExplorerIndex((prev) => {
       const next = (prev + delta + TURLER.length) % TURLER.length;
       unlockSceneAudio(TURLER[next].habitat);
@@ -855,7 +823,7 @@ function Story({
     };
 
     const runGentleSnap = () => {
-      if (isPlayingRef.current || scrollTweenRef.current !== null) return;
+      if (scrollTweenRef.current !== null) return;
       const track = trackRef.current;
       if (!track) return;
       const vh = window.innerHeight;
@@ -895,7 +863,7 @@ function Story({
 
       const startY = window.scrollY;
       const startTime = performance.now();
-      const durationMs = 420;
+      const durationMs = 300;
       const step = (now: number) => {
         const t = Math.min(1, (now - startTime) / durationMs);
         const eased = 0.5 - 0.5 * Math.cos(t * Math.PI);
@@ -934,7 +902,7 @@ function Story({
       } else {
         displayU = reduced
           ? targetU
-          : displayU + (targetU - displayU) * (1 - Math.exp(-dt * 1.9));
+          : displayU + (targetU - displayU) * (1 - Math.exp(-dt * 7.5));
       }
 
       const state = evaluateTimeline(displayU);
@@ -969,18 +937,16 @@ function Story({
     };
 
     const scheduleTick = () => {
-      if (!isPlayingRef.current) {
-        if (Math.abs(window.scrollY - lastManualScrollYRef.current) > 40) {
-          lastManualScrollYRef.current = window.scrollY;
-          setManualRightView((prev) => (prev === null ? prev : null));
-        }
-        clearSnapTimer();
-        if (scrollTweenRef.current === null) {
-          snapTimer = window.setTimeout(() => {
-            snapTimer = null;
-            runGentleSnap();
-          }, 260);
-        }
+      if (Math.abs(window.scrollY - lastManualScrollYRef.current) > 40) {
+        lastManualScrollYRef.current = window.scrollY;
+        setManualRightView((prev) => (prev === null ? prev : null));
+      }
+      clearSnapTimer();
+      if (scrollTweenRef.current === null) {
+        snapTimer = window.setTimeout(() => {
+          snapTimer = null;
+          runGentleSnap();
+        }, 180);
       }
       if (!rafId) {
         lastTime = performance.now();
@@ -991,7 +957,6 @@ function Story({
     const onManualInput = () => {
       clearSnapTimer();
       cancelScrollTween();
-      if (isPlayingRef.current) stopAutoPlay();
     };
 
     const onKeyInput = (event: KeyboardEvent) => {
@@ -1026,96 +991,7 @@ function Story({
       window.removeEventListener("pointerdown", onManualInput);
       window.removeEventListener("keydown", onKeyInput);
     };
-  }, [cancelScrollTween, stopAutoPlay]);
-
-  // Otomatik sunum: 3B Dünya -> Sağ galeri -> sonraki tür -> ArcGIS Harita/Tablo -> #sahne-3b (son tür eşleşmiş)
-  useEffect(() => {
-    if (!isPlaying) return;
-    const currentTur = TURLER[autoIndex];
-    if (!currentTur) {
-      const t = window.setTimeout(() => stopAutoPlay(), 0);
-      return () => window.clearTimeout(t);
-    }
-
-    if (autoStage === "earth") {
-      const targetStop = autoIndex + 1;
-      scrollToStop(targetStop, 4200);
-      // Yalnızca aktif durak gerçekten hedef türe ulaşınca bekleme/galeri zamanlayıcısını başlat
-      if (activeStop !== targetStop) return;
-      const t = window.setTimeout(() => {
-        if (currentTur.galeri.length > 0) {
-          setAutoGalleryIndex(0);
-          setManualRightView({ mode: "gallery", photoIdx: 0 });
-          setAutoStage("gallery");
-        } else if (autoIndex + 1 < TURLER.length) {
-          setManualRightView(null);
-          setAutoIndex((i) => i + 1);
-          setAutoGalleryIndex(0);
-          setAutoStage("earth");
-        } else {
-          setManualRightView(null);
-          setArcgisSelectedIndex(autoIndex);
-          setAutoStage("map");
-          document
-            .getElementById("harita-ozniteli")
-            ?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, currentTur.galeri.length > 0 ? 2200 : 3400);
-      return () => window.clearTimeout(t);
-    }
-
-    if (autoStage === "gallery") {
-      const count = currentTur.galeri.length;
-      const t = window.setTimeout(() => {
-        if (autoGalleryIndex + 1 < count) {
-          const nextIdx = autoGalleryIndex + 1;
-          setAutoGalleryIndex(nextIdx);
-          setManualRightView({ mode: "gallery", photoIdx: nextIdx });
-        } else if (autoIndex + 1 < TURLER.length) {
-          setManualRightView(null);
-          setAutoIndex((i) => i + 1);
-          setAutoGalleryIndex(0);
-          setAutoStage("earth");
-        } else {
-          setManualRightView(null);
-          setArcgisSelectedIndex(autoIndex);
-          setAutoStage("map");
-          document
-            .getElementById("harita-ozniteli")
-            ?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 2800);
-      return () => window.clearTimeout(t);
-    }
-
-    if (autoStage === "map") {
-      const t = window.setTimeout(() => {
-        const finalIdx = autoIndex;
-        setExplorerIndex(finalIdx);
-        setExplorerRevealed(true);
-        setExplorerActive(true);
-        setExplorerMapOverview(false);
-        setAutoStage("explorer");
-        document
-          .getElementById("sahne-3b")
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 4200);
-      return () => window.clearTimeout(t);
-    }
-
-    if (autoStage === "explorer") {
-      const t = window.setTimeout(() => stopAutoPlay(), 6500);
-      return () => window.clearTimeout(t);
-    }
-  }, [
-    activeStop,
-    autoGalleryIndex,
-    autoIndex,
-    autoStage,
-    isPlaying,
-    scrollToStop,
-    stopAutoPlay,
-  ]);
+  }, [cancelScrollTween]);
 
   // Lightbox klavye kontrolü
   useEffect(() => {
@@ -1145,16 +1021,6 @@ function Story({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [lightbox]);
-
-  const startAutoPlay = () => {
-    const startIdx = activeStop >= 1 ? activeStop - 1 : 0;
-    unlockSceneAudio(TURLER[startIdx]?.habitat);
-    setAutoIndex(startIdx);
-    setAutoGalleryIndex(0);
-    setManualRightView(null);
-    setAutoStage("earth");
-    setIsPlaying(true);
-  };
 
   const fullscreenExplorer = () => {
     const el = explorerFrameRef.current;
@@ -1191,18 +1057,6 @@ function Story({
     setManualRightView({ mode: "gallery", photoIdx: next });
   };
 
-  const statusDisplayIdx =
-    autoStage === "explorer"
-      ? explorerIndex
-      : autoStage === "map"
-        ? arcgisSelectedIndex
-        : activeStop >= 1
-          ? activeStop - 1
-          : autoIndex;
-  const statusTransitioning =
-    autoStage === "earth" && activeStop !== autoIndex + 1;
-  const statusTur = TURLER[statusDisplayIdx] ?? TURLER[0];
-
   const activeGalleryItem = activeTur?.galeri[rightPhotoIdx] ?? null;
 
   useEffect(() => {
@@ -1218,48 +1072,13 @@ function Story({
           aria-label="Başlangıca dön"
           onClick={(event) => {
             event.preventDefault();
-            if (isPlaying) stopAutoPlay();
             scrollToStop(0);
           }}
         >
           <AtlasMark />
           <span>Kanat İzleri</span>
         </a>
-
-        <div className="header-actions">
-          <button
-            type="button"
-            className={`header-button${isPlaying ? " is-active" : ""}`}
-            onClick={() => (isPlaying ? stopAutoPlay() : startAutoPlay())}
-            aria-pressed={isPlaying}
-          >
-            {isPlaying ? "Sunumu durdur" : "Otomatik sunum"}
-          </button>
-          <ThemeButton theme={theme} onToggle={onThemeToggle} />
-        </div>
       </header>
-
-      {isPlaying && (
-        <div className="autoplay-pill" role="status" aria-live="polite">
-          <span className="autoplay-dot" />
-          <span>
-            {statusTransitioning ? (
-              <>
-                {statusDisplayIdx + 1}/{TURLER.length} · {statusTur.ad} →{" "}
-                <strong>{TURLER[autoIndex]?.ad}</strong>
-              </>
-            ) : (
-              <>
-                {statusDisplayIdx + 1}/{TURLER.length} · {statusTur.ad} ·{" "}
-                <strong>{STAGE_LABEL[autoStage]}</strong>
-              </>
-            )}
-          </span>
-          <button type="button" onClick={stopAutoPlay}>
-            Durdur
-          </button>
-        </div>
-      )}
 
       <main>
         {/* İki sütunlu uzayda 3B Dünya + sağ çerçevede fade'li galeri scrollytelling alanı */}
@@ -1303,7 +1122,6 @@ function Story({
                     title="Uzay görünümü"
                     className={`rail-dot${activeStop === 0 ? " is-active" : ""}`}
                     onClick={() => {
-                      if (isPlaying) stopAutoPlay();
                       setManualRightView(null);
                       scrollToStop(0);
                     }}
@@ -1321,7 +1139,6 @@ function Story({
                         } as CSSProperties
                       }
                       onClick={() => {
-                        if (isPlaying) stopAutoPlay();
                         setManualRightView(null);
                         scrollToStop(idx + 1);
                       }}
@@ -1371,94 +1188,45 @@ function Story({
                         } as CSSProperties
                       }
                     >
-                      <div className="species-meta-top">
-                        <span className="species-index">
-                          {String(activeTur.siraNo).padStart(2, "0")} /{" "}
-                          {TURLER.length}
-                        </span>
+                      <h2>{activeTur.ad}</h2>
+                      <div className="species-latin-row">
+                        <p className="latin-name">{activeTur.latin}</p>
                         <span className="risk-pill">
                           <i style={{ backgroundColor: RENK[activeTur.kat] }} />
                           <strong>{activeTur.kat}</strong>
                           <span>{KAT_AD[activeTur.kat]}</span>
                         </span>
-                        <nav className="mobile-species-nav" aria-label="Türler arasında gezin">
-                          <button
-                            type="button"
-                            aria-label="Önceki durağa git"
-                            onClick={() => {
-                              if (isPlaying) stopAutoPlay();
-                              setManualRightView(null);
-                              scrollToStop(activeStop - 1);
-                            }}
-                          >
-                            <Icon name="chevron-left" />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="Sonraki türe git"
-                            disabled={activeStop >= TURLER.length}
-                            onClick={() => {
-                              if (isPlaying) stopAutoPlay();
-                              setManualRightView(null);
-                              scrollToStop(activeStop + 1);
-                            }}
-                          >
-                            <Icon name="chevron-right" />
-                          </button>
-                        </nav>
                       </div>
 
-                      <h2>{activeTur.ad}</h2>
-                      <p className="latin-name">{activeTur.latin}</p>
-
-                      <div className="species-details-grid">
-                        <div className="species-detail-block">
-                          <h3>Fiziksel özellikler</h3>
-                          <p>{activeTur.fiziksel}</p>
-                        </div>
-                        <div className="species-detail-block">
-                          <h3>Yaşam alanı</h3>
-                          <p>{activeTur.yasamAlani}</p>
-                        </div>
+                      <div className="species-prose">
+                        {activeTur.anlatim.map((paragraph, idx) => (
+                          <p key={idx}>{paragraph}</p>
+                        ))}
                       </div>
 
-                      <dl className="species-facts-inline">
-                        <div>
-                          <dt>Bölge</dt>
-                          <dd>{activeTur.bolge}</dd>
-                        </div>
-                        <div>
-                          <dt>Yükselti</dt>
-                          <dd>{activeTur.rakim} m</dd>
-                        </div>
-                        <div>
-                          <dt>Uçuş dönemi</dt>
-                          <dd>{activeTur.ucusDonemi}</dd>
-                        </div>
-                        <div>
-                          <dt>Yayılım alanı</dt>
-                          <dd>
-                            {activeTur.ysaKm2} km²{" "}
-                            <span>· r = {activeTur.yaricapKm} km</span>
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>Kanat açıklığı</dt>
-                          <dd>~{activeTur.aciklikCm.toFixed(1)} cm</dd>
-                        </div>
-                        <div>
-                          <dt>Koordinat</dt>
-                          <dd>
-                            {activeTur.lat.toFixed(2)}° K,{" "}
-                            {activeTur.lon.toFixed(2)}° D
-                          </dd>
-                        </div>
-                      </dl>
-
-                      <div className="species-threats">
-                        <h3>Neden tehlikede?</h3>
-                        <p>{activeTur.nedenTehlikede}</p>
-                      </div>
+                      <nav className="mobile-species-nav" aria-label="Türler arasında gezin">
+                        <button
+                          type="button"
+                          aria-label="Önceki durağa git"
+                          onClick={() => {
+                            setManualRightView(null);
+                            scrollToStop(activeStop - 1);
+                          }}
+                        >
+                          <Icon name="chevron-left" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Sonraki türe git"
+                          disabled={activeStop >= TURLER.length}
+                          onClick={() => {
+                            setManualRightView(null);
+                            scrollToStop(activeStop + 1);
+                          }}
+                        >
+                          <Icon name="chevron-right" />
+                        </button>
+                      </nav>
                     </article>
                   )}
                   </PresentationFade>
@@ -1648,15 +1416,27 @@ function Story({
           </div>
         </section>
 
-        {/* ArcGIS Pro Paketi: Harita (Sol) ve Öznitelik Tablosu (Sağ) */}
+        {/* Başlıca tehditler — gerçek olaylar ve önce/sonra kaydırmalı görsel */}
+        <ThreatsSwipeSection />
+
+        {/* ArcGIS Pro Paketi: YYA / YSA / Nokta Haritası ve Türkçe Öznitelik Tablosu */}
         <ArcGisAttributeSection
           selectedIndex={arcgisSelectedIndex}
-          theme={theme}
+          theme="dark"
           onSelectSpecies={setArcgisSelectedIndex}
           onOpenIn3D={openSpeciesIn3D}
         />
 
-        {/* Tam Ekrana Sığan Yeniden Tasarlanmış 3B Sahne + Buffer Harita Bölümü */}
+        {/* Koruma ve Gelecek — Neler yapılabilir? */}
+        <ConservationActionsSection
+          onExplore3D={() => {
+            document
+              .getElementById("sahne-3b")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+        />
+
+        {/* Tam Ekrana Sığan 3B Yaşam Alanı Bölümü (Sol bilgi paneli + Sağ 3B sahne) */}
         <section
           ref={explorerSectionRef}
           id="sahne-3b"
@@ -1672,13 +1452,7 @@ function Story({
             ref={explorerFrameRef}
           >
             <div className="unified-explorer-body">
-              <ExplorerBufferMap
-                activeTur={explorerTur}
-                overview={explorerMapOverview}
-                theme={theme}
-                onToggleOverview={() => setExplorerMapOverview((v) => !v)}
-                onSelectSpecies={selectExplorerIndex}
-              />
+              <ExplorerInfoPane tur={explorerTur} />
 
               <div className="explorer-scene-pane">
                 {explorerActive ? (
@@ -1711,22 +1485,17 @@ function Story({
           </div>
         </section>
 
-        <ButterflyShowcase theme={theme} />
+        <ButterflyShowcase theme="dark" />
 
         <footer
           className={`closing${footerVisible ? " is-visible" : ""}`}
           id="bitis"
         >
-          <p>
-            Tür kayıtları ve yayılım poligonları çalışma coğrafi veritabanından
-            alınmıştır; 3B kayalık ortam görselleştirmesi temsili niteliktedir.
-          </p>
           <div className="closing-links">
             <a
               href="#baslangic"
               onClick={(event) => {
                 event.preventDefault();
-                if (isPlaying) stopAutoPlay();
                 scrollToStop(0);
               }}
             >
@@ -1813,18 +1582,16 @@ function Story({
   );
 }
 
-type EmbedMode = "tam" | "sunum" | "harita" | "3b" | "sergi";
+type EmbedMode = "tam" | "sunum" | "tehditler" | "harita" | "koruma" | "3b" | "sergi";
 
 interface EmbedConfig {
   mode: EmbedMode | null;
   turIndex: number | null;
-  theme: Theme | null;
-  hideUi: boolean;
 }
 
 function readEmbedConfig(): EmbedConfig {
   if (typeof window === "undefined") {
-    return { mode: null, turIndex: null, theme: null, hideUi: false };
+    return { mode: null, turIndex: null };
   }
   const params = new URLSearchParams(window.location.search);
   const rawEmbed = (params.get("embed") ?? "").toLowerCase().trim();
@@ -1836,8 +1603,12 @@ function readEmbedConfig(): EmbedConfig {
     rawEmbed === "earth"
   ) {
     mode = "sunum";
+  } else if (rawEmbed === "tehditler" || rawEmbed === "threats") {
+    mode = "tehditler";
   } else if (rawEmbed === "harita" || rawEmbed === "map") {
     mode = "harita";
+  } else if (rawEmbed === "koruma" || rawEmbed === "conservation") {
+    mode = "koruma";
   } else if (
     rawEmbed === "3b" ||
     rawEmbed === "scene" ||
@@ -1854,37 +1625,24 @@ function readEmbedConfig(): EmbedConfig {
       ? rawTur - 1
       : null;
 
-  const rawTheme = params.get("theme");
-  const theme: Theme | null =
-    rawTheme === "light" || rawTheme === "dark" ? rawTheme : null;
-
   return {
     mode,
     turIndex,
-    theme,
-    hideUi: params.get("ui") === "minimal",
   };
 }
 
 function EmbedView({
   embed,
   initialTurIndex,
-  hideUi,
-  theme,
-  onThemeToggle,
 }: {
   embed: Exclude<EmbedMode, "tam">;
   initialTurIndex: number | null;
-  hideUi: boolean;
-  theme: Theme;
-  onThemeToggle: () => void;
 }) {
   const [localView, setLocalView] = useState<Exclude<EmbedMode, "tam">>(embed);
   const [activeStop, setActiveStop] = useState(
     initialTurIndex !== null ? initialTurIndex + 1 : 0,
   );
   const [selectedIdx, setSelectedIdx] = useState(initialTurIndex ?? 0);
-  const [mapOverview, setMapOverview] = useState(false);
   const [galleryState, setGalleryState] = useState<{
     open: boolean;
     photoIdx: number;
@@ -1963,15 +1721,7 @@ function EmbedView({
     setGalleryState({ open: false, photoIdx: 0 });
   };
 
-  const selectExplorerIndex = useCallback((idx: number) => {
-    const safeIdx = Math.max(0, Math.min(TURLER.length - 1, idx));
-    unlockSceneAudio(TURLER[safeIdx].habitat);
-    setSelectedIdx(safeIdx);
-    setMapOverview(false);
-  }, []);
-
   const stepExplorerSpecies = useCallback((delta: number) => {
-    setMapOverview(false);
     setSelectedIdx((prev) => {
       const next = (prev + delta + TURLER.length) % TURLER.length;
       unlockSceneAudio(TURLER[next].habitat);
@@ -1999,32 +1749,18 @@ function EmbedView({
 
   return (
     <div className={`embed-shell embed-mode-${localView}`}>
-      {(!hideUi || (embed === "harita" && localView === "3b")) && (
+      {embed === "harita" && localView === "3b" && (
         <div className="embed-floating-bar">
-          {embed === "harita" && localView === "3b" && (
-            <button
-              type="button"
-              className="embed-floating-btn"
-              onClick={() => {
-                stopSceneAudio();
-                setLocalView("harita");
-              }}
-            >
-              ← Haritaya dön
-            </button>
-          )}
-          {!hideUi && (
-            <button
-              type="button"
-              className="embed-floating-btn"
-              onClick={onThemeToggle}
-              aria-pressed={theme === "light"}
-              aria-label={theme === "light" ? "Koyu temaya geç" : "Açık temaya geç"}
-            >
-              <Icon name={theme === "light" ? "moon" : "sun"} size={14} />
-              <span>{theme === "light" ? "Koyu" : "Açık"}</span>
-            </button>
-          )}
+          <button
+            type="button"
+            className="embed-floating-btn"
+            onClick={() => {
+              stopSceneAudio();
+              setLocalView("harita");
+            }}
+          >
+            ← Haritaya dön
+          </button>
         </div>
       )}
 
@@ -2115,11 +1851,9 @@ function EmbedView({
                           } as CSSProperties
                         }
                       >
-                        <div className="species-meta-top">
-                          <span className="species-index">
-                            {String(activeTur.siraNo).padStart(2, "0")} /{" "}
-                            {TURLER.length}
-                          </span>
+                        <h2>{activeTur.ad}</h2>
+                        <div className="species-latin-row">
+                          <p className="latin-name">{activeTur.latin}</p>
                           <span className="risk-pill">
                             <i
                               style={{ backgroundColor: RENK[activeTur.kat] }}
@@ -2128,53 +1862,10 @@ function EmbedView({
                             <span>{KAT_AD[activeTur.kat]}</span>
                           </span>
                         </div>
-                        <h2>{activeTur.ad}</h2>
-                        <p className="latin-name">{activeTur.latin}</p>
-                        <div className="species-details-grid">
-                          <div className="species-detail-block">
-                            <h3>Fiziksel özellikler</h3>
-                            <p>{activeTur.fiziksel}</p>
-                          </div>
-                          <div className="species-detail-block">
-                            <h3>Yaşam alanı</h3>
-                            <p>{activeTur.yasamAlani}</p>
-                          </div>
-                        </div>
-                        <dl className="species-facts-inline">
-                          <div>
-                            <dt>Bölge</dt>
-                            <dd>{activeTur.bolge}</dd>
-                          </div>
-                          <div>
-                            <dt>Yükselti</dt>
-                            <dd>{activeTur.rakim} m</dd>
-                          </div>
-                          <div>
-                            <dt>Uçuş dönemi</dt>
-                            <dd>{activeTur.ucusDonemi}</dd>
-                          </div>
-                          <div>
-                            <dt>Yayılım alanı</dt>
-                            <dd>
-                              {activeTur.ysaKm2} km²{" "}
-                              <span>· r = {activeTur.yaricapKm} km</span>
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Kanat açıklığı</dt>
-                            <dd>~{activeTur.aciklikCm.toFixed(1)} cm</dd>
-                          </div>
-                          <div>
-                            <dt>Koordinat</dt>
-                            <dd>
-                              {activeTur.lat.toFixed(2)}° K,{" "}
-                              {activeTur.lon.toFixed(2)}° D
-                            </dd>
-                          </div>
-                        </dl>
-                        <div className="species-threats">
-                          <h3>Neden tehlikede?</h3>
-                          <p>{activeTur.nedenTehlikede}</p>
+                        <div className="species-prose">
+                          {activeTur.anlatim.map((paragraph, idx) => (
+                            <p key={idx}>{paragraph}</p>
+                          ))}
                         </div>
                       </article>
                     )}
@@ -2376,10 +2067,12 @@ function EmbedView({
         </>
       )}
 
+      {localView === "tehditler" && <ThreatsSwipeSection />}
+
       {localView === "harita" && (
         <ArcGisAttributeSection
           selectedIndex={selectedIdx}
-          theme={theme}
+          theme="dark"
           initialPanelOpen={initialTurIndex !== null}
           onSelectSpecies={setSelectedIdx}
           onOpenIn3D={(idx) => {
@@ -2389,6 +2082,8 @@ function EmbedView({
           }}
         />
       )}
+
+      {localView === "koruma" && <ConservationActionsSection />}
 
       {localView === "3b" && (
         <section
@@ -2400,13 +2095,7 @@ function EmbedView({
             ref={explorerFrameRef}
           >
             <div className="unified-explorer-body">
-              <ExplorerBufferMap
-                activeTur={explorerTur}
-                overview={mapOverview}
-                theme={theme}
-                onToggleOverview={() => setMapOverview((v) => !v)}
-                onSelectSpecies={selectExplorerIndex}
-              />
+              <ExplorerInfoPane tur={explorerTur} />
               <div className="explorer-scene-pane">
                 <Suspense
                   fallback={
@@ -2434,68 +2123,22 @@ function EmbedView({
       )}
 
       {localView === "sergi" && (
-        <ButterflyShowcase theme={theme} initialSelected={initialTurIndex} />
+        <ButterflyShowcase theme="dark" initialSelected={initialTurIndex} />
       )}
     </div>
   );
 }
 
-function readInitialTheme(forcedTheme: Theme | null): Theme {
-  if (forcedTheme === "light" || forcedTheme === "dark") return forcedTheme;
-  try {
-    const saved = localStorage.getItem("kanat-izleri-theme");
-    if (saved === "light" || saved === "dark") return saved;
-  } catch {
-    // Depolama kullanılamıyor
-  }
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-color-scheme: light)").matches
-  ) {
-    return "light";
-  }
-  return "dark";
-}
-
 function App() {
   const [embedConfig] = useState<EmbedConfig>(readEmbedConfig);
-  const [theme, setTheme] = useState<Theme>(() =>
-    readInitialTheme(embedConfig.theme),
-  );
-  const [manualTheme, setManualTheme] = useState<boolean>(() => {
-    if (embedConfig.theme) return false;
-    try {
-      const saved = localStorage.getItem("kanat-izleri-theme");
-      return saved === "light" || saved === "dark";
-    } catch {
-      return false;
-    }
-  });
   const [isReferencesPage, setIsReferencesPage] = useState(isKaynakcaLocation);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = "dark";
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#1a1f24" : "#f7f7f2");
-    if (manualTheme) {
-      try {
-        localStorage.setItem("kanat-izleri-theme", theme);
-      } catch {
-        // Depolama kullanılamıyor
-      }
-    }
-  }, [manualTheme, theme]);
-
-  useEffect(() => {
-    if (manualTheme || embedConfig.theme || !window.matchMedia) return;
-    const media = window.matchMedia("(prefers-color-scheme: light)");
-    const onChange = (event: MediaQueryListEvent) => {
-      setTheme(event.matches ? "light" : "dark");
-    };
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, [embedConfig.theme, manualTheme]);
+      ?.setAttribute("content", "#1a1f24");
+  }, []);
 
   useEffect(() => {
     const updateRoute = () => {
@@ -2533,19 +2176,11 @@ function App() {
     }
   }, [embedConfig.mode, isReferencesPage]);
 
-  const toggleTheme = () => {
-    setManualTheme(true);
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
-  };
-
   if (embedConfig.mode && embedConfig.mode !== "tam") {
     return (
       <EmbedView
         embed={embedConfig.mode}
         initialTurIndex={embedConfig.turIndex}
-        hideUi={embedConfig.hideUi}
-        theme={theme}
-        onThemeToggle={toggleTheme}
       />
     );
   }
@@ -2553,17 +2188,9 @@ function App() {
   return (
     <div className="site-shell">
       {isReferencesPage ? (
-        <ReferencePage
-          theme={theme}
-          onThemeToggle={toggleTheme}
-          onBack={handleBackFromReferences}
-        />
+        <ReferencePage onBack={handleBackFromReferences} />
       ) : (
-        <Story
-          theme={theme}
-          onThemeToggle={toggleTheme}
-          initialTurIndex={embedConfig.turIndex}
-        />
+        <Story initialTurIndex={embedConfig.turIndex} />
       )}
     </div>
   );

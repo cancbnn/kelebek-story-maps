@@ -35,6 +35,7 @@ export interface Tur {
   fiziksel: string;
   yasamAlani: string;
   nedenTehlikede: string;
+  anlatim: string[];
   ysaKm2: number;
   yaricapKm: number;
   lon: number;
@@ -125,55 +126,73 @@ const rotaTipleri: RotaTipi[] = [
 const rawGaleri: Record<number, GaleriOgesi[]> = {
   1: [
     { src: "gallery/tur-01/1.jpg", caption: "Çokgözlü Hatay Mavisi — saha fotoğrafı", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-01/2.jpg", caption: "Çokgözlü Hatay Mavisi — kanat altı deseni", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-01/3.jpg", caption: "Çokgözlü Hatay Mavisi — doğal ortamda", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-01/2.jpg", caption: "Çokgözlü Hatay Mavisi — saha fotoğrafı", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-01/3.jpg", caption: "Çokgözlü Hatay Mavisi — saha fotoğrafı", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-01/4.jpg", caption: "Çokgözlü Hatay Mavisi — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
   ],
   2: [
     { src: "gallery/tur-02/1.jpg", caption: "Torul Çokgözlüsü — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-02/2.jpg", caption: "Torul Çokgözlüsü — yakın görünüm", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-02/3.jpg", caption: "Torul Çokgözlüsü — kanat detayı", credit: "Lale Çaktı (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-02/2.jpg", caption: "Torul Çokgözlüsü — saha fotoğrafı", credit: "Lale Çaktı (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-02/3.jpg", caption: "Torul Çokgözlüsü — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-02/4.jpg", caption: "Torul Çokgözlüsü — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
   ],
   3: [
     { src: "gallery/tur-03/1.jpg", caption: "Mezopotamya Çokgözlüsü — saha fotoğrafı", credit: "Emine Aksoy (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-03/2.jpg", caption: "Mezopotamya Çokgözlüsü — kanat yüzeyi", credit: "Tülay Özdemir (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-03/3.jpg", caption: "Mezopotamya Çokgözlüsü — doğal ortamda", credit: "Lale Çaktı (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-03/2.jpg", caption: "Mezopotamya Çokgözlüsü — saha fotoğrafı", credit: "Tülay Özdemir (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-03/3.jpg", caption: "Mezopotamya Çokgözlüsü — saha fotoğrafı", credit: "Lale Çaktı (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-03/4.jpg", caption: "Mezopotamya Çokgözlüsü — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
   ],
   4: [
     { src: "gallery/tur-04/1.jpg", caption: "Çokgözlü Teresya — saha fotoğrafı", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-04/2.jpg", caption: "Çokgözlü Teresya — kanat deseni", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-04/3.jpg", caption: "Çokgözlü Teresya — doğal ortamda", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-04/2.jpg", caption: "Çokgözlü Teresya — saha fotoğrafı", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-04/3.jpg", caption: "Çokgözlü Teresya — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-04/4.jpg", caption: "Çokgözlü Teresya — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
   ],
   5: [
     { src: "gallery/tur-05/1.jpg", caption: "Tanker’in Çokgözlüsü — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-05/2.jpg", caption: "Tanker’in Çokgözlüsü — yüksek yaylada", credit: "ufuk karaca (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-05/3.jpg", caption: "Tanker’in Çokgözlüsü — kanat altı", credit: "ufuk karaca (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-05/2.jpg", caption: "Tanker’in Çokgözlüsü — saha fotoğrafı", credit: "ufuk karaca (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-05/3.jpg", caption: "Tanker’in Çokgözlüsü — saha fotoğrafı", credit: "Markus Dumke (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-05/4.jpg", caption: "Tanker’in Çokgözlüsü — saha fotoğrafı", credit: "Markus Dumke (CC-BY-NC, iNaturalist)" },
   ],
   6: [
     { src: "gallery/tur-06/1.jpg", caption: "Merhaba Çokgözlüsü — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-06/2.jpg", caption: "Merhaba Çokgözlüsü — Çoruh vadisi", credit: "Markus Dumke (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-06/3.jpg", caption: "Merhaba Çokgözlüsü — kanat detayı", credit: "ufuk karaca (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-06/2.jpg", caption: "Merhaba Çokgözlüsü — saha fotoğrafı", credit: "Markus Dumke (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-06/3.jpg", caption: "Merhaba Çokgözlüsü — saha fotoğrafı", credit: "ufuk karaca (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-06/4.jpg", caption: "Merhaba Çokgözlüsü — saha fotoğrafı", credit: "Emine Aksoy (CC-BY-NC, iNaturalist)" },
   ],
   7: [
     { src: "gallery/tur-07/1.jpg", caption: "Artvin Çokgözlüsü — saha fotoğrafı", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-07/2.jpg", caption: "Artvin Çokgözlüsü — yakın görünüm", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-07/3.jpg", caption: "Artvin Çokgözlüsü — doğal ortamda", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-07/2.jpg", caption: "Artvin Çokgözlüsü — saha fotoğrafı", credit: "Markus Dumke (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-07/3.jpg", caption: "Artvin Çokgözlüsü — saha fotoğrafı", credit: "Markus Dumke (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-07/4.jpg", caption: "Artvin Çokgözlüsü — saha fotoğrafı", credit: "ufuk karaca (CC-BY-NC, iNaturalist)" },
   ],
   8: [
     { src: "gallery/tur-08/1.jpg", caption: "Carbonell Mavisi — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-08/2.jpg", caption: "Carbonell Mavisi — kanat altı deseni", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-08/3.jpg", caption: "Carbonell Mavisi — doğal ortamda", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-08/2.jpg", caption: "Carbonell Mavisi — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-08/3.jpg", caption: "Carbonell Mavisi — saha fotoğrafı", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-08/4.jpg", caption: "Carbonell Mavisi — saha fotoğrafı", credit: "Emine Aksoy (CC-BY-NC, iNaturalist)" },
   ],
   9: [
     { src: "gallery/tur-09/1.jpg", caption: "Çokgözlü İfikarmon — saha fotoğrafı", credit: "Graeme Davis (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-09/2.jpg", caption: "Çokgözlü İfikarmon — yakın görünüm", credit: "Lale Çaktı (CC-BY-NC, iNaturalist)" },
-    { src: "gallery/tur-09/3.jpg", caption: "Çokgözlü İfikarmon — doğal ortamda", credit: "Lale Çaktı (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-09/2.jpg", caption: "Çokgözlü İfikarmon — saha fotoğrafı", credit: "Lale Çaktı (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-09/3.jpg", caption: "Çokgözlü İfikarmon — saha fotoğrafı", credit: "Mehmet Çelik (CC-BY-NC, iNaturalist)" },
+    { src: "gallery/tur-09/4.jpg", caption: "Çokgözlü İfikarmon — saha fotoğrafı", credit: "Murat Kurtel (CC-BY-NC, iNaturalist)" },
   ],
   10: [
-    { src: "gallery/tur-10/1.jpg", caption: "Wiskott’un Akdeniz Melikesi — kanat altı (Balcalı, Adana)", credit: "Zeynel Cebeci (CC BY-SA 4.0, Wikimedia Commons)" },
-    { src: "gallery/tur-10/2.jpg", caption: "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)", credit: "Zeynel Cebeci (CC BY-SA 3.0, Wikimedia Commons)" },
-    { src: "gallery/tur-10/3.jpg", caption: "Wiskott’un Akdeniz Melikesi — erkek birey, kanat altı (Adana)", credit: "Zeynel Cebeci (CC BY-SA 3.0, Wikimedia Commons)" },
+    { src: "gallery/tur-10/1.png", caption: "Wiskott’un Akdeniz Melikesi — saha fotoğrafı", credit: "Türkiye Yaban Hayatı (turkiyeyabanhayati.org)" },
+    { src: "gallery/tur-10/2.jpg", caption: "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)", credit: "Zeynel Cebeci (AdaMerOs Kelebek Türkiye)" },
+    { src: "gallery/tur-10/3.jpg", caption: "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)", credit: "Zeynel Cebeci (AdaMerOs Kelebek Türkiye)" },
+    { src: "gallery/tur-10/4.jpg", caption: "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)", credit: "Zeynel Cebeci (AdaMerOs Kelebek Türkiye)" },
+    { src: "gallery/tur-10/5.jpg", caption: "Wiskott’un Akdeniz Melikesi — saha fotoğrafı (Adana)", credit: "Zeynel Cebeci (AdaMerOs Kelebek Türkiye)" },
   ],
-  11: [],
+  11: [
+    { src: "gallery/tur-11/1.jpg", caption: "Urartu Esmer Perisi — saha fotoğrafı (Hakkâri)", credit: "Olcay Yeğin (AdaMerOs Kelebek Türkiye)" },
+    { src: "gallery/tur-11/2.jpg", caption: "Urartu Esmer Perisi — saha fotoğrafı (Hakkâri)", credit: "Halil İbrahim Sarı (AdaMerOs Kelebek Türkiye)" },
+    { src: "gallery/tur-11/3.jpg", caption: "Urartu Esmer Perisi — yakın görünüm (Hakkâri)", credit: "Halil İbrahim Sarı (AdaMerOs Kelebek Türkiye)" },
+    { src: "gallery/tur-11/4.jpg", caption: "Urartu Esmer Perisi — saha fotoğrafı (Hakkâri)", credit: "Hayri Yıldırım (AdaMerOs Kelebek Türkiye)" },
+    { src: "gallery/tur-11/5.jpg", caption: "Urartu Esmer Perisi — yakın görünüm (Hakkâri)", credit: "Hayri Yıldırım (AdaMerOs Kelebek Türkiye)" },
+    { src: "gallery/tur-11/6.jpg", caption: "Urartu Esmer Perisi — saha fotoğrafı (Hakkâri)", credit: "Hayri Yıldırım (AdaMerOs Kelebek Türkiye)" },
+  ],
 };
 
 const turKayitlari: Omit<
@@ -198,6 +217,11 @@ const turKayitlari: Omit<
       "Hatay çevresinde ~1500 m yükseltideki güneşli, taşlık ve seyrek bitki örtülü kireçtaşı yamaçlarında yaşar.",
     nedenTehlikede:
       "Bilinen yayılımı yalnızca 10 km² ile sınırlıdır; kentsel büyüme, hayvancılık, madencilik, yol koridorları ve kirlilik tekil yaşam alanını doğrudan parçalamaktadır.",
+    anlatim: [
+      "Çokgözlü Hatay Mavisi, dünyada yalnızca Hatay’ın yüksek kesimlerindeki güneşli ve taşlık kireçtaşı yamaçlarından bilinen, Türkiye’nin en nadir endemik kelebeklerinden biridir. Yaklaşık 3,2 cm kanat açıklığına sahip erkeklerin üst yüzü koyu parıltılı mavi-menekşe tonlarında ve ince koyu kenar bantlıdır; alt yüzde gri-kahverengi zemin üzerinde belirgin siyah-beyaz benek sıraları ile kenarlarda turuncu lekeler dikkat çeker.",
+      "1500 metre civarındaki seyrek bitki örtülü kayalık yamaçlarda yaşayan tür, ergin olarak mayıs, haziran ve temmuz ayları boyunca uçar. Bilinen yaşam alanı yalnızca 10 km² ile sınırlıdır; bu kadar dar bir alana sıkışmış olması, kelebeği yerel ölçekteki her türlü çevresel müdahaleye karşı son derece kırılgan kılar.",
+      "Konut ve kentsel alan genişlemesi, hayvancılık ve çiftçilik baskısı, enerji üretimi ile madencilik faaliyetleri, ulaşım ve hizmet koridorları, kirlilik ve doğal sistemlerdeki değişiklikler türün tekil yaşam alanını doğrudan parçalamakta ve geleceğini kritik tehlike altına sokmaktadır.",
+    ],
     ysaKm2: 10,
     yaricapKm: 1.78,
     lat: 36.3,
@@ -221,6 +245,11 @@ const turKayitlari: Omit<
       "1100–1200 m bandındaki kuru, taşlık ve seyrek çalılıklı dağ etekleri ile vadi yamaçlarında uçar.",
     nedenTehlikede:
       "Toplam yayılım alanı yaklaşık 12 km²'dir; çok kısa yaz uçuş dönemi nedeniyle madencilik kaynaklı habitat tahribatı yerel kolonileri hızla yok edebilir.",
+    anlatim: [
+      "Torul Çokgözlüsü, Gümüşhane, Sivas, Tokat ve Yozgat çevresindeki kuru, taşlık ve seyrek çalılıklı dağ etekleri ile vadi yamaçlarında yaşayan endemik bir türdür. Yaklaşık 3,0 cm kanat açıklığıyla küçük yapılıdır; kanat üstü koyu kahverengi ve turuncu ayçıklı kenarlara, alt yüzü ise krem-boz zemin üzerinde belirgin koyu beneklere ve arka kanatta ayırt edici beyaz bir kama izine sahiptir.",
+      "Türün ergin bireyleri 1100–1200 metre yükselti bandında yalnızca temmuz sonu ile ağustos ortası arasındaki çok kısa yaz döneminde gözlenir. Bilinen yaşam alanı yaklaşık 12 km² gibi sınırlı bir yüzeye yayıldığından, yerel popülasyonların tamamı dar ve birbirinden hassas mikro-habitatlara bağımlıdır.",
+      "Kayıtlı yaşam alanları üzerindeki başlıca baskı madencilik faaliyetleridir. Uçuş penceresinin çok kısa olması nedeniyle habitat tahribatına yol açan tek bir kazı ya da yüzey bozulması, bölgedeki kolonilerin üreme döngüsünü keserek hızla yok olmalarına neden olabilir.",
+    ],
     ysaKm2: 12,
     yaricapKm: 1.95,
     lat: 40.55,
@@ -245,6 +274,11 @@ const turKayitlari: Omit<
       "1100–1900 m arası açık kayalık bozkırlar, gevenli yüksek sırtlar ve kurak dağ yamaçlarını tercih eder.",
     nedenTehlikede:
       "Kısa uçuş penceresine sahiptir; tarımsal genişleme, yol koridorları ve kentsel baskı kopuk popülasyonların genetik bağlantısını zayıflatmaktadır.",
+    anlatim: [
+      "Mezopotamya Çokgözlüsü, Doğu ve Güneydoğu Anadolu’nun açık kayalık bozkırlarını, gevenli yüksek sırtlarını ve kurak dağ yamaçlarını yurt edinmiş gösterişli bir endemiktir. Yaklaşık 3,6 cm kanat açıklığıyla orta boylu sayılır; erkeklerin üst yüzü parlak gök mavisi ve siyah kenar çizgilidir, alt yüzü ise sıcak sütlü kahverengi zeminde kalın beyaz kenarlı göz benekleri taşır.",
+      "Adıyaman, Erzincan ve Malatya hattında 1100–1900 metre yükseltiler arasında yaşayan tür, ergin olarak temmuz ortası ile ağustos başı arasındaki kısa pencerede uçar. Toplam yaşam alanı yaklaşık 160 km² olarak değerlendirilse de bu alan birbirinden kopuk dağ yamaçları halinde parçalı bir dağılım gösterir.",
+      "Tarım ve su ürünleri yetiştiriciliği kaynaklı arazi dönüşümü, ulaşım ve hizmet koridorları, biyolojik kaynakların kullanımı, doğal sistemlerdeki değişiklikler ile kentsel baskı türün yaşam alanlarını parçalayarak kopuk koloniler arasındaki genetik bağlantıyı zayıflatmaktadır.",
+    ],
     ysaKm2: 160,
     yaricapKm: 7.14,
     lat: 37.83,
@@ -269,6 +303,11 @@ const turKayitlari: Omit<
       "Doğu Toroslar'da 1200–1750 m yükseltilerdeki taşlık açıklıklar ve çalılıklar arası güneşli yamaçlarda bulunur.",
     nedenTehlikede:
       "Listedeki en dar yayılım alanına (~4 km²) sahiptir; yol çalışmaları, biyolojik kaynak kullanımı ve yapılaşma tek bir küçük müdahalede ağır kayıp riski yaratır.",
+    anlatim: [
+      "Çokgözlü Teresya, Doğu Toroslar’ın Adana kesimindeki taşlık açıklıklar ve çalılıklar arasındaki güneşli yamaçlardan bilinen, Türkiye’nin en dar yayılımlı endemik kelebeklerinden biridir. Yaklaşık 3,2 cm kanat açıklığına sahip erkeklerin üst yüzü metalik turkuaz-mavi parıltılıdır; alt yüzünde açık gri-kahverengi zemin üzerinde keskin siyah benekler ve arka kanatta soluk beyaz bir şerit bulunur.",
+      "1200–1750 metre yükseltiler arasında yaşayan tür, haziran sonu ile ağustos ortası arasında erginleşir. Listedeki en dar yaşam alanına — yalnızca yaklaşık 4 km²’ye — sahip olması, onu en küçük ölçekli arazi değişimlerine karşı bile savunmasız bırakmaktadır.",
+      "Ulaşım ve hizmet koridorlarının genişlemesi, biyolojik kaynakların kullanımı ve konut ile kentsel yapılaşma baskısı, bu küçük yaşam alanını doğrudan daraltmakta; tek bir müdahalede dahi popülasyonda ağır kayıp riski oluşturmaktadır.",
+    ],
     ysaKm2: 4,
     yaricapKm: 1.13,
     lat: 37.82,
@@ -293,6 +332,11 @@ const turKayitlari: Omit<
       "1400–1600 m bandındaki serin, rüzgârlı Doğu Anadolu yaylaları ve otsu bozkır sırtlarında yaşar.",
     nedenTehlikede:
       "80 km²'lik parçalı yayılımında aşırı otlatma, hayvancılık baskısı ve madencilik faaliyetleri tırtıl konukçu bitkilerini azaltarak üremeyi sınırlandırmaktadır.",
+    anlatim: [
+      "Tanker’in Çokgözlüsü, Doğu Anadolu’nun serin ve rüzgârlı yüksek yaylaları ile otsu bozkır sırtlarında yaşayan endemik bir türdür. Yaklaşık 3,4 cm kanat açıklığına sahiptir; erkeklerin üst kanadı parlak gümüşi-mavi tonlardadır, alt yüzü ise açık boz-bej zeminde ince beyaz halkalı küçük benekler ve silik turuncu kenar desenleriyle ayırt edilir.",
+      "Ağrı, Erzurum, Kars, Bayburt ve Iğdır hattında 1400–1600 metre bandında kaydedilen kelebek, yazın ikinci yarısında — temmuz ile ağustos ortası arasında — uçar. Yaklaşık 80 km²’lik parçalı yaşam alanındaki varlığı, yüksek yayla çayırlarının doğal yapısının korunmasına doğrudan bağlıdır.",
+      "Biyolojik kaynakların kullanımı, hayvancılık ve çiftçilikten kaynaklanan aşırı otlatma baskısı ile madencilik faaliyetleri, tırtılların gelişimi için vazgeçilmez olan konukçu bitkileri azaltarak türün üreme başarısını ciddi biçimde sınırlandırmaktadır.",
+    ],
     ysaKm2: 80,
     yaricapKm: 5.05,
     lat: 40.59,
@@ -316,6 +360,11 @@ const turKayitlari: Omit<
       "Çoruh Vadisi boyunca 670–1400 m arasındaki sarp, sıcak ve mikro-iklimli kayalık yamaçlarda yaşar.",
     nedenTehlikede:
       "Yayılımı doğrudan dar bir nehir vadisiyle (~48 km²) örtüşür; hidroelektrik baraj projeleri kıyı yamaçlarını su altında bırakarak habitatını hızla daraltmaktadır.",
+    anlatim: [
+      "Merhaba Çokgözlüsü, Artvin ile Erzurum arasında uzanan Çoruh Vadisi’nin sarp, sıcak ve özgün mikro-iklimli kayalık yamaçlarına özgü endemik bir kelebektir. Yaklaşık 3,2 cm kanat açıklığıyla zarif yapılıdır; erkeklerin üst yüzü açık eflatun-mavi ve kenarlara doğru koyulaşan tonlarda, alt yüzü ise kum-kahve zeminde ince siyah noktalar ve arka kanatta açık beyaz bir çizgiyle belirgindir.",
+      "Vadi boyunca 670–1400 metre arasındaki güneşli yamaçlarda yaşayan tür, ergin olarak temmuz ile ağustos başı arasındaki dönemde uçar. Bilinen yaşam alanının tamamı yaklaşık 48 km²’lik dar bir nehir vadisi hattıyla örtüştüğünden, bu koridordaki her yapısal değişiklik türü doğrudan etkiler.",
+      "Başlıca tehdit enerji üretimi, özellikle de Çoruh Nehri üzerinde ardışık kurulan hidroelektrik barajlarıdır. Su seviyesinin yükselmesi, türün üreme ve beslenme alanı olarak kullandığı sıcak kıyı yamaçlarını ve vadi tabanındaki uçuş koridorlarını doğrudan su altında bırakarak habitatını hızla daraltmaktadır.",
+    ],
     ysaKm2: 48,
     yaricapKm: 3.91,
     lat: 40.31,
@@ -339,6 +388,11 @@ const turKayitlari: Omit<
       "Çoruh ve Tortum havzalarında 900–2400 m gibi geniş bir yükselti bandında, vadi yamaçları ve çiçekli çayırlıklarda uçar.",
     nedenTehlikede:
       "Yalnızca 40 km²'lik dar havza alanına sıkışmıştır; özellikle alt kotlardaki hidroelektrik barajları nehir koridorundaki göç ve üreme alanlarını parçalamaktadır.",
+    anlatim: [
+      "Artvin Çokgözlüsü, Artvin ve Erzurum çevresinde Çoruh ve Tortum nehir havzalarının vadi yamaçları ile çiçekli çayırlıklarında yaşayan parlak mavi bir endemik türdür. Yaklaşık 3,4 cm kanat açıklığına sahip erkeklerin üst yüzü canlı gök mavisi ve koyu damar uçludur; alt yüzünde ise açık gri-bej zemin üzerinde düzgün sıralanmış beyaz halkalı benekler yer alır.",
+      "900–2400 metre gibi oldukça geniş bir yükselti bandında yaşayabilmesine karşın, ergin bireyler haziran ortası ile ağustos başı arasında uçar ve toplam yaşam alanı yalnızca yaklaşık 40 km²’lik dar bir havza kuşağına sıkışmıştır.",
+      "Nehir ekosistemleri üzerinde yürütülen enerji projeleri, özellikle hidroelektrik barajları, türün geleceği açısından en büyük riski oluşturmaktadır. Özellikle alt kotlardaki baraj gölleri, vadi hattı boyunca uzanan göç ve üreme alanlarını parçalamakta ve yerel popülasyonlar arasındaki bağlantıyı kesmektedir.",
+    ],
     ysaKm2: 40,
     yaricapKm: 3.57,
     lat: 40.78,
@@ -362,6 +416,11 @@ const turKayitlari: Omit<
       "Göller Yöresi ve Batı Toroslar'da 1000–1500 m arası güneşli, kireçtaşı taşlık yamaçlar ve kuru otlaklarda bulunur.",
     nedenTehlikede:
       "Yaklaşık 20 km²'lik sınırlı yayılımında tarımsal faaliyetlerin genişlemesi ve zirai/çevresel kirlilik duyarlı yerel kolonileri baskılamaktadır.",
+    anlatim: [
+      "Carbonell Mavisi, Göller Yöresi ve Batı Toroslar’ın güneşli kireçtaşı taşlık yamaçları ile kuru otlaklarında uçan zarif bir endemik kelebektir. Yaklaşık 3,2 cm kanat açıklığına sahip erkeklerin üst yüzü parlak açık mavi ve beyaz saçaklı kenarlıdır; alt yüzü soluk gri-kahve zemin üzerinde belirgin siyah benekler ve arka kanatta beyaz bir şerit taşır.",
+      "Antalya, Denizli, Isparta ve Burdur çevresinde 1000–1500 metre yükseltiler arasında dağılan tür, ergin olarak temmuz ortası ile ağustos ortası arasında gözlenir. Yaşam alanı yaklaşık 20 km² ile sınırlıdır ve bu durum onu bölgesel arazi kullanım değişikliklerine karşı oldukça duyarlı kılar.",
+      "Sınırlı habitatı üzerindeki başlıca baskılar tarım ve su ürünleri yetiştiriciliği kaynaklı faaliyetlerin genişlemesi ile zirai ve çevresel kirliliktir. Kimyasal ilaç kalıntıları ve doğal çayırların dönüşümü, özellikle dar yamaçlara tutunan hassas kolonileri baskı altında tutmaktadır.",
+    ],
     ysaKm2: 20,
     yaricapKm: 2.52,
     lat: 37.9,
@@ -386,6 +445,11 @@ const turKayitlari: Omit<
       "Isparta'da 1500–2100 m arası yüksek dağ çayırlıkları ve rüzgâra açık kayalık sırtlarda yaşar.",
     nedenTehlikede:
       "Tek il sınırındaki 20 km²'lik dar alanında tarım, ulaşım koridorları, yapılaşma ve arazi kullanım değişiklikleri popülasyonu doğrudan kırılganlaştırmaktadır.",
+    anlatim: [
+      "Çokgözlü İfikarmon, yalnızca Isparta’nın yüksek dağ kuşağında, rüzgâra açık kayalık sırtlar ve yüksek dağ çayırlıklarında kaydedilen küçük yapılı bir endemik türdür. Yaklaşık 3,0 cm kanat açıklığına sahiptir; üst yüzü koyu kahverengi-mavi geçişli olup eşeyler arasında belirgin renk farkı gösterir, alt yüzü ise soluk boz zeminde net koyu noktalar ve turuncu kenar benekleri taşır.",
+      "1500–2100 metre bandındaki serin yüksek dağ alanlarında yaşayan kelebek, haziran sonu ile ağustos ortası arasında uçar. Bilinen yaşam alanı tek bir il sınırları içinde yaklaşık 20 km²’lik dar bir bölgeye sıkışmış durumdadır.",
+      "Tarım ve su ürünleri yetiştiriciliği, ulaşım ve hizmet koridorları, biyolojik kaynakların kullanımı, doğal sistemlerdeki değişiklikler ile konut ve kentsel yapılaşma türün küçük yaşam alanını doğrudan baskılayarak popülasyonunu kırılgan hale getirmektedir.",
+    ],
     ysaKm2: 20,
     yaricapKm: 2.52,
     lat: 37.66,
@@ -409,6 +473,11 @@ const turKayitlari: Omit<
       "Doğu Akdeniz'de ~1000 m civarındaki kireçtaşı kayalık yamaçlar, seyrek makilik açıklıkları ve kuru çayırlarda uçar.",
     nedenTehlikede:
       "Nispeten geniş (560 km²) görünse de madencilik, taş ocakları, kentsel genişleme ve tarımsal dönüşüm kayalık yaşam alanlarını parçalayarak üreme bölgelerini daraltmaktadır.",
+    anlatim: [
+      "Wiskott’un Akdeniz Melikesi, listedeki en iri endemik türlerden biridir ve yaklaşık 5,2 cm kanat açıklığıyla Mersin ile Adana’nın kireçtaşı yamaçlarında kolaylıkla fark edilir. Beyaz zemin üzerindeki kalın siyah dama desenleri, arka kanat altındaki belirgin damar yapısı ve sarı-siyah halkalı mavi-beyaz göz benekleriyle özgün bir görünüme sahiptir.",
+      "Doğu Akdeniz’de yaklaşık 1000 metre civarındaki kireçtaşı kayalık yamaçlarda, seyrek makilik açıklıkları ve kuru çayırlarda yaşar. Ergin uçuş dönemi bahar sonu ile yaz başına — mayıs sonu ile haziran sonu arasına — denk gelir.",
+      "Bilinen yaşam alanı 560 km² ile listedeki diğer türlere kıyasla daha geniş görünse de madencilik, taş ocakları, kentsel alanların yayılması ve tarımsal dönüşüm doğal kayalıkları parçalayarak türün üreme bölgelerini giderek daraltmaktadır.",
+    ],
     ysaKm2: 560,
     yaricapKm: 13.35,
     lat: 37.12,
@@ -432,6 +501,11 @@ const turKayitlari: Omit<
       "Doğu Anadolu'da 1600–2300 m arasındaki sarp, açık, taşlık ve kuru vadi yamaçlarında yaşar.",
     nedenTehlikede:
       "96 km²'lik sınırlı yüksek dağ alanlarında madencilik, tarım ve doğal kaynak kullanımı hassas otlak ve kayalık mikro-habitatlarını baskı altına almaktadır.",
+    anlatim: [
+      "Urartu Esmer Perisi, Doğu Anadolu’nun yüksek ve sarp kayalık sırtlarında yaşayan, yaklaşık 4,2 cm kanat açıklığına sahip orta-iri boylu bir endemik türdür. Kanat üstü sıcak kahverengi tonlarında olup ön kanatta koyu turuncu bir alan ve tek bir göz beneği taşır; arka kanat altı ise taşlık zeminle bütünleşen gri-kahverengi, benekli ve mermerimsi bir kamuflaj desenine sahiptir.",
+      "Erzurum, Hakkâri ve Şırnak çevresinde 1600–2300 metre arasındaki açık, taşlık ve kuru vadi yamaçlarında yaşar. Kısa dağ yazında — temmuz başı ile ağustos başı arasında — kayaların üzerinde alçaktan süzülerek dolaşır ve bilinen yaşam alanı yaklaşık 96 km²’dir.",
+      "Bu sınırlı yüksek dağ habitatlarında madencilik faaliyetleri, tarımsal baskı ve biyolojik kaynakların kullanımı, türün beslenme ve barınma için ihtiyaç duyduğu hassas otlaklar ile kayalık mikro-habitatları giderek daha fazla baskı altına almaktadır.",
+    ],
     ysaKm2: 96,
     yaricapKm: 5.53,
     lat: 37.5,

@@ -1875,12 +1875,12 @@ select:focus-visible {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 0.5px solid var(--media-border);
-  border-radius: 999px;
+  border: 1px solid var(--media-border);
+  border-radius: var(--radius-control);
   background: var(--media-glass-bg);
   color: var(--media-ink);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease),
     border-color var(--dur-fast) var(--ease),
