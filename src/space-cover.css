@@ -1,0 +1,296 @@
+@property --wing-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --wing-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --wing-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --frame-ambient-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.space-story-sticky {
+  background: var(--bg);
+  transition:
+    opacity 900ms var(--ease-slow),
+    background-color 1400ms ease-in-out,
+    --wing-primary 1400ms ease-in-out,
+    --wing-secondary 1400ms ease-in-out,
+    --wing-accent 1400ms ease-in-out,
+    --frame-ambient-color 900ms ease-in-out;
+}
+.space-two-col { position: relative; z-index: 3; }
+
+/* Sunum 1..11 arka plan blurlu kelebek videoları */
+.presentation-bg-video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease-in-out;
+}
+.presentation-bg-video-layer.is-visible {
+  opacity: 1;
+}
+.presentation-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  filter: blur(5.5px) saturate(1.16) contrast(1.06) brightness(0.86);
+  transform: scale(1.1);
+  transform-origin: center;
+  will-change: opacity;
+}
+:root[data-theme="light"] .presentation-bg-video {
+  filter: blur(6px) saturate(1.08) brightness(1.03);
+  transform: scale(1.1);
+}
+.presentation-bg-video.is-active {
+  animation: bg-video-in 1150ms ease-in-out both;
+}
+.presentation-bg-video.is-leaving {
+  animation: bg-video-out 1150ms ease-in-out both;
+}
+@keyframes bg-video-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bg-video-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.presentation-bg-video-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(26, 31, 36, 0.84) 0%, rgba(26, 31, 36, 0.54) 46%, rgba(26, 31, 36, 0.26) 100%),
+    radial-gradient(ellipse 60% 65% at 62% 50%, transparent 0%, rgba(26, 31, 36, 0.46) 100%);
+  transition: background 320ms ease;
+}
+:root[data-theme="light"] .presentation-bg-video-scrim {
+  background:
+    linear-gradient(90deg, rgba(247, 247, 242, 0.90) 0%, rgba(247, 247, 242, 0.58) 46%, rgba(247, 247, 242, 0.28) 100%),
+    radial-gradient(ellipse 60% 65% at 62% 50%, transparent 0%, rgba(247, 247, 242, 0.44) 100%);
+}
+
+/* Sağ çerçeve için YouTube Ambient Mode tarzı kanat rengi gölgesi */
+.story-right-ambient-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: min(640px, 46vw);
+  height: clamp(320px, 64svh, 590px);
+  justify-self: center;
+  align-self: center;
+  min-width: 0;
+}
+.right-ambient-canvas {
+  position: absolute;
+  inset: -12px -12px -16px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 28px);
+  z-index: 0;
+  border-radius: 26px;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: blur(20px) saturate(1.75) brightness(1.12);
+  transform: translate3d(0, 4px, 0);
+  transition: opacity 900ms ease-in-out;
+}
+:root[data-theme="light"] .right-ambient-canvas {
+  opacity: 0.5;
+  filter: blur(22px) saturate(1.5) brightness(1.04);
+}
+.is-space-cover .right-ambient-canvas {
+  opacity: 0;
+}
+.story-right-ambient-wrap .story-right-pane {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.space-cover-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background-color: #050810;
+  background-image: url("./assets/space/stars.svg"), radial-gradient(ellipse at 75% 62%, #101a2a 0%, #080e19 38%, #050810 75%);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: opacity 1800ms ease-in-out;
+}
+.is-space-cover .space-cover-sky { opacity: 1; }
+body:has(.is-space-cover) {
+  background-color: #050810;
+  background-image: url("./assets/space/stars.svg"), radial-gradient(ellipse at 75% 62%, #101a2a 0%, #080e19 38%, #050810 75%);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+body:has(.is-space-cover) .site-shell,
+.space-story-track:has(.is-space-cover),
+.space-story-sticky.is-space-cover {
+  background: transparent;
+}
+body:has(.is-space-cover) .site-header {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: #f2efe8;
+}
+body:has(.is-space-cover) .site-header .header-button {
+  color: #f2efe8;
+  border-color: rgba(242,239,232,.25);
+}
+.space-story-sticky .story-right-pane {
+  background: #070b10;
+  border-color: color-mix(in srgb, var(--frame-ambient-color, var(--wing-primary)) 45%, var(--frame-border));
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.34),
+    0 6px 22px -4px color-mix(in srgb, var(--frame-ambient-color, var(--wing-primary)) 52%, transparent);
+  transition:
+    background-color 1400ms ease-in-out,
+    border-color 900ms ease-in-out,
+    box-shadow 900ms ease-in-out;
+}
+:root[data-theme="light"] .space-story-sticky .story-right-pane {
+  box-shadow:
+    0 12px 26px rgba(20, 26, 22, 0.14),
+    0 6px 20px -4px color-mix(in srgb, var(--frame-ambient-color, var(--wing-primary)) 44%, transparent);
+}
+.space-story-sticky.is-space-cover .story-right-pane {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: 0 18px 48px transparent;
+}
+.space-story-sticky .right-stage-earth,
+.space-story-sticky .right-stage-gallery {
+  transition: opacity 2000ms ease-in-out, transform 2000ms ease-in-out;
+}
+.is-space-cover {
+  --ink: #f2efe8;
+  --text-soft: #cbd2d9;
+  --muted: #a4afbd;
+  --accent-text: #e0c57e;
+  --line: rgba(242,239,232,.15);
+  --line-strong: rgba(242,239,232,.25);
+  --surface: #151c27;
+  --surface-2: #202a37;
+  --btn-primary-bg: #d8ba6c;
+  --btn-primary-ink: #12160f;
+  color: var(--ink);
+}
+.space-earth-viewport canvas { touch-action: pan-y; cursor: grab; }
+.space-earth-viewport canvas:active { cursor: grabbing; }
+.earth-number-marker {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  color: #171918;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 4px #0007;
+}
+.earth-number-marker:focus-visible, .earth-number-marker:hover {
+  z-index: 6;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .space-cover-sky, .space-story-sticky, .space-story-sticky .story-right-pane,
+  .space-story-sticky .right-stage-earth, .space-story-sticky .right-stage-gallery {
+    transition-duration: 1800ms !important;
+  }
+  .space-story-sticky .story-text-stage { transition: opacity 1800ms ease-in-out !important; }
+}
+.solar-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1800ms ease-in-out;
+}
+.is-space-cover .solar-sky { opacity: 1; }
+.presentation-fade { position: relative; width: 100%; margin-block: auto; }
+.earth-presentation-fade { position: absolute; inset: 0; }
+.presentation-fade-out {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: presentation-leave 800ms ease-in-out both;
+}
+.presentation-fade-in { animation: presentation-enter 1350ms ease-in-out 250ms both; }
+@keyframes presentation-leave { from { opacity: 1; } to { opacity: 0; } }
+@keyframes presentation-enter { from { opacity: 0; } to { opacity: 1; } }
+.solar-sky-canvas { position: absolute; inset: 0; pointer-events: none; }
+/* R3F Canvas kendi kapsayıcısında pointer-events:auto ayarlar. */
+.solar-sky-canvas, .solar-sky-canvas * {
+  pointer-events: none !important;
+}
+.space-earth-zoom-hud { pointer-events: auto; }
+.space-earth-viewport { pointer-events: auto; }
+.space-earth-viewport .earth-telemetry-pill {
+  z-index: 8;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #efe8dd;
+  background: rgba(26, 31, 36, 0.90);
+  border: 1px solid rgba(118, 171, 174, 0.52);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+}
+.space-earth-viewport .earth-telemetry-pill:hover { background: #303841; }
+.sky-planet-hit {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: min(calc(var(--planet-size) * 1px), calc(var(--planet-size) * 100vw / 1100), calc(var(--planet-size) * (100svh - var(--header-h)) / 580));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+  touch-action: none;
+  cursor: grab;
+}
+.is-space-cover .sky-planet-hit { pointer-events: auto; }
+.sky-planet-hit:active { cursor: grabbing; }
+.sky-planet-hit:focus-visible { outline: 1px solid #d6e2f5; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .solar-sky { transition-duration: 1800ms !important; }
+  .presentation-fade-out { animation-duration: 800ms !important; }
+  .presentation-fade-in { animation-duration: 1350ms !important; }
+}

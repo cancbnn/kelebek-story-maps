@@ -1,0 +1,298 @@
+{
+  "type": "FeatureCollection",
+  "name": "kelebek-noktalar",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 1,
+        "Sira_No": 1,
+        "Turkce_Adi": "Çokgözlü Hatay Mavisi",
+        "Bilimsel_Adi": "Polyommatus bollandi",
+        "IUCN_Kodu": "CR",
+        "Tehdit_Durumu": "KRİTİK",
+        "Yasadigi_Bolge": "Hatay",
+        "Rakim_m": "1500",
+        "Ucus_donemi": "Mayıs,Haziran,Temmuz",
+        "Baslica_Tehditler": "Konutlar ve Kentsel Alanlar,Hayvancılık ve Çiftçilik,Enerji Üretimi ve Madencilik,Ulaşım ve Hizmet Koridorları,Kirlilik,Doğal Sistemlerdeki değişiklikler.",
+        "Decimal_latitude": 36.3,
+        "Decimal_longitude": 36.03,
+        "YSA_KM2": 10,
+        "Yaricap_km": 1.78
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.03000000016487,
+          36.30000000031284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 2,
+        "Sira_No": 2,
+        "Turkce_Adi": "Torul Çokgözlüsü",
+        "Bilimsel_Adi": "Aricia torulensis",
+        "IUCN_Kodu": "EN",
+        "Tehdit_Durumu": "TEHLİKEDE",
+        "Yasadigi_Bolge": "Gümüşhane,Sivas,Tokat,Yozgat",
+        "Rakim_m": "1100 - 1200",
+        "Ucus_donemi": "Temmuz Sonu - Ağustos Ortası",
+        "Baslica_Tehditler": "Madencilik",
+        "Decimal_latitude": 40.55,
+        "Decimal_longitude": 39.27,
+        "YSA_KM2": 12,
+        "Yaricap_km": 1.95
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.27000000043249,
+          40.5499999998105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 3,
+        "Sira_No": 3,
+        "Turkce_Adi": "Mezopotamya Çokgözlüsü",
+        "Bilimsel_Adi": "Polyommatus dama",
+        "IUCN_Kodu": "EN",
+        "Tehdit_Durumu": "TEHLİKEDE",
+        "Yasadigi_Bolge": "Adıyaman,Erzincan,Malatya",
+        "Rakim_m": "1100 - 1900",
+        "Ucus_donemi": "Temmuz Ortası - Ağustos Başı",
+        "Baslica_Tehditler": "Tarım ve Su Ürünleri Yetiştiriciliği,Ulaşım ve hizmet koridorları,Biyolojik kaynakların kullanımı,Doğal Sistemlerde ki Değişiklikler,Konutlar ve Kentsel Alanlar",
+        "Decimal_latitude": 37.83,
+        "Decimal_longitude": 38.7,
+        "YSA_KM2": 160,
+        "Yaricap_km": 7.14
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.700000000002795,
+          37.82999999984327
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 4,
+        "Sira_No": 4,
+        "Turkce_Adi": "Çokgözlü Teresya",
+        "Bilimsel_Adi": "Polyommatus theresiae",
+        "IUCN_Kodu": "EN",
+        "Tehdit_Durumu": "TEHLİKEDE",
+        "Yasadigi_Bolge": "Doğu Akdeniz,Adana",
+        "Rakim_m": "1200 - 1750",
+        "Ucus_donemi": "Haziran Sonu - Ağustos Ortası",
+        "Baslica_Tehditler": "Ulaşım ve hizmet koridorları,Biyolojik kaynakların kullanımı,Konutlar ve Kentsel Alanlar",
+        "Decimal_latitude": 37.82,
+        "Decimal_longitude": 35.92,
+        "YSA_KM2": 4,
+        "Yaricap_km": 1.13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.92000000005041,
+          37.820000000299025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 5,
+        "Sira_No": 5,
+        "Turkce_Adi": "Tanker’in Çokgözlüsü",
+        "Bilimsel_Adi": "Polyommatus tankeri",
+        "IUCN_Kodu": "EN",
+        "Tehdit_Durumu": "TEHLİKEDE",
+        "Yasadigi_Bolge": "Ağrı,Erzurum,Kars,Bayburt,Iğdır",
+        "Rakim_m": "1400 - 1600",
+        "Ucus_donemi": "Temmuz - Ağustos Ortası",
+        "Baslica_Tehditler": "Biyolojik Kaynakların Kullanımı,Madencilik,Hayvancılık ve Çiftçilik",
+        "Decimal_latitude": 40.59,
+        "Decimal_longitude": 40.93,
+        "YSA_KM2": 80,
+        "Yaricap_km": 5.05
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.9300000002813,
+          40.590000000320494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 6,
+        "Sira_No": 6,
+        "Turkce_Adi": "Merhaba Çokgözlü",
+        "Bilimsel_Adi": "Polyommatus merhaba",
+        "IUCN_Kodu": "EN",
+        "Tehdit_Durumu": "TEHLİKEDE",
+        "Yasadigi_Bolge": "Artvin Erzurum arası Çoruh nehri",
+        "Rakim_m": "670 - 1400",
+        "Ucus_donemi": "Temmuz - Ağustos Başı",
+        "Baslica_Tehditler": "Enerji Üretimi (Özellikle Hidroelektrik Barajları)",
+        "Decimal_latitude": 40.31,
+        "Decimal_longitude": 41.54,
+        "YSA_KM2": 48,
+        "Yaricap_km": 3.91
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.540000000425934,
+          40.310000000204546
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 7,
+        "Sira_No": 7,
+        "Turkce_Adi": "Artvin Çokgözlüsü",
+        "Bilimsel_Adi": "Polyommatus artvinensis",
+        "IUCN_Kodu": "VU",
+        "Tehdit_Durumu": "DUYARLI",
+        "Yasadigi_Bolge": "Artvin ve Erzurum,Çoruh ve Tortum Nehri",
+        "Rakim_m": "900 - 2400",
+        "Ucus_donemi": "Haziran Ortası - Ağustos Başı",
+        "Baslica_Tehditler": "Enerji Üretimi (Özellikle Hidroelektrik Barajları)",
+        "Decimal_latitude": 40.78,
+        "Decimal_longitude": 41.57,
+        "YSA_KM2": 40,
+        "Yaricap_km": 3.57
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.57000000021215,
+          40.77999999982733
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 8,
+        "Sira_No": 8,
+        "Turkce_Adi": "Carbonell Mavisi",
+        "Bilimsel_Adi": "Polyommatus lycius",
+        "IUCN_Kodu": "VU",
+        "Tehdit_Durumu": "DUYARLI",
+        "Yasadigi_Bolge": "Antalya,Denizli,Isparta,Burdur",
+        "Rakim_m": "1000 - 1500",
+        "Ucus_donemi": "Temmuz Ortası - Ağustos Ortası",
+        "Baslica_Tehditler": "Tarım ve Su Ürünleri Yetiştiriciliği,Kirlilik",
+        "Decimal_latitude": 37.9,
+        "Decimal_longitude": 30.44,
+        "YSA_KM2": 20,
+        "Yaricap_km": 2.52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.439999999575562,
+          37.900000000251296
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 9,
+        "Sira_No": 9,
+        "Turkce_Adi": "Çokgözlü İfikarmon",
+        "Bilimsel_Adi": "Polyommatus iphicarmon",
+        "IUCN_Kodu": "VU",
+        "Tehdit_Durumu": "DUYARLI",
+        "Yasadigi_Bolge": "Isparta",
+        "Rakim_m": "1500 - 2100",
+        "Ucus_donemi": "Haziran Sonu - Ağustos Ortası",
+        "Baslica_Tehditler": "Tarım ve Su Ürünleri Yetiştiriciliği,Ulaşım ve Hizmet koridorları,Biyolojik kaynakların kullanımı,Doğal Sistemlerde ki Değişiklikler,Konutlar ve Kentsel Alanlar",
+        "Decimal_latitude": 37.66,
+        "Decimal_longitude": 31.29,
+        "YSA_KM2": 20,
+        "Yaricap_km": 2.52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.289999999806597,
+          37.66000000008479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 10,
+        "Sira_No": 10,
+        "Turkce_Adi": "Wiskott'un Akdenizmelikesi",
+        "Bilimsel_Adi": "Melanargia wiskotti",
+        "IUCN_Kodu": "VU",
+        "Tehdit_Durumu": "DUYARLI",
+        "Yasadigi_Bolge": "Mersin,Adana",
+        "Rakim_m": "1000",
+        "Ucus_donemi": "Mayıs Sonu - Haziran Sonu",
+        "Baslica_Tehditler": "Madencilik,Taş Ocağı,Kentsel Alanlar,Tarım",
+        "Decimal_latitude": 37.12,
+        "Decimal_longitude": 35.27,
+        "YSA_KM2": 560,
+        "Yaricap_km": 13.35
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.270000000190805,
+          37.11999999964822
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "OBJECTID": 11,
+        "Sira_No": 11,
+        "Turkce_Adi": "Urartu Esmer Perisi",
+        "Bilimsel_Adi": "Hyponephele urartua",
+        "IUCN_Kodu": "VU",
+        "Tehdit_Durumu": "DUYARLI",
+        "Yasadigi_Bolge": "Erzurum,Hakkari,Şırnak",
+        "Rakim_m": "1600 - 2300",
+        "Ucus_donemi": "Temmuz Başı - Ağustos Başı",
+        "Baslica_Tehditler": "Madencilik,Tarım,Biyolojik Kaynakların Kullanımı",
+        "Decimal_latitude": 37.5,
+        "Decimal_longitude": 43.8,
+        "YSA_KM2": 96,
+        "Yaricap_km": 5.53
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.799999999592316,
+          37.500000000166395
+        ]
+      }
+    }
+  ]
+}

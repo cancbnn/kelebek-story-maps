@@ -1,0 +1,424 @@
+.arcgis-section .arcgis-frame {
+  display: block;
+  position: relative;
+  height: clamp(460px, 72svh, 760px);
+}
+.arcgis-section .arcgis-map-pane { width: 100%; height: 100%; border: 0; }
+.arcgis-section .arcgis-table-pane {
+  position: absolute;
+  z-index: 800;
+  top: 12px;
+  right: 12px;
+  bottom: 30px;
+  width: min(380px, calc(100% - 24px));
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(118, 171, 174, 0.38);
+  border-radius: 14px;
+  background: rgba(26, 31, 36, 0.93);
+  color: #f4f1eb;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+}
+:root[data-theme="light"] .arcgis-section .arcgis-table-pane {
+  border: 1px solid rgba(70, 136, 189, 0.36);
+  background: rgba(255, 255, 255, 0.96);
+  color: #1b2436;
+  box-shadow: 0 14px 36px rgba(48, 75, 142, 0.14);
+}
+.arcgis-table-pane .arcgis-table-toolbar {
+  background: rgba(48, 56, 65, 0.72);
+  border-bottom: 1px solid rgba(239, 232, 221, 0.14);
+  color: inherit;
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-table-toolbar {
+  background: #f0efe0;
+  border-bottom: 1px solid rgba(48, 75, 142, 0.16);
+}
+.arcgis-table-pane .arcgis-selected-banner {
+  background: transparent;
+  border-bottom: 1px solid rgba(239, 232, 221, 0.14);
+  color: inherit;
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-selected-banner {
+  border-bottom: 1px solid rgba(48, 75, 142, 0.16);
+}
+.arcgis-table-pane .arcgis-layer-tab {
+  border-color: rgba(118, 171, 174, 0.42);
+  color: #efe8dd;
+}
+.arcgis-table-pane .arcgis-layer-tab.is-active {
+  background: #76abae;
+  border-color: #76abae;
+  color: #1a1f24;
+  font-weight: 600;
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-layer-tab {
+  border-color: rgba(70, 136, 189, 0.36);
+  color: #36455e;
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-layer-tab.is-active {
+  background: #304b8e;
+  border-color: #304b8e;
+  color: #ffffff;
+}
+.arcgis-table-pane .arcgis-kv-scroll { flex: 1; min-height: 0; overflow: auto; }
+.arcgis-table-pane .arcgis-kv-table { background: transparent; color: inherit; }
+.arcgis-table-pane .arcgis-kv-table th {
+  background: #303841;
+  color: #efe8dd;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(118, 171, 174, 0.3);
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-kv-table th {
+  background: #f0efe0;
+  color: #304b8e;
+  border-bottom: 1px solid rgba(48, 75, 142, 0.18);
+}
+.arcgis-table-pane .arcgis-kv-table td {
+  background: transparent;
+  color: inherit;
+  border-bottom: 1px solid rgba(239, 232, 221, 0.1);
+}
+.arcgis-table-pane .arcgis-kv-table tbody tr:nth-child(even) td {
+  background: rgba(48, 56, 65, 0.34);
+}
+.arcgis-table-pane .arcgis-kv-table tbody tr:hover td {
+  background: rgba(118, 171, 174, 0.18);
+}
+.arcgis-table-pane .arcgis-kv-table code {
+  color: #76abae;
+  font-family: var(--font-mono);
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-kv-table td {
+  border-bottom: 1px solid rgba(48, 75, 142, 0.11);
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-kv-table tbody tr:nth-child(even) td {
+  background: rgba(240, 239, 224, 0.45);
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-kv-table tbody tr:hover td {
+  background: rgba(131, 215, 234, 0.24);
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-kv-table code {
+  color: #304b8e;
+}
+.arcgis-table-pane .attribute-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 26px;
+  cursor: pointer;
+}
+.arcgis-table-pane .attribute-close:hover {
+  color: #ff5722;
+}
+.arcgis-table-pane .arcgis-open-3d-btn {
+  margin: 10px;
+  align-self: flex-start;
+  border-color: #76abae;
+  color: #76abae;
+}
+.arcgis-table-pane .arcgis-open-3d-btn:hover {
+  background: #76abae;
+  color: #1a1f24;
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-open-3d-btn {
+  border-color: #4688bd;
+  color: #304b8e;
+}
+:root[data-theme="light"] .arcgis-table-pane .arcgis-open-3d-btn:hover {
+  background: #4688bd;
+  border-color: #4688bd;
+  color: #ffffff;
+}
+
+/* =========================================================
+   Kelebek Sergisi — Tema uyumlu (Koyu / Açık)
+   ========================================================= */
+.butterfly-showcase {
+  padding: clamp(40px, 6vw, 90px) clamp(18px, 4vw, 64px);
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.butterfly-showcase header { margin-bottom: 24px; }
+.butterfly-showcase header p {
+  margin: 0 0 6px;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.butterfly-showcase h2 { margin: 0 0 8px; font-size: clamp(30px, 4vw, 56px); letter-spacing: -.04em; color: var(--ink); }
+.butterfly-showcase header span { color: var(--text-soft); }
+.showcase-scroll { overflow-x: auto; }
+.showcase-gallery {
+  position: relative;
+  min-width: 1050px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #303841 0%, #21272e 55%, #1a1f24 100%);
+  border: 1px solid var(--frame-border);
+  box-shadow: var(--shadow-frame);
+  transition: background 320ms ease, border-color 320ms ease;
+}
+:root[data-theme="light"] .showcase-gallery {
+  background: radial-gradient(ellipse at 50% 0%, #ffffff 30%, #f0efe0 100%);
+}
+.showcase-canvas { height: clamp(230px, 22vw, 380px); }
+.showcase-stand-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: clamp(74px, 5.5vw, 112px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: clamp(9px, .72vw, 13px);
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+.showcase-stand-label:hover, .showcase-stand-label:focus-visible { color: var(--ink); text-decoration: underline; }
+.showcase-stand-label small { color: var(--muted); font-size: 9px; }
+.showcase-dialog {
+  width: min(760px, calc(100vw - 28px));
+  max-height: calc(100svh - 28px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text-soft);
+  overflow: auto;
+}
+.showcase-dialog::backdrop { background: #101815a8; backdrop-filter: blur(5px); }
+.showcase-inspector {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 20%, #303841 0%, #1a1f24 100%);
+  animation: exhibit-approach .35s ease-out;
+}
+:root[data-theme="light"] .showcase-inspector {
+  background: radial-gradient(ellipse at 50% 20%, #ffffff, #f0efe0);
+}
+@keyframes exhibit-approach {
+  from { transform: scale(.88); opacity: .4; }
+  to { transform: scale(1); opacity: 1; }
+}
+.showcase-back {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 0 14px;
+  height: 38px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  color: var(--ink);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.showcase-back:hover {
+  background: var(--surface-2);
+  border-color: var(--ink);
+}
+.showcase-inspect-canvas { height: min(53svh, 440px); min-height: 180px; }
+.showcase-inspect-caption { padding: 12px 24px 24px; }
+.showcase-inspect-caption h3, .showcase-inspect-caption p { margin: 0 0 4px; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .showcase-inspector { animation: none; }
+}
+.showcase-gallery.showcase-focus {
+  min-width: 0;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 0%, #303841 0%, #21272e 55%, #1a1f24 100%);
+  color: var(--ink);
+}
+:root[data-theme="light"] .showcase-gallery.showcase-focus {
+  background: radial-gradient(ellipse at 50% 0%, #ffffff 30%, #f0efe0 100%);
+}
+.showcase-name-row {
+  position: absolute;
+  top: 24%;
+  left: 1.875%;
+  width: 96.25%;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  align-items: start;
+  z-index: 2;
+}
+.showcase-name-row .showcase-stand-label {
+  width: 100%;
+  padding: 0 3px;
+  font-size: clamp(10px, .75vw, 14px);
+}
+.showcase-focus .showcase-back { position: absolute; top: 14px; left: 14px; z-index: 2; }
+.showcase-focus-title { position: absolute; top: 8%; left: 25%; width: 50%; text-align: center; z-index: 1; pointer-events: none; font-size: 13px; color: var(--ink); }
+.showcase-focus-title h3 { font-size: 16px; font-weight: 600; color: var(--ink); }
+.showcase-focus-title p { font-size: 12px; color: var(--accent-text); font-style: italic; }
+.showcase-focus-title h3, .showcase-focus-title p { margin: 0 0 4px; }
+.showcase-focus-canvas { height: clamp(230px, 22vw, 380px); animation: focus-appear .35s ease-out; }
+.showcase-focus-hint { position: absolute; bottom: 8px; width: 100%; margin: 0; text-align: center; font-size: 12px; color: var(--muted); pointer-events: none; }
+@keyframes focus-appear {
+  from { opacity: .35; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-focus-canvas { animation: none; }
+}
+
+/* =========================================================
+   ArcGIS StoryMaps Embed Modları (?embed=sunum|harita|3b|sergi)
+   ========================================================= */
+.embed-shell {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.embed-floating-bar {
+  position: fixed;
+  z-index: 60;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.embed-floating-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.embed-floating-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.embed-mode-sunum .space-story-sticky {
+  position: relative;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+}
+
+.embed-step-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.embed-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.embed-step-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.embed-step-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.embed-step-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 52px;
+  text-align: center;
+}
+
+.embed-mode-harita .arcgis-section {
+  height: 100svh;
+  max-width: none;
+  padding: 0;
+  border: 0;
+}
+
+.embed-mode-harita .arcgis-header {
+  display: none;
+}
+
+.embed-mode-harita .arcgis-frame {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.embed-mode-3b .explorer-section {
+  height: 100svh;
+  max-height: none;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  opacity: 1;
+  transform: none;
+}
+
+.embed-mode-3b .unified-explorer-frame {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.embed-mode-sergi .butterfly-showcase {
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 20px;
+}
+
+.embed-mode-sergi .butterfly-showcase header {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 800px) {
+  .embed-mode-sunum .story-left-pane {
+    padding-bottom: 4px;
+  }
+}

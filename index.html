@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Türkiye'nin endemik kelebekleri için etkileşimli 3B atlas ve hikâye."
+    />
+    <meta property="og:title" content="Kanat İzleri — Türkiye'nin Endemik Kelebek Atlası" />
+    <meta
+      property="og:description"
+      content="Anadolu'nun 11 endemik kelebek türü için 3B Dünya yolculuğu, ArcGIS yayılım haritası, canlı 3B yaşam alanı ve 3B kelebek sergisi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1a1f24" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Kanat İzleri — Türkiye'nin kelebek hikâyesi</title>
+    <script>
+      try {
+        const paramTheme = new URLSearchParams(window.location.search).get("theme");
+        const saved = localStorage.getItem("kanat-izleri-theme");
+        const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        const theme =
+          paramTheme === "light" || paramTheme === "dark"
+            ? paramTheme
+            : saved === "light" || saved === "dark"
+              ? saved
+              : prefersLight
+                ? "light"
+                : "dark";
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#1a1f24" : "#f7f7f2");
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

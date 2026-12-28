@@ -1,0 +1,99 @@
+{
+  "turkey": {
+    "src": "textures/earth/turkey_sat.jpg",
+    "lonMin": 24.5,
+    "lonMax": 45.5,
+    "latMin": 34.5,
+    "latMax": 43.2
+  },
+  "sites": [
+    {
+      "id": "tur-01",
+      "lonMin": 35.47,
+      "lonMax": 36.59,
+      "latMin": 35.86,
+      "latMax": 36.74,
+      "src": "textures/earth/sites/tur-01.jpg"
+    },
+    {
+      "id": "tur-02",
+      "lonMin": 38.71,
+      "lonMax": 39.83,
+      "latMin": 40.11,
+      "latMax": 40.99,
+      "src": "textures/earth/sites/tur-02.jpg"
+    },
+    {
+      "id": "tur-03",
+      "lonMin": 38.14,
+      "lonMax": 39.26,
+      "latMin": 37.39,
+      "latMax": 38.27,
+      "src": "textures/earth/sites/tur-03.jpg"
+    },
+    {
+      "id": "tur-04",
+      "lonMin": 35.36,
+      "lonMax": 36.48,
+      "latMin": 37.38,
+      "latMax": 38.26,
+      "src": "textures/earth/sites/tur-04.jpg"
+    },
+    {
+      "id": "tur-05",
+      "lonMin": 40.37,
+      "lonMax": 41.49,
+      "latMin": 40.15,
+      "latMax": 41.03,
+      "src": "textures/earth/sites/tur-05.jpg"
+    },
+    {
+      "id": "tur-06",
+      "lonMin": 40.98,
+      "lonMax": 42.1,
+      "latMin": 39.87,
+      "latMax": 40.75,
+      "src": "textures/earth/sites/tur-06.jpg"
+    },
+    {
+      "id": "tur-07",
+      "lonMin": 41.01,
+      "lonMax": 42.13,
+      "latMin": 40.34,
+      "latMax": 41.22,
+      "src": "textures/earth/sites/tur-07.jpg"
+    },
+    {
+      "id": "tur-08",
+      "lonMin": 29.88,
+      "lonMax": 31.0,
+      "latMin": 37.46,
+      "latMax": 38.34,
+      "src": "textures/earth/sites/tur-08.jpg"
+    },
+    {
+      "id": "tur-09",
+      "lonMin": 30.73,
+      "lonMax": 31.85,
+      "latMin": 37.22,
+      "latMax": 38.1,
+      "src": "textures/earth/sites/tur-09.jpg"
+    },
+    {
+      "id": "tur-10",
+      "lonMin": 34.71,
+      "lonMax": 35.83,
+      "latMin": 36.68,
+      "latMax": 37.56,
+      "src": "textures/earth/sites/tur-10.jpg"
+    },
+    {
+      "id": "tur-11",
+      "lonMin": 43.24,
+      "lonMax": 44.36,
+      "latMin": 37.06,
+      "latMax": 37.94,
+      "src": "textures/earth/sites/tur-11.jpg"
+    }
+  ]
+}

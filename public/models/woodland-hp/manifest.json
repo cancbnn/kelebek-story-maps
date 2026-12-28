@@ -1,0 +1,120 @@
+{
+  "heroTrees": [
+    {
+      "file": "fir_tree_hp.glb",
+      "url": "models/woodland-hp/fir_tree_hp.glb",
+      "source": "https://polyhaven.com/a/fir_sapling",
+      "license": "CC0-1.0",
+      "srcTris": 124743,
+      "outTris": 23717,
+      "sizeKB": 2505.1,
+      "variants": 1
+    },
+    {
+      "file": "pine_tree_hp.glb",
+      "url": "models/woodland-hp/pine_tree_hp.glb",
+      "source": "https://polyhaven.com/a/pine_sapling_small",
+      "license": "CC0-1.0",
+      "srcTris": 122235,
+      "outTris": 21717,
+      "sizeKB": 2920.7,
+      "variants": 1
+    },
+    {
+      "file": "broadleaf_tree_a_hp.glb",
+      "url": "models/woodland-hp/broadleaf_tree_a_hp.glb",
+      "source": "https://polyhaven.com/a/searsia_lucida",
+      "license": "CC0-1.0",
+      "srcTris": 56320,
+      "outTris": 21924,
+      "sizeKB": 2721.5,
+      "variants": 1
+    },
+    {
+      "file": "broadleaf_tree_b_hp.glb",
+      "url": "models/woodland-hp/broadleaf_tree_b_hp.glb",
+      "source": "https://polyhaven.com/a/searsia_burchellii",
+      "license": "CC0-1.0",
+      "srcTris": 44516,
+      "outTris": 19156,
+      "sizeKB": 2235.3,
+      "variants": 1
+    }
+  ],
+  "lodTrees": [
+    {
+      "file": "fir_tree_lod.glb",
+      "url": "models/woodland-hp/fir_tree_lod.glb",
+      "source": "https://polyhaven.com/a/fir_sapling",
+      "license": "CC0-1.0",
+      "srcTris": 124743,
+      "outTris": 6725,
+      "sizeKB": 753.3,
+      "variants": 1
+    },
+    {
+      "file": "pine_tree_lod.glb",
+      "url": "models/woodland-hp/pine_tree_lod.glb",
+      "source": "https://polyhaven.com/a/pine_sapling_small",
+      "license": "CC0-1.0",
+      "srcTris": 122235,
+      "outTris": 7142,
+      "sizeKB": 886.9,
+      "variants": 1
+    },
+    {
+      "file": "broadleaf_tree_lod.glb",
+      "url": "models/woodland-hp/broadleaf_tree_lod.glb",
+      "source": "https://polyhaven.com/a/searsia_lucida",
+      "license": "CC0-1.0",
+      "srcTris": 27701,
+      "outTris": 9348,
+      "sizeKB": 967.9,
+      "variants": 1
+    }
+  ],
+  "shrubs": [
+    {
+      "file": "shrub_02_hp.glb",
+      "url": "models/woodland-hp/shrub_02_hp.glb",
+      "source": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0",
+      "srcTris": 27254,
+      "outTris": 27254,
+      "sizeKB": 1888.7,
+      "variants": 4
+    },
+    {
+      "file": "shrub_03_hp.glb",
+      "url": "models/woodland-hp/shrub_03_hp.glb",
+      "source": "https://polyhaven.com/a/shrub_03",
+      "license": "CC0-1.0",
+      "srcTris": 8287,
+      "outTris": 8287,
+      "sizeKB": 1648.6,
+      "variants": 4
+    },
+    {
+      "file": "shrub_04_hp.glb",
+      "url": "models/woodland-hp/shrub_04_hp.glb",
+      "source": "https://polyhaven.com/a/shrub_04",
+      "license": "CC0-1.0",
+      "srcTris": 27327,
+      "outTris": 19939,
+      "sizeKB": 1666.4,
+      "variants": 1
+    }
+  ],
+  "branches": [
+    {
+      "file": "dry_branches_hp.glb",
+      "url": "models/woodland-hp/dry_branches_hp.glb",
+      "source": "https://polyhaven.com/a/dry_branches_medium_01",
+      "license": "CC0-1.0",
+      "srcTris": 16803,
+      "outTris": 16803,
+      "sizeKB": 1234.1,
+      "variants": 3
+    }
+  ]
+}
