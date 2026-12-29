@@ -47,11 +47,7 @@ const ACTIONS: ConservationAction[] = [
   },
 ];
 
-export function ConservationActionsSection({
-  onExplore3D,
-}: {
-  onExplore3D?: () => void;
-}) {
+export function ConservationActionsSection() {
   return (
     <section
       id="neler-yapilabilir"
@@ -104,18 +100,6 @@ export function ConservationActionsSection({
       <p className="conservation-motto">
         UNUTMAYALIM: HER BİR CANLI, DİĞER BİR CANLININ YAŞAMINDA ETKİ BIRAKIR.
       </p>
-
-      {onExplore3D && (
-        <div className="editorial-section-footer">
-          <button
-            type="button"
-            className="btn-primary conservation-cta"
-            onClick={onExplore3D}
-          >
-            3B yaşam alanını keşfet ↓
-          </button>
-        </div>
-      )}
     </section>
   );
 }

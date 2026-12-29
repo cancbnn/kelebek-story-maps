@@ -573,10 +573,6 @@
   color: var(--ink);
 }
 
-.conservation-cta {
-  margin-top: 4px;
-}
-
 .conservation-motto {
   margin: clamp(32px, 5vh, 52px) auto clamp(16px, 3vh, 28px);
   padding: 22px 24px;

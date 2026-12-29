@@ -200,21 +200,6 @@ export function useScrollAnimations(scopeRef: RefObject<HTMLElement | null>) {
           });
         }
 
-        const cta = root.querySelector(".conservation-cta");
-        if (cta) {
-          gsap.from(cta, {
-            opacity: 0,
-            y: 16,
-            duration: 0.55,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: cta,
-              start: "top 92%",
-              toggleActions: "play none none reverse",
-            },
-          });
-        }
-
         // 5) 3B Yaşam Alanı (#sahne-3b) — WebGL/tam ekran konumlaması için transform temizlenir
         const explorerTitle = root.querySelector("#sahne-3b .explorer-topbar h2");
         if (explorerTitle) {

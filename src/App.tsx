@@ -1691,13 +1691,7 @@ function Story({
         />
 
         {/* Koruma ve Gelecek — Neler yapılabilir? */}
-        <ConservationActionsSection
-          onExplore3D={() => {
-            document
-              .getElementById("sahne-3b")
-              ?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}
-        />
+        <ConservationActionsSection />
 
         {/* Tam Ekrana Sığan 3B Yaşam Alanı Bölümü (Sol bilgi paneli + Sağ 3B sahne) */}
         <section
