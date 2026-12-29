@@ -354,6 +354,25 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
         </p>
 
         <section className="reference-section">
+          <h2>Proje katkıları ve 3B model notu</h2>
+          <ul>
+            <li>
+              <strong>3B kelebek modelleri:</strong> 11 endemik kelebek türüne
+              ait 3B modeller <strong>Özgür Can Çoban</strong> tarafından
+              hazırlanmıştır. Bu modeller, kelebeklerin fotoğraflarından
+              örneklenerek 3B modellere dönüştürülmüştür; görsel temsil
+              amaçlıdır ve türlerin morfolojik açıdan tam gerçekliğini
+              sağlamamaktadır.
+            </li>
+            <li>
+              <strong>Harita verileri:</strong> Yayılım haritasında ve
+              mekânsal katmanlarda kullanılan tüm harita verileri{" "}
+              <strong>Sefa Dönmez</strong> tarafından hazırlanmıştır.
+            </li>
+          </ul>
+        </section>
+
+        <section className="reference-section">
           <h2>Bilimsel ve veri kaynakları</h2>
           <ul>
             <li>
@@ -605,8 +624,9 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
               poligonları ve il sınırları görünümü.
             </li>
             <li>
-              Tür kayıtları <code>kelebek_analiz.gdb</code> içindeki{" "}
-              <code>kelebek_turleri_yya1</code> (Yayılım Alanı),{" "}
+              Harita verileri <strong>Sefa Dönmez</strong> tarafından
+              hazırlanmıştır. Tür kayıtları <code>kelebek_analiz.gdb</code>{" "}
+              içindeki <code>kelebek_turleri_yya1</code> (Yayılım Alanı),{" "}
               <code>kelebek_turleri_ysa1</code> (Yaşam Alanı) ve{" "}
               <code>kelebek_turleri_nokta2</code> (Tür Noktaları) katmanları ile{" "}
               <code>kelebek_turleri_buffer2.lyrx</code> /{" "}
@@ -634,6 +654,11 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
         <section className="reference-section">
           <h2>3B habitat sahnesi ve modeller</h2>
           <ul>
+            <li>
+              3B kelebek modelleri <strong>Özgür Can Çoban</strong> tarafından
+              kelebeklerin fotoğraflarından örneklenerek dönüştürülmüştür;
+              görsel temsil amaçlıdır ve tam gerçekliği sağlamamaktadır.
+            </li>
             <li>
               <a href="https://threejs.org/" target="_blank" rel="noreferrer">
                 Three.js
