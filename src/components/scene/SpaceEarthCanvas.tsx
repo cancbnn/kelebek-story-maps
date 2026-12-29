@@ -28,10 +28,13 @@ import {
   MeshBasicMaterial,
   MeshPhongMaterial,
   Quaternion,
+  SphereGeometry,
   SRGBColorSpace,
+  TextureLoader,
   Vector2,
   Vector3,
 } from "three";
+import type { Texture } from "three";
 import { TURLER } from "@/data";
 import { RENK } from "@/theme";
 
@@ -479,7 +482,9 @@ function TurkeyBorders({
             depthWrite: false,
           });
           materialRef.current = builtMat;
-          setBorderObj(new LineSegments(builtGeo, builtMat));
+          const lines = new LineSegments(builtGeo, builtMat);
+          lines.renderOrder = 10;
+          setBorderObj(lines);
         },
       )
       .catch(() => {});
@@ -529,7 +534,9 @@ function SpeciesMarkers({
       opacity: 0.42,
       depthWrite: false,
     });
-    return new LineSegments(geo, mat);
+    const flightLines = new LineSegments(geo, mat);
+    flightLines.renderOrder = 11;
+    return flightLines;
   }, []);
 
   useEffect(
@@ -558,7 +565,7 @@ function SpeciesMarkers({
             quaternion={MARKER_ORIENTATIONS[idx]}
           >
             {/* Gerçek coğrafi buffer yayılım alanı (50 km bandında tam ölçeğinde görünür) */}
-            <mesh position={[0, 0, 0.00005]}>
+            <mesh position={[0, 0, 0.00005]} renderOrder={12}>
               <circleGeometry args={[geoR, 48]} />
               <meshBasicMaterial
                 color={color}
@@ -568,7 +575,7 @@ function SpeciesMarkers({
                 depthWrite={false}
               />
             </mesh>
-            <mesh position={[0, 0, 0.00008]}>
+            <mesh position={[0, 0, 0.00008]} renderOrder={13}>
               <ringGeometry args={[geoR * 0.91, geoR * 1.0, 48]} />
               <meshBasicMaterial
                 color={color}
@@ -585,11 +592,11 @@ function SpeciesMarkers({
                 pinScaleRefs.current[idx] = el;
               }}
             >
-              <mesh>
+              <mesh renderOrder={14}>
                 <sphereGeometry args={[isCurrent ? 0.55 : 0.42, 12, 12]} />
                 <meshBasicMaterial color={isCurrent ? "#ffffff" : color} />
               </mesh>
-              <mesh position={[0, 0, 0.02]}>
+              <mesh position={[0, 0, 0.02]} renderOrder={14}>
                 <ringGeometry
                   args={[isCurrent ? 0.68 : 0.5, isCurrent ? 0.98 : 0.72, 24]}
                 />
@@ -602,7 +609,7 @@ function SpeciesMarkers({
                 />
               </mesh>
               {isCurrent && (
-                <mesh ref={pulseRingRef} position={[0, 0, 0.04]}>
+                <mesh ref={pulseRingRef} position={[0, 0, 0.04]} renderOrder={14}>
                   <ringGeometry args={[1.05, 1.32, 32]} />
                   <meshBasicMaterial
                     color={color}
@@ -619,6 +626,257 @@ function SpeciesMarkers({
       })}
     </group>
   );
+}
+
+/* =========================================================
+   Dinamik uydu karoları (Esri World Imagery)
+   Yakınlaştırıldığında ekranda görünen her yer, kameranın
+   irtifasına uygun çözünürlükte karolarla doldurulur. Böylece
+   sabit yerel yamaların dışında kalan alanlar da net görünür.
+   ========================================================= */
+const IMAGERY_TILE_URL =
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile";
+const TILE_RADIUS = 1.00095;
+const TILE_CACHE_MAX = 320;
+const TILE_MAX_PARALLEL = 24;
+const TILE_MIN_Z = 3;
+const TILE_MAX_Z = 16;
+
+function tileLonDeg(x: number, z: number): number {
+  return (x / 2 ** z) * 360 - 180;
+}
+
+function tileLatDeg(y: number, z: number): number {
+  const n = Math.PI * (1 - (2 * y) / 2 ** z);
+  return MathUtils.radToDeg(Math.atan(Math.sinh(n)));
+}
+
+function mercatorY(latDeg: number): number {
+  const r = MathUtils.degToRad(latDeg);
+  return Math.log(Math.tan(Math.PI / 4 + r / 2));
+}
+
+/** Web Mercator karosunu küreye birebir oturtan, UV'si Mercator'a göre düzeltilmiş geometri. */
+function buildTileGeometry(z: number, x: number, y: number): SphereGeometry {
+  const lonW = tileLonDeg(x, z);
+  const lonE = tileLonDeg(x + 1, z);
+  const latN = tileLatDeg(y, z);
+  const latS = tileLatDeg(y + 1, z);
+  const seg = z <= 6 ? 16 : z <= 9 ? 10 : 6;
+  const geo = new SphereGeometry(
+    TILE_RADIUS,
+    seg,
+    seg,
+    MathUtils.degToRad(lonW + 180),
+    MathUtils.degToRad(lonE - lonW),
+    MathUtils.degToRad(90 - latN),
+    MathUtils.degToRad(latN - latS),
+  );
+  const uv = geo.attributes.uv;
+  const yN = mercatorY(latN);
+  const yS = mercatorY(latS);
+  for (let iy = 0; iy <= seg; iy++) {
+    const lat = latN - (iy / seg) * (latN - latS);
+    const v = (mercatorY(lat) - yS) / (yN - yS);
+    for (let ix = 0; ix <= seg; ix++) {
+      uv.setY(iy * (seg + 1) + ix, v);
+    }
+  }
+  uv.needsUpdate = true;
+  return geo;
+}
+
+interface ImageryTile {
+  key: string;
+  z: number;
+  mesh: Mesh;
+  material: MeshBasicMaterial;
+  texture: Texture | null;
+  lastUsed: number;
+  failed: boolean;
+}
+
+function DynamicImageryTiles({
+  earthGroupRef,
+  effectiveHRef,
+}: {
+  earthGroupRef: { current: Group | null };
+  effectiveHRef: { current: number };
+}) {
+  const groupRef = useRef<Group>(null);
+  const cacheRef = useRef(new Map<string, ImageryTile>());
+  const loaderRef = useRef<TextureLoader | null>(null);
+  const loadingRef = useRef(0);
+  const lastUpdateRef = useRef(-1);
+  const invQuatRef = useRef(new Quaternion());
+  const dirRef = useRef(new Vector3());
+  const { size } = useThree();
+
+  useEffect(() => {
+    const cache = cacheRef.current;
+    return () => {
+      cache.forEach((tile) => {
+        tile.mesh.geometry.dispose();
+        tile.material.dispose();
+        tile.texture?.dispose();
+      });
+      cache.clear();
+    };
+  }, []);
+
+  useFrame((state) => {
+    const group = groupRef.current;
+    const earth = earthGroupRef.current;
+    if (!group || !earth) return;
+
+    const h = effectiveHRef.current;
+    const fade = 1 - MathUtils.smoothstep(h, 0.45, 0.85);
+    group.visible = fade > 0.001;
+    const cache = cacheRef.current;
+    cache.forEach((tile) => {
+      tile.material.opacity = tile.texture ? fade : 0;
+    });
+    if (!group.visible) return;
+
+    const now = state.clock.elapsedTime;
+    if (now - lastUpdateRef.current < 0.12) return;
+    lastUpdateRef.current = now;
+
+    // Ekran merkezine düşen yüzey noktasının enlem/boylamı
+    invQuatRef.current.copy(earth.quaternion).invert();
+    const d = dirRef.current.set(0, 0, 1).applyQuaternion(invQuatRef.current).normalize();
+    const lat = 90 - MathUtils.radToDeg(Math.acos(MathUtils.clamp(d.y, -1, 1)));
+    let lon = MathUtils.radToDeg(Math.atan2(d.z, -d.x)) - 180;
+    lon = ((((lon + 180) % 360) + 360) % 360) - 180;
+    if (Math.abs(lat) > 84) return;
+
+    // İrtifaya göre karo yakınlaştırma seviyesi
+    const hKm = h * EARTH_RADIUS_KM;
+    const aspect = size.width / Math.max(1, size.height);
+    const halfH = hKm * Math.tan(MathUtils.degToRad(18));
+    const halfW = halfH * Math.max(1, aspect);
+    const tilesAcross = Math.max(3, (size.width * 1.25) / 256);
+    const latR = MathUtils.degToRad(lat);
+    const cosLat = MathUtils.clamp(Math.cos(latR), 0.18, 1);
+    const groundW = 40075 * cosLat;
+    const z = MathUtils.clamp(
+      Math.round(Math.log2((groundW * tilesAcross) / Math.max(0.05, 2 * halfW))),
+      TILE_MIN_Z,
+      TILE_MAX_Z,
+    );
+    const n = 2 ** z;
+    const tileKm = groundW / n;
+    const cx = Math.floor(((lon + 180) / 360) * n);
+    const cy = Math.floor(
+      ((1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2) * n,
+    );
+    const rx = Math.min(7, Math.ceil((halfW * 1.45) / tileKm) + 1);
+    const ry = Math.min(6, Math.ceil((halfH * 1.45) / tileKm) + 1);
+
+    if (!loaderRef.current) {
+      loaderRef.current = new TextureLoader();
+      loaderRef.current.setCrossOrigin("anonymous");
+    }
+    const loader = loaderRef.current;
+
+    const wanted = new Set<string>();
+    // Merkezden dışa doğru sırala: önce ekran ortası yüklensin
+    const order: Array<[number, number]> = [];
+    for (let dy = -ry; dy <= ry; dy++) {
+      for (let dx = -rx; dx <= rx; dx++) order.push([dx, dy]);
+    }
+    order.sort((a, b) => a[0] * a[0] + a[1] * a[1] - (b[0] * b[0] + b[1] * b[1]));
+
+    for (const [dx, dy] of order) {
+      const ty = cy + dy;
+      if (ty < 0 || ty >= n) continue;
+      const tx = (((cx + dx) % n) + n) % n;
+      const key = `${z}/${tx}/${ty}`;
+      wanted.add(key);
+      const existing = cache.get(key);
+      if (existing) {
+        existing.lastUsed = now;
+        continue;
+      }
+      if (loadingRef.current >= TILE_MAX_PARALLEL) continue;
+
+      const material = new MeshBasicMaterial({
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -z,
+        polygonOffsetUnits: -z,
+      });
+      const mesh = new Mesh(buildTileGeometry(z, tx, ty), material);
+      mesh.renderOrder = 3 + z * 0.05;
+      mesh.frustumCulled = false;
+      mesh.visible = false;
+      group.add(mesh);
+      const tile: ImageryTile = {
+        key,
+        z,
+        mesh,
+        material,
+        texture: null,
+        lastUsed: now,
+        failed: false,
+      };
+      cache.set(key, tile);
+      loadingRef.current += 1;
+      loader.load(
+        `${IMAGERY_TILE_URL}/${z}/${ty}/${tx}`,
+        (tex) => {
+          loadingRef.current = Math.max(0, loadingRef.current - 1);
+          if (!cache.has(key)) {
+            tex.dispose();
+            return;
+          }
+          tex.colorSpace = SRGBColorSpace;
+          tex.anisotropy = 4;
+          tile.texture = tex;
+          material.map = tex;
+          material.needsUpdate = true;
+        },
+        undefined,
+        () => {
+          loadingRef.current = Math.max(0, loadingRef.current - 1);
+          tile.failed = true;
+        },
+      );
+    }
+
+    // Görünürlük: güncel seviye + herhangi bir karo yüklenirken alt seviyeler yedek olarak kalır
+    let anyWantedLoading = false;
+    wanted.forEach((k) => {
+      const t = cache.get(k);
+      if (!t || (!t.texture && !t.failed)) anyWantedLoading = true;
+    });
+    cache.forEach((tile) => {
+      const isWanted = wanted.has(tile.key);
+      const keepParent =
+        anyWantedLoading && tile.z < z && tile.z >= z - 4 && Boolean(tile.texture);
+      if (keepParent) tile.lastUsed = now;
+      tile.mesh.visible = Boolean(tile.texture) && (isWanted || keepParent);
+    });
+
+    // Önbellek sınırı: en eski ve görünmeyen karoları bırak
+    if (cache.size > TILE_CACHE_MAX) {
+      const removable = [...cache.values()]
+        .filter((tile) => !wanted.has(tile.key) && !tile.mesh.visible)
+        .sort((a, b) => a.lastUsed - b.lastUsed);
+      for (const tile of removable) {
+        if (cache.size <= TILE_CACHE_MAX) break;
+        group.remove(tile.mesh);
+        tile.mesh.geometry.dispose();
+        tile.material.dispose();
+        tile.texture?.dispose();
+        cache.delete(tile.key);
+      }
+    }
+  });
+
+  return <group ref={groupRef} />;
 }
 
 function EarthSceneContent({
@@ -972,6 +1230,11 @@ function EarthSceneContent({
             depthWrite={false}
           />
         </mesh>
+
+        <DynamicImageryTiles
+          earthGroupRef={earthGroupRef}
+          effectiveHRef={effectiveHRef}
+        />
 
         <TurkeyBorders materialRef={borderMatRef} />
         <SpeciesMarkers

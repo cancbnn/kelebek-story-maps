@@ -17,6 +17,8 @@ import { PresentationBgVideo } from "@/components/PresentationBgVideo";
 import { RightFrameAmbientGlow } from "@/components/RightFrameAmbientGlow";
 import { ThreatsSwipeSection } from "@/components/ThreatsSwipeSection";
 import { ConservationActionsSection } from "@/components/ConservationActionsSection";
+import { useScrollAnimations } from "@/useScrollAnimations";
+import gsap from "gsap";
 import "./space-cover.css";
 
 const SolarSystemSky = lazy(() =>
@@ -27,6 +29,7 @@ import { ArcGisAttributeSection } from "@/components/ArcGisAttributeSection";
 function PresentationFade({ step, children }: { step: number; children: ReactNode }) {
   const previous = useRef({ step, children });
   const timer = useRef<number | null>(null);
+  const inRef = useRef<HTMLDivElement>(null);
   const [leaving, setLeaving] = useState<{ step: number; children: ReactNode } | null>(null);
   useLayoutEffect(() => {
     if (previous.current.step !== step) {
@@ -39,6 +42,31 @@ function PresentationFade({ step, children }: { step: number; children: ReactNod
     }
     previous.current = { step, children };
   }, [step, children]);
+  useEffect(() => {
+    const el = inRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      const targets = el.querySelectorAll(
+        ":scope > * > h1, :scope > * > h2, :scope > * > .species-latin-row, :scope > * > .cover-subtitle, :scope > * > .hero-context-note, :scope > * > .category-key, :scope > * > .species-prose > p",
+      );
+      if (targets.length > 0) {
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 16 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.055,
+            duration: 0.52,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+        );
+      }
+    }, el);
+    return () => ctx.revert();
+  }, [step]);
   useEffect(() => () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
   }, []);
@@ -46,7 +74,7 @@ function PresentationFade({ step, children }: { step: number; children: ReactNod
     {leaving && <div key={`out-${leaving.step}`} className="presentation-fade-out" inert aria-hidden="true">
       {leaving.children}
     </div>}
-    <div key={`in-${step}`} className={leaving ? "presentation-fade-in" : undefined}>{children}</div>
+    <div ref={inRef} key={`in-${step}`} className={leaving ? "presentation-fade-in" : undefined}>{children}</div>
   </div>;
 }
 
@@ -539,6 +567,15 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
               <code>earth_normal_2048.jpg</code>,{" "}
               <code>earth_specular_2048.jpg</code>,{" "}
               <code>earth_clouds_1024.png</code> (Three.js planet textures, MIT).
+              Yakınlaştırmada tüm dünya yüzeyi dinamik{" "}
+              <a
+                href="https://www.esri.com/en-us/arcgis/products/arcgis-online/overview"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Esri World Imagery
+              </a>{" "}
+              uydu karolarıyla yüklenir.
             </li>
             <li>
               <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">
@@ -726,20 +763,20 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
               ve doğal ortam kelebek klipleri).
             </li>
             <li>
-              Tehdit karşılaştırma fotoğrafları:{" "}
+              Tehdit karşılaştırma uydu görüntüleri:{" "}
               <a
-                href="https://earth.google.com/"
+                href="https://livingatlas.arcgis.com/wayback/"
                 target="_blank"
                 rel="noreferrer"
               >
-                Google Earth fotoğraf galerisi
+                Esri World Imagery Wayback
               </a>{" "}
-              (Yusufeli / Yusufeli Barajı, Mastra Madeni, Gülek Boğazı —
-              Ahmet Semen, Hasan Yüksel ve ilgili katkı sahipleri) ve Torul,
-              Gümüşhane yamacı için Dr. Zeynel Cebeci (CC BY-SA 3.0, Wikimedia
-              Commons). Koruma görselleri (Wikimedia Commons): Sinan Şahin (CC
-              BY 3.0), Yasinybayol (CC BY-SA 4.0), Dr. Zeynel Cebeci (CC BY-SA
-              3.0 / 4.0).
+              (Yusufeli Barajı ve Çoruh Vadisi: 2018-07-25 / 2026-12-17; Mastra
+              Altın Madeni, Demirkaynak / Torul: 2018-07-25 / 2026-12-17;
+              Tarsus–Çukurova Hattı, Mersin: 2014-02-20 / 2026-12-17). Koruma
+              görselleri (Wikimedia Commons): Sinan Şahin (CC BY 3.0),
+              Yasinybayol (CC BY-SA 4.0), Dr. Zeynel Cebeci (CC BY-SA 3.0 /
+              4.0).
             </li>
           </ul>
         </section>
@@ -800,7 +837,9 @@ function Story({
     null,
   );
 
+  const mainRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLElement>(null);
+  useScrollAnimations(mainRef);
   const textCardRef = useRef<HTMLDivElement>(null);
   const earthFadeRef = useRef<HTMLDivElement>(null);
   const rightPaneRef = useRef<HTMLDivElement>(null);
@@ -1279,9 +1318,10 @@ function Story({
           <AtlasMark />
           <span>Türkiye'nin Minik Kanatlarının İzleri</span>
         </a>
+        <div className="scroll-progress-bar" aria-hidden="true" />
       </header>
 
-      <main>
+      <main ref={mainRef}>
         {/* İki sütunlu uzayda 3B Dünya + sağ çerçevede fade'li galeri scrollytelling alanı */}
         <section
           ref={trackRef}
