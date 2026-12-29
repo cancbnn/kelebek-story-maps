@@ -10,48 +10,40 @@ const BASE = import.meta.env.BASE_URL;
 
 const ACTIONS: ConservationAction[] = [
   {
-    title: "Mikro-habitat ve konukçu bitki koruması",
+    title: "Kırmızı Liste ve güncel saha izleme",
     paragraphs: [
-      "Anadolu’ya özgü endemik kelebekler, geniş ormanlık alanlar yerine yalnızca belirli rakımlarda oluşan sıcak kireçtaşı yamaçlara, taşlık bozkır sırtlara ve geven, korunga ya da yerli dağ otları gibi özel konukçu bitkilere bağımlıdır. Bu bitkilerin yok olduğu bir yamaçta ergin kelebek uçabilse bile yeni kuşak tırtıllar gelişimini tamamlayamaz.",
-      "Özellikle yalnızca 4 km² yaşam alanına sahip Çokgözlü Teresya (Polyommatus theresiae) ve 10 km²’de tutunan Çokgözlü Hatay Mavisi (Polyommatus bollandi) gibi tek bir bölgede sıkışmış türlerde, küçük çaplı bir yüzey kazısı, dolgu ya da altyapı müdahalesi bile bütün koloniyi tek seferde ortadan kaldırabilir.",
-      "Çözüm; geniş yasaklar koymaktan çok bu kritik noktaları hassas mikro-koruma alanları olarak tanımlamak, çevrelerinde doğal bitki örtüsünün korunduğu tampon şeritler oluşturmak ve birbirine yakın yamaçlar arasındaki uçuş koridorlarını kesintisiz tutmaktan geçer.",
+      "Kelebekler yüzyıllar boyu doğal güzellikleri ile insanları büyülemeye devam etmektedir. Türkiye’de birçok endemik tür yukarıda bahsettiğimiz tehditlerin etkisindedir. İncelediğimiz 11 endemik türün 6’sı (A. torulensis, P. tankeri, P. merhaba, P. artvinensis, M. wiskotti, H. urartua) IUCN Küresel Kırmızı Listesi’nde hâlâ değerlendirilmemiştir. Özellikle Mezopotamya Çokgözlüsü (P. dama) bölgesel ölçekte nesli muhtemelen tükenmiş olarak gözükse de, kelebek gözlemcilerinin 2026 yılında yaptıkları yeni gözlemler ile bu türün hayata tutunmaya çalıştığı görülmüştür. Peki bizleri büyüleyen bu muhteşem canlıları nasıl koruyabiliriz?",
+    ],
+    photoSrc: `${BASE}threats/koruma-gozlem.jpg`,
+    caption: "Bolkar Mavisi (Polyommatus molleti) saha kaydı",
+    credit: "Dr. Zeynel Cebeci (CC BY-SA 4.0, Wikimedia Commons)",
+  },
+  {
+    title: "Öncelikli Kelebek Alanları ve koruma eylem planları",
+    paragraphs: [
+      "Öncelikle biyolojik kaynakların kullanımında kelebeklerin besin kaynaklarının aşırı şekilde tüketilmesi ve toplanması önlenmelidir. Bununla birlikte taş ocakları ve madencilik faaliyetleri Öncelikli Kelebek Alanları’na (ÖKeA) göre kısıtlanmalıdır. Kırmızı Listelerin en güncel hale getirilmesi ve türler için gerekli koruma eylem planlarının güncellenmesi gerekmektedir.",
     ],
     photoSrc: `${BASE}threats/koruma-habitat.jpg`,
     caption: "Artabel Dağları yüksek kır çiçeği çayırları",
     credit: "Sinan Şahin (CC BY 3.0, Wikimedia Commons)",
   },
   {
-    title: "ÇED süreçlerinde endemik tür izleme",
+    title: "ÇED süreçleri ve vadi yaşam koridorları",
     paragraphs: [
-      "Endemik kelebeklerin önemli bir bölümü yılın yalnızca üç ila altı haftalık kısa bir döneminde — çoğunlukla haziran sonu ile ağustos ortası arasında — ergin olarak uçar. Standart takvimle yılın herhangi bir ayında yapılan genel arazi incelemeleri, bu türleri sahada hiç görmeden rapor tamamlanmasına yol açabilir.",
-      "Çoruh Havzası’ndaki baraj projeleri, Torul ve Doğu Anadolu’daki maden ve taş ocağı sahaları ile Toroslar’daki otoyol genişletmeleri öncesinde her türün kendi uçuş takvimine göre planlanmış, en az iki farklı sezon boyunca tekrarlanan uzman entomoloji etütlerinin zorunlu olması büyük önem taşır.",
-      "Bağımsız bilim insanlarının doğruladığı bu gözlem raporları sayesinde güzergâh değişiklikleri, ocak sınırı daraltmaları ve üreme dönemi kısıtlamaları proje başlamadan uygulanabilir; böylece geri dönüşü olmayan habitat kayıpları önlenir.",
+      "Özellikle Çoruh ve Tortum gibi dar vadi ekosistemlerinde planlanan baraj ve HES projelerinin Çevresel Etki Değerlendirmesi (ÇED) süreçlerinde endemik kelebeklerin yaşam alanları zorunlu kriter olarak dikkate alınmalıdır. Dereleri tamamen borulara hapsedip vadi tabanını kurutan uygulamalar yerine ekolojik can suyu korunmalı; şantiye yolları ve enerji nakil hatları kelebeklerin vadi içi yaşam koridorlarını koparmayacak şekilde sınırlandırılmalıdır (Karaçetin vd., 2011).",
     ],
     photoSrc: `${BASE}threats/koruma-toros.jpg`,
     caption: "Aladağlar yüksek kuşağı ve vadi geçitleri",
     credit: "Yasinybayol (CC BY-SA 4.0, Wikimedia Commons)",
   },
   {
-    title: "Sürdürülebilir otlatma ve tarım",
+    title: "Tozlaşma ve ekolojik bütünlük",
     paragraphs: [
-      "Yüksek yaylalarda kontrolsüz ve yoğun otlatma, kelebek tırtıllarının beslendiği genç sürgünleri ve erginlerin nektar topladığı kır çiçeklerini yaz ortası gelmeden tüketir. Vadi tabanları ve eteklerde ise doğal çayırların tarım arazisine dönüştürülmesi ile geniş spektrumlu pestisit kullanımı koloniler üzerinde doğrudan yıkıcı etki yaratır.",
-      "Tarımsal kimyasallar yalnızca zararlıları değil, aynı bölgedeki yumurta ve tırtıl evrelerini de yok ederek yerel popülasyonları hızla çökertir. Rüzgârla sürüklenen ilaçlar, sürülmeyen sınır yamaçlardaki hassas kelebek topluluklarına bile ulaşabilir.",
-      "Uçuş ve larval gelişim dönemleriyle uyumlu dönüşümlü otlatma planları, tarla kenarlarında ilaçsız doğal çiçek şeritlerinin bırakılması ve doğa dostu üretim yapan yerel üreticilerin desteklenmesi; hem kırsal geçimi hem de biyolojik çeşitliliği birlikte ayakta tutar.",
+      "Kelebekler bitki çeşitliliğinin artmasında kritik rol oynarlar. Besin için nektar emmeye gittikleri çiçeklerden üzerlerine bulaşan polenleri taşıyarak diğer çiçeklerin üremesinde etkili olurlar. Kelebek türlerinin azalması demek, kuşlardan bitkilere kadar tüm besin ağının çöktüğü anlamına gelir (Ghazanfar vd., 2016). Buna dayalı olarak ekolojik sistemler bir bütün halinde ilerlemektedir. Unutmayın; ulusların güzelliklerini betimleyen şey yalnızca biz insanlar değil; hayvanlar, böcekler ve bitkilerdir.",
     ],
     photoSrc: `${BASE}threats/koruma-torul.jpg`,
     caption: "Torul dağ sırtları ve doğal yüksek otlaklar",
     credit: "Dr. Zeynel Cebeci (CC BY-SA 3.0, Wikimedia Commons)",
-  },
-  {
-    title: "Vatandaş bilimi ve açık gözlem kayıtları",
-    paragraphs: [
-      "Türkiye’nin sarp ve birbirinden uzak dağ silsilelerinde yaşayan tüm endemik kelebek kolonilerini yalnızca akademik ekiplerle her yaz düzenli olarak izlemek mümkün değildir. Doğa fotoğrafçıları, dağcılar ve amatör gözlemciler, geniş coğrafyalardan gelen güncel verilerle bu boşluğu kapatmada kritik rol üstlenir.",
-      "Tarih, rakım ve tür doğrulaması içeren fotoğraflı gözlem kayıtları; iklim değişikliğine bağlı yükselti kaymalarını, uçuş takvimindeki öne çekilmeleri ve bölgesel popülasyon düşüşlerini yıllar öncesinden fark etmeye olanak tanır.",
-      "Bununla birlikte kritik tehlike altındaki türlerde kesin koordinatların herkese açık biçimde paylaşılması yasa dışı toplama riskini artırabilir. Bu nedenle gözlemlerin kamuya bulanıklaştırılmış konumlarla sunulması, tam verilerin ise yalnızca koruma kurumları ve araştırmacılara açılması en güvenli dengedir.",
-    ],
-    photoSrc: `${BASE}threats/koruma-gozlem.jpg`,
-    caption: "Bolkar Mavisi (Polyommatus molleti) saha kaydı",
-    credit: "Dr. Zeynel Cebeci (CC BY-SA 4.0, Wikimedia Commons)",
   },
 ];
 
@@ -67,7 +59,9 @@ export function ConservationActionsSection({
       aria-labelledby="conservation-heading"
     >
       <div className="editorial-section-head">
-        <h2 id="conservation-heading">Neler yapılabilir?</h2>
+        <h2 id="conservation-heading">
+          Endemik Kelebek Türlerinin Neslinin Devamı İçin Atılması Gereken Adımlar
+        </h2>
       </div>
 
       <div className="editorial-stack">
@@ -106,6 +100,10 @@ export function ConservationActionsSection({
           </article>
         ))}
       </div>
+
+      <p className="conservation-motto">
+        UNUTMAYALIM: HER BİR CANLI, DİĞER BİR CANLININ YAŞAMINDA ETKİ BIRAKIR.
+      </p>
 
       {onExplore3D && (
         <div className="editorial-section-footer">

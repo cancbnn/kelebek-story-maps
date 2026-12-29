@@ -9,5 +9,5 @@ export const RENK: Record<Kat, string> = {
 export const KAT_AD: Record<Kat, string> = {
   VU: "Duyarlı",
   EN: "Tehlikede",
-  CR: "Çok tehlikede",
+  CR: "Kritik",
 };

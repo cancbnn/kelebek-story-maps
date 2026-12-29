@@ -218,9 +218,8 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Bilinen yayılımı yalnızca 10 km² ile sınırlıdır; kentsel büyüme, hayvancılık, madencilik, yol koridorları ve kirlilik tekil yaşam alanını doğrudan parçalamaktadır.",
     anlatim: [
-      "Çokgözlü Hatay Mavisi, dünyada yalnızca Hatay’ın yüksek kesimlerindeki güneşli ve taşlık kireçtaşı yamaçlarından bilinen, Türkiye’nin en nadir endemik kelebeklerinden biridir. Yaklaşık 3,2 cm kanat açıklığına sahip erkeklerin üst yüzü koyu parıltılı mavi-menekşe tonlarında ve ince koyu kenar bantlıdır; alt yüzde gri-kahverengi zemin üzerinde belirgin siyah-beyaz benek sıraları ile kenarlarda turuncu lekeler dikkat çeker.",
-      "1500 metre civarındaki seyrek bitki örtülü kayalık yamaçlarda yaşayan tür, ergin olarak mayıs, haziran ve temmuz ayları boyunca uçar. Bilinen yaşam alanı yalnızca 10 km² ile sınırlıdır; bu kadar dar bir alana sıkışmış olması, kelebeği yerel ölçekteki her türlü çevresel müdahaleye karşı son derece kırılgan kılar.",
-      "Konut ve kentsel alan genişlemesi, hayvancılık ve çiftçilik baskısı, enerji üretimi ile madencilik faaliyetleri, ulaşım ve hizmet koridorları, kirlilik ve doğal sistemlerdeki değişiklikler türün tekil yaşam alanını doğrudan parçalamakta ve geleceğini kritik tehlike altına sokmaktadır.",
+      "Hatay Kızıldağ yakınlarında keşfedilen (Dumont, 1998) ve güncel gözlemler ile Osmaniye Amanos Dağları'nda yoğunlaşan bu tür, yaklaşık 10 km²'lik dar bir yaşam alanına sahiptir. Kanat altı siyah benekleri ile gözükürken, asıl çarpıcı özelliği onu öne çıkaran parlak mavi kanat üstü rengidir. Mayıs, Haziran ve Temmuz aylarında uçan bu tür; genellikle yaklaşık 1500 metre rakımlı çayırlık, orman açıklığı ve su kenarlarında uçmaktadır.",
+      "Kontrolsüz çöp boşaltımı, madencilik faaliyetleri ve su kaynaklarının değiştirilmesi gibi etmenlerden dolayı bu türümüz CR (Kritik) olarak sınıflandırılmıştır (Karaçetin ve Welch, 2011).",
     ],
     ysaKm2: 10,
     yaricapKm: 1.78,
@@ -246,9 +245,8 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Toplam yayılım alanı yaklaşık 12 km²'dir; çok kısa yaz uçuş dönemi nedeniyle madencilik kaynaklı habitat tahribatı yerel kolonileri hızla yok edebilir.",
     anlatim: [
-      "Torul Çokgözlüsü, Gümüşhane, Sivas, Tokat ve Yozgat çevresindeki kuru, taşlık ve seyrek çalılıklı dağ etekleri ile vadi yamaçlarında yaşayan endemik bir türdür. Yaklaşık 3,0 cm kanat açıklığıyla küçük yapılıdır; kanat üstü koyu kahverengi ve turuncu ayçıklı kenarlara, alt yüzü ise krem-boz zemin üzerinde belirgin koyu beneklere ve arka kanatta ayırt edici beyaz bir kama izine sahiptir.",
-      "Türün ergin bireyleri 1100–1200 metre yükselti bandında yalnızca temmuz sonu ile ağustos ortası arasındaki çok kısa yaz döneminde gözlenir. Bilinen yaşam alanı yaklaşık 12 km² gibi sınırlı bir yüzeye yayıldığından, yerel popülasyonların tamamı dar ve birbirinden hassas mikro-habitatlara bağımlıdır.",
-      "Kayıtlı yaşam alanları üzerindeki başlıca baskı madencilik faaliyetleridir. Uçuş penceresinin çok kısa olması nedeniyle habitat tahribatına yol açan tek bir kazı ya da yüzey bozulması, bölgedeki kolonilerin üreme döngüsünü keserek hızla yok olmalarına neden olabilir.",
+      "Bu türümüz Aricia cinsine ait olduğu kabul edilmekle birlikte aslen Polyommatus [Aricia] torulensis olarak tanımlanmıştır (Hesselbarth ve Siepe, 1993).",
+      "Bu türün genel görünüşü olarak erkeklerde ve dişilerde kanat üstü koyu kahverengi olup kenarlarında turuncu lekeler yer alır (bazı yerel popülasyonlarda koyu mavimsi yansıma görülebilir). Kanat altında siyah beneklerden oluşan bir görünüme sahiptir. Temmuz sonu ve Ağustos ortası arasında uçan bu türümüz, genellikle 1100 ila 1200 metre rakımda sarp kayalık dağ yamaçlarında uçmaktadır. Bölgede bulunan yoğun madencilikten dolayı en son gözlemlerin 2019 yılında yapıldığı görülmüştür ve son 7 yıldır gözlemlenmemiştir. Gümüşhane Demirkaynak'taki ilk keşif vadisi altın madeni nedeniyle yok olduğundan yaşam alanı 12 km²'ye gerilemiş ve EN (Tehlikede) olarak sınıflandırılmıştır (Karaçetin ve Welch, 2011).",
     ],
     ysaKm2: 12,
     yaricapKm: 1.95,
@@ -275,9 +273,8 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Kısa uçuş penceresine sahiptir; tarımsal genişleme, yol koridorları ve kentsel baskı kopuk popülasyonların genetik bağlantısını zayıflatmaktadır.",
     anlatim: [
-      "Mezopotamya Çokgözlüsü, Doğu ve Güneydoğu Anadolu’nun açık kayalık bozkırlarını, gevenli yüksek sırtlarını ve kurak dağ yamaçlarını yurt edinmiş gösterişli bir endemiktir. Yaklaşık 3,6 cm kanat açıklığıyla orta boylu sayılır; erkeklerin üst yüzü parlak gök mavisi ve siyah kenar çizgilidir, alt yüzü ise sıcak sütlü kahverengi zeminde kalın beyaz kenarlı göz benekleri taşır.",
-      "Adıyaman, Erzincan ve Malatya hattında 1100–1900 metre yükseltiler arasında yaşayan tür, ergin olarak temmuz ortası ile ağustos başı arasındaki kısa pencerede uçar. Toplam yaşam alanı yaklaşık 160 km² olarak değerlendirilse de bu alan birbirinden kopuk dağ yamaçları halinde parçalı bir dağılım gösterir.",
-      "Tarım ve su ürünleri yetiştiriciliği kaynaklı arazi dönüşümü, ulaşım ve hizmet koridorları, biyolojik kaynakların kullanımı, doğal sistemlerdeki değişiklikler ile kentsel baskı türün yaşam alanlarını parçalayarak kopuk koloniler arasındaki genetik bağlantıyı zayıflatmaktadır.",
+      "Türkiye'ye özgü endemik bir tür olan Mezopotamya Çokgözlüsü; görünüş olarak erkeklerde parlak ve ışıltılı bir mavi renge sahip iken, dişilerde kahverengi olup kanat kenarlarında turuncu renge sahiptir. Dağılım olarak Malatya, Adıyaman ve Erzincan'da bulunurken uçuş dönemleri Temmuz ortası ve Ağustos başıdır. 1100 ila 1900 metre rakımlarda hızlı uçan bu tür; çamurluk alanlar, dağ bozkırları ve üzüm bağları arasında çeşitli bir habitata sahiptir.",
+      "Akdeniz ölçeğinde türün yok olduğu (CR*) düşünülse de, güncel gözlem kayıtlarında 160 km²'lik parçalı yaşam alanında hâlâ yaşamına tutunmaktadır. Çevrede yapılan baraj ve yol yapım faaliyetleri ile yoğun tarım ve sulama gibi etmenler tür için tehlike oluşturmakta olup Türkiye Kırmızı Listesi'nde EN (Tehlikede) olarak sınıflandırılmıştır.",
     ],
     ysaKm2: 160,
     yaricapKm: 7.14,
@@ -304,9 +301,7 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Listedeki en dar yayılım alanına (~4 km²) sahiptir; yol çalışmaları, biyolojik kaynak kullanımı ve yapılaşma tek bir küçük müdahalede ağır kayıp riski yaratır.",
     anlatim: [
-      "Çokgözlü Teresya, Doğu Toroslar’ın Adana kesimindeki taşlık açıklıklar ve çalılıklar arasındaki güneşli yamaçlardan bilinen, Türkiye’nin en dar yayılımlı endemik kelebeklerinden biridir. Yaklaşık 3,2 cm kanat açıklığına sahip erkeklerin üst yüzü metalik turkuaz-mavi parıltılıdır; alt yüzünde açık gri-kahverengi zemin üzerinde keskin siyah benekler ve arka kanatta soluk beyaz bir şerit bulunur.",
-      "1200–1750 metre yükseltiler arasında yaşayan tür, haziran sonu ile ağustos ortası arasında erginleşir. Listedeki en dar yaşam alanına — yalnızca yaklaşık 4 km²’ye — sahip olması, onu en küçük ölçekli arazi değişimlerine karşı bile savunmasız bırakmaktadır.",
-      "Ulaşım ve hizmet koridorlarının genişlemesi, biyolojik kaynakların kullanımı ve konut ile kentsel yapılaşma baskısı, bu küçük yaşam alanını doğrudan daraltmakta; tek bir müdahalede dahi popülasyonda ağır kayıp riski oluşturmaktadır.",
+      "Agrodiaetus altcinsinde yer alan bir türdür. Erkeklerin kanat üstleri canlı ve parlak mavi renktedir. Dişilerin kanatları ise kahverengimsi olup kenar kısımlarında turuncu ve mavi benekler taşıyabilir. Yaşam alanı ve yayılış alanı 4 km²'dir. Oldukça dar bir yaşam alanına sahip olan bu tür kış aylarını tırtıl olarak geçirir. Adana'nın kuzeyinde (Doğu Akdeniz), 1200 ila 1750 metre rakımda açık çam ormanlarında, kumluk alanlarda ve vadilerde bulunur. Haziran sonu ve Ağustos ortasına kadar uçarlar. Bölgede aşırı otlatma, bilinçsizce toplanma ve yerleşim alanlarının genişletilmesi gibi etmenler nedeniyle IUCN değerlendirmesinde EN (Tehlikede) olarak belirtilmiştir.",
     ],
     ysaKm2: 4,
     yaricapKm: 1.13,
@@ -333,9 +328,7 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "80 km²'lik parçalı yayılımında aşırı otlatma, hayvancılık baskısı ve madencilik faaliyetleri tırtıl konukçu bitkilerini azaltarak üremeyi sınırlandırmaktadır.",
     anlatim: [
-      "Tanker’in Çokgözlüsü, Doğu Anadolu’nun serin ve rüzgârlı yüksek yaylaları ile otsu bozkır sırtlarında yaşayan endemik bir türdür. Yaklaşık 3,4 cm kanat açıklığına sahiptir; erkeklerin üst kanadı parlak gümüşi-mavi tonlardadır, alt yüzü ise açık boz-bej zeminde ince beyaz halkalı küçük benekler ve silik turuncu kenar desenleriyle ayırt edilir.",
-      "Ağrı, Erzurum, Kars, Bayburt ve Iğdır hattında 1400–1600 metre bandında kaydedilen kelebek, yazın ikinci yarısında — temmuz ile ağustos ortası arasında — uçar. Yaklaşık 80 km²’lik parçalı yaşam alanındaki varlığı, yüksek yayla çayırlarının doğal yapısının korunmasına doğrudan bağlıdır.",
-      "Biyolojik kaynakların kullanımı, hayvancılık ve çiftçilikten kaynaklanan aşırı otlatma baskısı ile madencilik faaliyetleri, tırtılların gelişimi için vazgeçilmez olan konukçu bitkileri azaltarak türün üreme başarısını ciddi biçimde sınırlandırmaktadır.",
+      "Kışı tırtıl olarak geçiren bu tür, Temmuz ortasından Ağustos ortasına kadar uçmaktadır. Erzurum, Bayburt ve Artvin başta olmak üzere Kuzeydoğu Anadolu'da, 1500 ila 2600 metre rakımda görülmektedir. Yaşam alanı 80 km² olan bu tür, zengin alpin çayırlarda kekik çiçekleri üzerinde yere yakın ve kısa mesafeli uçan bir endemik türdür. Erkeklerde mavi kanatların dış yarısı ve damarları biraz daha fazla siyah pulla kaplıdır. Yayılış alanı boyunca türün tehlike durumunu etkileyen birçok faktör bulunmaktadır. Bunlar arasında Palandöken kış spor tesislerine yönelik inşaatlar, madencilik faaliyetleri, aşırı otlatma ve hidroelektrik santralleri yer alır. Tür, Kırmızı Liste'ye göre EN (Tehlikede) olarak listelenmiştir.",
     ],
     ysaKm2: 80,
     yaricapKm: 5.05,
@@ -361,9 +354,10 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Yayılımı doğrudan dar bir nehir vadisiyle (~48 km²) örtüşür; hidroelektrik baraj projeleri kıyı yamaçlarını su altında bırakarak habitatını hızla daraltmaktadır.",
     anlatim: [
-      "Merhaba Çokgözlüsü, Artvin ile Erzurum arasında uzanan Çoruh Vadisi’nin sarp, sıcak ve özgün mikro-iklimli kayalık yamaçlarına özgü endemik bir kelebektir. Yaklaşık 3,2 cm kanat açıklığıyla zarif yapılıdır; erkeklerin üst yüzü açık eflatun-mavi ve kenarlara doğru koyulaşan tonlarda, alt yüzü ise kum-kahve zeminde ince siyah noktalar ve arka kanatta açık beyaz bir çizgiyle belirgindir.",
-      "Vadi boyunca 670–1400 metre arasındaki güneşli yamaçlarda yaşayan tür, ergin olarak temmuz ile ağustos başı arasındaki dönemde uçar. Bilinen yaşam alanının tamamı yaklaşık 48 km²’lik dar bir nehir vadisi hattıyla örtüştüğünden, bu koridordaki her yapısal değişiklik türü doğrudan etkiler.",
-      "Başlıca tehdit enerji üretimi, özellikle de Çoruh Nehri üzerinde ardışık kurulan hidroelektrik barajlarıdır. Su seviyesinin yükselmesi, türün üreme ve beslenme alanı olarak kullandığı sıcak kıyı yamaçlarını ve vadi tabanındaki uçuş koridorlarını doğrudan su altında bırakarak habitatını hızla daraltmaktadır.",
+      "1991 yılında de Prins ve ark. tarafından tanımlanan bu tür, geçerli bir endemik tür olarak kabul edilmektedir. Ancak bazı uzmanlara göre Polyommatus cyaneus ile yakın benzerlik göstermesinden dolayı aynı tür olabileceği düşünülmektedir.",
+      "Orta büyüklükte bir kelebektir. Erkeklerin kanat üstleri canlı ve parlak mavi renktedir. Dişilerin kanatları ise kahverengidir ve kanat altlarındaki karakteristik siyah benekli desen, onu diğer benzer türlerden ayıran önemli bir özelliktir.",
+      "670 ila 1400 metre rakımlarda uçan bu tür, Çoruh Nehri ve ona bağlı akarsularda taşlık ve dik yamaçlar doğrultusunda yayılır. Genellikle yere yakın uçtukları gözlemlenmiştir.",
+      "Yaşam alanı 48 km² olan bu türün, Çoruh Nehri boyunca hedeflenen baraj ve hidroelektrik santrallerinden dolayı popülasyonlarının %50 kayba uğrayacağı öngörülmüştür. Kırmızı Liste'ye göre EN (Tehlikede) olarak belirtilmiştir.",
     ],
     ysaKm2: 48,
     yaricapKm: 3.91,
@@ -389,9 +383,9 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Yalnızca 40 km²'lik dar havza alanına sıkışmıştır; özellikle alt kotlardaki hidroelektrik barajları nehir koridorundaki göç ve üreme alanlarını parçalamaktadır.",
     anlatim: [
-      "Artvin Çokgözlüsü, Artvin ve Erzurum çevresinde Çoruh ve Tortum nehir havzalarının vadi yamaçları ile çiçekli çayırlıklarında yaşayan parlak mavi bir endemik türdür. Yaklaşık 3,4 cm kanat açıklığına sahip erkeklerin üst yüzü canlı gök mavisi ve koyu damar uçludur; alt yüzünde ise açık gri-bej zemin üzerinde düzgün sıralanmış beyaz halkalı benekler yer alır.",
-      "900–2400 metre gibi oldukça geniş bir yükselti bandında yaşayabilmesine karşın, ergin bireyler haziran ortası ile ağustos başı arasında uçar ve toplam yaşam alanı yalnızca yaklaşık 40 km²’lik dar bir havza kuşağına sıkışmıştır.",
-      "Nehir ekosistemleri üzerinde yürütülen enerji projeleri, özellikle hidroelektrik barajları, türün geleceği açısından en büyük riski oluşturmaktadır. Özellikle alt kotlardaki baraj gölleri, vadi hattı boyunca uzanan göç ve üreme alanlarını parçalamakta ve yerel popülasyonlar arasındaki bağlantıyı kesmektedir.",
+      "Küçük bir kelebek türü olan Artvin Çokgözlüsü; erkeklerde parlak mor-mavi kanat üst yüzeyine sahipken, dişilerde bu renk daha mat ve kahverengidir, ancak kanatların iç kısmında mavi bir ışıltı görülebilir. Alt kanat yüzeyi ise grimsi-beyaz bir zemin üzerinde dağınık, küçük siyah benekler ve turuncu lekeler içerir.",
+      "Artvin ve Erzurum sınırları içerisinde yer alan Çoruh ve Tortum vadileri arasında sıcak, nemli çiçekli çayırlarda 40 km²'lik yaşam alanı içerisinde bulunur. Yılda tek nesil veren bu türün 900 ila 2400 metre arasındaki yüksekliklerde, Haziran ortasından Ağustos başına kadar uçtuğu görülmüştür.",
+      "Türkiye'deki Kelebeklerin Kırmızı Kitabı'na göre VU (Duyarlı) olarak belirtilen bu türün karşılaştığı başlıca tehlikeler; Yusufeli Barajı gibi büyük barajlar ve küçük ölçekli hidroelektrik santrallerdir (HES). Bu büyük ve küçük ölçekli HES'lerin kelebeğin yaşam alanı tahribatına ve bundan dolayı popülasyonda %30 veya daha fazla bir azalmaya yol açacağı düşünülmektedir.",
     ],
     ysaKm2: 40,
     yaricapKm: 3.57,
@@ -417,9 +411,9 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Yaklaşık 20 km²'lik sınırlı yayılımında tarımsal faaliyetlerin genişlemesi ve zirai/çevresel kirlilik duyarlı yerel kolonileri baskılamaktadır.",
     anlatim: [
-      "Carbonell Mavisi, Göller Yöresi ve Batı Toroslar’ın güneşli kireçtaşı taşlık yamaçları ile kuru otlaklarında uçan zarif bir endemik kelebektir. Yaklaşık 3,2 cm kanat açıklığına sahip erkeklerin üst yüzü parlak açık mavi ve beyaz saçaklı kenarlıdır; alt yüzü soluk gri-kahve zemin üzerinde belirgin siyah benekler ve arka kanatta beyaz bir şerit taşır.",
-      "Antalya, Denizli, Isparta ve Burdur çevresinde 1000–1500 metre yükseltiler arasında dağılan tür, ergin olarak temmuz ortası ile ağustos ortası arasında gözlenir. Yaşam alanı yaklaşık 20 km² ile sınırlıdır ve bu durum onu bölgesel arazi kullanım değişikliklerine karşı oldukça duyarlı kılar.",
-      "Sınırlı habitatı üzerindeki başlıca baskılar tarım ve su ürünleri yetiştiriciliği kaynaklı faaliyetlerin genişlemesi ile zirai ve çevresel kirliliktir. Kimyasal ilaç kalıntıları ve doğal çayırların dönüşümü, özellikle dar yamaçlara tutunan hassas kolonileri baskı altında tutmaktadır.",
+      "Orta-küçük boy bir kelebek olan Carbonell Mavisi; erkeklerde parlak ve canlı bir mavi kanat üstüne sahiptir. Dişilerin ise daha mat kahverengi kanatlara ve kenar kısımlarında turuncu noktalara sahip oldukları gözlemlenmiştir.",
+      "Antalya, Isparta ve Burdur illerinin kesiştiği Toros Dağları'nın batı ve orta kısımlarında yaklaşık 1000 ila 1500 metre arasında kayalık yamaçlarda, su pınarları çevresinde ve dağ açıklıklarında yaşarlar. Temmuz ortası ile Ağustos ortasına kadar uçtukları bilinmektedir.",
+      "Yaşam alanı 20 km² olarak hesaplanan bu türün; tahıl tarlalarının genişlemesi, bölgede yoğun zirai ilaç kullanımının olması ve yapılaşmanın artması karşılaştığı başlıca tehditler arasındadır. IUCN listesine göre VU (Duyarlı) olarak sınıflandırılmıştır.",
     ],
     ysaKm2: 20,
     yaricapKm: 2.52,
@@ -446,9 +440,9 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Tek il sınırındaki 20 km²'lik dar alanında tarım, ulaşım koridorları, yapılaşma ve arazi kullanım değişiklikleri popülasyonu doğrudan kırılganlaştırmaktadır.",
     anlatim: [
-      "Çokgözlü İfikarmon, yalnızca Isparta’nın yüksek dağ kuşağında, rüzgâra açık kayalık sırtlar ve yüksek dağ çayırlıklarında kaydedilen küçük yapılı bir endemik türdür. Yaklaşık 3,0 cm kanat açıklığına sahiptir; üst yüzü koyu kahverengi-mavi geçişli olup eşeyler arasında belirgin renk farkı gösterir, alt yüzü ise soluk boz zeminde net koyu noktalar ve turuncu kenar benekleri taşır.",
-      "1500–2100 metre bandındaki serin yüksek dağ alanlarında yaşayan kelebek, haziran sonu ile ağustos ortası arasında uçar. Bilinen yaşam alanı tek bir il sınırları içinde yaklaşık 20 km²’lik dar bir bölgeye sıkışmış durumdadır.",
-      "Tarım ve su ürünleri yetiştiriciliği, ulaşım ve hizmet koridorları, biyolojik kaynakların kullanımı, doğal sistemlerdeki değişiklikler ile konut ve kentsel yapılaşma türün küçük yaşam alanını doğrudan baskılayarak popülasyonunu kırılgan hale getirmektedir.",
+      "Orta büyüklükte bir kelebek olan Çokgözlü İfikarmon; erkeklerde kanat üstleri göz alıcı bir mavi renkteyken, dişilerininki daha mat kahverengidir ve kanat kenarlarında turuncu lekelere sahiptir.",
+      "Sadece Isparta ili sınırlarındaki Dedegöl Dağları'ndaki subalpin çayırlarda uçmaktadır. Eldeki kayıtlara göre yapılan hesaplara dayalı olarak yaşam alanı 20 km² düşünülen bu tür, 1500 ila 2100 metre rakımlarda görülmekle beraber Haziran sonu ile Ağustos ortası arasında uçmaktadır.",
+      "IUCN listesine göre VU (Duyarlı) olarak belirtilmiştir. Bölgedeki ormancılık faaliyetleri ve dağ çayırlarının tarım alanlarına dönüştürülmesinden dolayı tür tehlike altındadır.",
     ],
     ysaKm2: 20,
     yaricapKm: 2.52,
@@ -474,9 +468,9 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "Nispeten geniş (560 km²) görünse de madencilik, taş ocakları, kentsel genişleme ve tarımsal dönüşüm kayalık yaşam alanlarını parçalayarak üreme bölgelerini daraltmaktadır.",
     anlatim: [
-      "Wiskott’un Akdeniz Melikesi, listedeki en iri endemik türlerden biridir ve yaklaşık 5,2 cm kanat açıklığıyla Mersin ile Adana’nın kireçtaşı yamaçlarında kolaylıkla fark edilir. Beyaz zemin üzerindeki kalın siyah dama desenleri, arka kanat altındaki belirgin damar yapısı ve sarı-siyah halkalı mavi-beyaz göz benekleriyle özgün bir görünüme sahiptir.",
-      "Doğu Akdeniz’de yaklaşık 1000 metre civarındaki kireçtaşı kayalık yamaçlarda, seyrek makilik açıklıkları ve kuru çayırlarda yaşar. Ergin uçuş dönemi bahar sonu ile yaz başına — mayıs sonu ile haziran sonu arasına — denk gelir.",
-      "Bilinen yaşam alanı 560 km² ile listedeki diğer türlere kıyasla daha geniş görünse de madencilik, taş ocakları, kentsel alanların yayılması ve tarımsal dönüşüm doğal kayalıkları parçalayarak türün üreme bölgelerini giderek daraltmaktadır.",
+      "Orta büyüklükte olan Wiskott'un Akdeniz Melikesi; kanatlarındaki karmaşık ve hassas desenleri ile gözleri büyülemektedir. Kanatlarının üzerindeki siyah-beyaz mermer desenleri onu diğer türlerden ayırmaktadır.",
+      "Mersin, Adana ve Osmaniye'nin gelişmiş kıyı bölgelerinde, Çukurova Deltası'ndan içeriye doğru 1000 metreye kadar görülen bu türün Mayıs sonu ile Haziran sonu arasında uçtuğu gözlemlenmiştir.",
+      "Yaşam alanı değerinin (her 100 km²'de 40 km² olarak yapılan ölçek düzenlemesi sonucunda) 560 km² olduğu düşünülmektedir. Türkiye'deki Kelebeklerin Kırmızı Kitabı'na göre yapılan değerlendirmede VU (Duyarlı) olarak etiketlenmiştir. Tür; kıyı kuşağında yaşaması, yoğun tarım baskısı, zirai ilaçlama, taş ocakları ve kıyı yapılaşmasından dolayı tehlike altındadır.",
     ],
     ysaKm2: 560,
     yaricapKm: 13.35,
@@ -502,9 +496,8 @@ const turKayitlari: Omit<
     nedenTehlikede:
       "96 km²'lik sınırlı yüksek dağ alanlarında madencilik, tarım ve doğal kaynak kullanımı hassas otlak ve kayalık mikro-habitatlarını baskı altına almaktadır.",
     anlatim: [
-      "Urartu Esmer Perisi, Doğu Anadolu’nun yüksek ve sarp kayalık sırtlarında yaşayan, yaklaşık 4,2 cm kanat açıklığına sahip orta-iri boylu bir endemik türdür. Kanat üstü sıcak kahverengi tonlarında olup ön kanatta koyu turuncu bir alan ve tek bir göz beneği taşır; arka kanat altı ise taşlık zeminle bütünleşen gri-kahverengi, benekli ve mermerimsi bir kamuflaj desenine sahiptir.",
-      "Erzurum, Hakkâri ve Şırnak çevresinde 1600–2300 metre arasındaki açık, taşlık ve kuru vadi yamaçlarında yaşar. Kısa dağ yazında — temmuz başı ile ağustos başı arasında — kayaların üzerinde alçaktan süzülerek dolaşır ve bilinen yaşam alanı yaklaşık 96 km²’dir.",
-      "Bu sınırlı yüksek dağ habitatlarında madencilik faaliyetleri, tarımsal baskı ve biyolojik kaynakların kullanımı, türün beslenme ve barınma için ihtiyaç duyduğu hassas otlaklar ile kayalık mikro-habitatları giderek daha fazla baskı altına almaktadır.",
+      "Orta büyüklükte ve adını Antik Urartu Krallığı'ndan alan bir kelebek olan Urartu Esmer Perisi'nin kanat üst yüzeyi koyu kahverengi veya gri tonlardadır. Ön kanadın dış kenarında genellikle belirgin bir siyah göz beneği ve onu çevreleyen açık kahverengi bir halka bulunur. Kanat alt yüzeyi ise gri-kahverengi tonlarda mermer desenli olup, bu desenler sayesinde doğada kolayca kamufle olabilir.",
+      "Devasa bir yayılış alanına (24.372 km²) sahip olsa da bu tür 96 km²'lik dar bir yaşam alanına sahiptir. Erzurum, Hakkâri ve Şırnak'ta gözlemlenmiş olup, 1600 ila 2300 metre arasında Temmuz başı ve Ağustos başına kadar uçmaktadır. 2011 ve 2026 arasındaki açık veri tabanlarında gözlem kayıtlarının olmamasından dolayı türün sessiz bir yok oluş tehlikesinde olduğuna ve izleme açığına işaret edilmektedir. Madencilik faaliyetleri, arazi baskıları ve uzun yıllardır yeni kayıt alınamaması nedeniyle Türkiye'deki Kelebeklerin Kırmızı Kitabı'na göre VU (Duyarlı) olarak etiketlenmiştir (Karaçetin ve Welch, 2011).",
     ],
     ysaKm2: 96,
     yaricapKm: 5.53,

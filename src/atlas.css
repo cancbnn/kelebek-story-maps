@@ -53,7 +53,7 @@
   align-items: center;
   gap: 10px;
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: clamp(16px, 1.35vw, 20px);
   font-weight: 500;
   letter-spacing: -0.02em;
 }
@@ -152,7 +152,7 @@
 }
 
 .story-hero-block {
-  padding-top: clamp(20px, 6vh, 64px);
+  padding-top: clamp(6px, 2vh, 22px);
 }
 
 :root[data-theme="light"] .story-species-block {
@@ -183,32 +183,32 @@
 }
 
 .story-hero-block h1 {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 6.2vw, 6.4rem);
-  line-height: 0.98;
+  font-size: clamp(2.15rem, 3.35vw, 3.4rem);
+  line-height: 1.06;
   font-weight: 500;
   letter-spacing: -0.03em;
 }
 
 .cover-subtitle {
-  margin: 0 0 14px;
-  max-width: 440px;
-  color: var(--ink);
-  font-size: clamp(18px, 1.65vw, 24px);
-  line-height: 1.35;
-  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  max-width: 560px;
+  color: var(--text-soft);
+  font-size: clamp(14.5px, 1.08vw, 16px);
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
 .hero-context-note {
-  margin: 0 0 26px;
+  margin: 0 0 18px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.55;
-  max-width: 420px;
+  color: var(--text-soft);
+  font-size: clamp(14.5px, 1.08vw, 16px);
+  line-height: 1.62;
+  max-width: 560px;
 }
 
 .cover-actions {
@@ -476,7 +476,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .story-hero-block h1 {
-    font-size: clamp(2.8rem, 9vw, 4rem);
+    font-size: clamp(1.75rem, 6.2vw, 2.4rem);
     margin-bottom: 10px;
   }
   .cover-kicker {
@@ -484,7 +484,7 @@
     margin-bottom: 8px;
   }
   .cover-subtitle {
-    font-size: 17px;
+    font-size: 14px;
     margin-bottom: 8px;
   }
   .hero-context-note {

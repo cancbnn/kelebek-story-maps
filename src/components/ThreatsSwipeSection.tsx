@@ -6,8 +6,7 @@ interface ThreatCase {
   id: string;
   title: string;
   location: string;
-  summary: string;
-  eventNote: string;
+  paragraphs: string[];
   speciesNumbers: number[];
   beforeSrc: string;
   afterSrc: string;
@@ -22,12 +21,11 @@ const BASE = import.meta.env.BASE_URL;
 const THREAT_CASES: ThreatCase[] = [
   {
     id: "coruh",
-    title: "Nehir vadilerinde su altında kalan yamaçlar",
+    title: "Baraj ve Enerji Santrallerinin Etkisi",
     location: "Yusufeli Vadisi ve Barajı, Artvin",
-    summary:
-      "Çoruh Vadisi boyunca ardışık kurulan hidroelektrik barajlar, sıcak mikro-iklimli kayalık yamaçları ve nehir kenarı uçuş koridorlarını doğrudan su altında bıraktı.",
-    eventNote:
-      "Yusufeli Barajı öncesinde (2018) Çoruh–Barhal vadisi boyunca uzanan eski ilçe ve kayalık yamaçlar, su tutma sonrasında baraj gölü altında kaldı. Merhaba Çokgözlüsü ve Artvin Çokgözlüsü’nün dar vadi habitatları bu dönüşümden doğrudan etkilenir.",
+    paragraphs: [
+      "Ülkemizin hidroelektrik santralleri (HES) için potansiyeli yüksek olsa da yapılan baraj ve santraller kelebeklerin yaşam alanlarını tahrip etmekle beraber ekolojik sistemlerin değişiminde rol oynamaktadır. Çoruh Nehri ve Tortum Nehri gibi büyük, hızlı akan akarsularda kurulan büyük ve küçük ölçekli hidroelektrik santraller ile bunlar için açılan şantiye yolları ve enerji nakil hatları, bölgede yaşayan Merhaba Çokgözlüsü ve Artvin Çokgözlüsü’nün yaşam alanlarını tahrip etmekte ve daraltmaktadır (Karaçetin vd., 2011, s. 25–26).",
+    ],
     speciesNumbers: [6, 7],
     beforeSrc: `${BASE}threats/coruh-before.jpg`,
     afterSrc: `${BASE}threats/coruh-after.jpg`,
@@ -38,13 +36,12 @@ const THREAT_CASES: ThreatCase[] = [
   },
   {
     id: "maden",
-    title: "Taşlık dağ sırtlarında yüzey kaybı",
+    title: "Madencilik Faaliyetleri ve Taş Ocaklarının Etkisi",
     location: "Torul ve Mastra Maden Sahası, Gümüşhane",
-    summary:
-      "Kısa yaz uçuş penceresine sahip endemik türlerin tek bir koloni alanı bile taş ocağı veya açık ocak madenciliğiyle geri dönüşsüz biçimde yok olabiliyor.",
-    eventNote:
-      "Torul Çokgözlüsü’nün 12 km²’lik sınırlı alanında madencilik başlıca risktir; Gümüşhane’deki doğal dağ sırtlarının Mastra maden sahası ve tesislerine dönüşümü, bölgedeki endemik türlerin konukçu bitki örtüsünü doğrudan tehdit eder.",
-    speciesNumbers: [2, 5, 10, 11],
+    paragraphs: [
+      "Madenler ve taş ocakları, yaşam alanı kaybında büyük bir etki bırakmaktadır. Tek bir maden ocağının bile bıraktığı etki, dar yayılışlı bir türün sonu anlamına gelebilir. Gümüşhane Demirkaynak’ta açılan altın madeni Torul Çokgözlüsü’nün ilk keşfedildiği tip lokalitesini tamamen yok etmiş (Karaçetin ve Welch, 2011, s. 27–28); Amanoslar’da ofiyolit kuşağındaki krom madenleri Çokgözlü Hatay Mavisi’ni (CR), Kop Dağı’ndaki madenler Tanker’in Çokgözlüsü’nü, Ceyhan’daki taş ocakları ise Wiskott’un Akdeniz Melikesi’ni sıkıştırmıştır. Buna dayalı olarak açık ocakların yaydığı yoğun toz da konakçı bitkilerin yapraklarını kaplayarak tırtılların beslenmesine engel olmaktadır.",
+    ],
+    speciesNumbers: [2, 1, 5, 10],
     beforeSrc: `${BASE}threats/maden-before.jpg`,
     afterSrc: `${BASE}threats/maden-after.jpg`,
     beforeLabel: "Doğal Gümüşhane yamacı",
@@ -54,13 +51,13 @@ const THREAT_CASES: ThreatCase[] = [
   },
   {
     id: "toros",
-    title: "Yol koridorları ve genişleyen yapılaşma",
+    title: "Tarımsal Alanlar, Biyolojik Kaynakların Aşırı Kullanımı ve Kaçakçılığın Etkisi",
     location: "Gülek Boğazı, Toroslar (Mersin–Adana)",
-    summary:
-      "Otoyol genişletmeleri, yeni bağlantı yolları ve kentsel yayılma; zaten birkaç kilometrekareye sıkışmış kelebek kolonilerini birbirinden koparıyor.",
-    eventNote:
-      "Sadece 4 km² yaşam alanına sahip Çokgözlü Teresya ile Adana–Mersin hattındaki Wiskott’un Akdeniz Melikesi ve Çokgözlü Hatay Mavisi, Gülek Boğazı gibi dar kireçtaşı geçitlerinden geçen otoyol koridorları ve yapılaşma baskısına karşı en kırılgan türlerdir.",
-    speciesNumbers: [1, 3, 4, 8, 9],
+    paragraphs: [
+      "Kelebeklerin kendini yenileme hızı yüksek olduğundan yasa dışı kelebek kaçakçılığının tek başına yaygın türler üzerinde yıkıcı etkisi olmayacağı düşünülse de, kelebeklerin besinleri için gerekli konakçı bitkilerin ticari satış amacıyla toplanmasının daha fazla etki bıraktığı bilinmektedir. Bununla birlikte Mezopotamya Çokgözlüsü gibi yaşam alanı tahribatını ağır yaşayan dar yayılışlı kelebek türlerinin, ek bir toplayıcılık baskısı ile popülasyonlarında gözle görülür düşüş yaşaması öngörülmektedir (Karaçetin ve Welch, 2011; Ambarlı ve Bursalı Karakaş, 2011).",
+      "Türkiye’de tehlike altındaki her üç kelebek türünden biri yoğun monokültür tarım veya tarım ilacı (pestisit/herbisit) kirliliği tehdidi altındadır (Carbonell Mavisi, Wiskott’un Akdeniz Melikesi) (Karaçetin vd., 2011, s. 25). Öte yandan kelebeklerin mineral ve nektar koridoru olarak kullandığı dağ yollarının doğa koruma gözetilmeden genişletilmesi (P. theresiae, P. dama, A. torulensis) mikro-habitatları bir gecede kazıyabilmektedir.",
+    ],
+    speciesNumbers: [3, 4, 8, 10, 2],
     beforeSrc: `${BASE}threats/toros-before.jpg`,
     afterSrc: `${BASE}threats/toros-after.jpg`,
     beforeLabel: "Doğal kireçtaşı geçidi",
@@ -96,8 +93,14 @@ function ThreatSwipeRow({ item }: { item: ThreatCase }) {
         <div className="editorial-copy-block">
           <h3>{item.title}</h3>
           <p className="editorial-location">{item.location}</p>
-          <p className="editorial-lead">{item.summary}</p>
-          <p className="editorial-note">{item.eventNote}</p>
+          {item.paragraphs.map((paragraph, idx) => (
+            <p
+              key={idx}
+              className={idx === 0 ? "editorial-lead" : "editorial-note"}
+            >
+              {paragraph}
+            </p>
+          ))}
 
           <div className="threat-species-row" aria-label="Etkilenen türler">
             {affectedSpecies.map((tur) => (
@@ -189,7 +192,9 @@ export function ThreatsSwipeSection() {
       aria-labelledby="threats-heading"
     >
       <div className="editorial-section-head">
-        <h2 id="threats-heading">Başlıca tehditler</h2>
+        <h2 id="threats-heading">
+          Kelebeklerin Başlıca Tehlike Altında Kaldıkları Durumlar
+        </h2>
       </div>
 
       <div className="editorial-stack">

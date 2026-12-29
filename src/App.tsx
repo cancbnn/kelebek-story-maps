@@ -314,7 +314,7 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
           }}
         >
           <AtlasMark />
-          <span>Kanat İzleri</span>
+          <span>Türkiye'nin Minik Kanatlarının İzleri</span>
         </a>
         <span className="reference-header-title">Kaynakça</span>
       </header>
@@ -324,6 +324,207 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
           3B uzay Dünya dokuları, etkileşimli harita altlıkları, yüksek detaylı
           3B habitat sahnesi, tür fotoğrafları ve açık kaynak yazılımlar.
         </p>
+
+        <section className="reference-section">
+          <h2>Bilimsel ve veri kaynakları</h2>
+          <ul>
+            <li>
+              AdaMerOs Kelebek Türkiye. (2026).{" "}
+              <em>Türkiye kelebekleri gözlem ve tür bilgi veri tabanı.</em>{" "}
+              <a href="http://www.adamerkelebek.org" target="_blank" rel="noreferrer">
+                http://www.adamerkelebek.org
+              </a>
+            </li>
+            <li>
+              Akpınar, A., Kömürcü, M. İ., Kankal, M., &amp; Filiz, M. H. (2009).
+              Çoruh Havzası’ndaki küçük hidroelektrik santrallerin durumu.{" "}
+              <em>V. Yenilenebilir Enerji Kaynakları Sempozyumu Bildiriler Kitabı</em>{" "}
+              içinde (ss. 249–254). TMMOB Elektrik Mühendisleri Odası.
+            </li>
+            <li>
+              Ambarlı, D., &amp; Bursalı Karakaş, Ö. (2011).{" "}
+              <em>Kelebek kaçakçılığı ile mücadele kılavuzu.</em> Doğa Koruma
+              Merkezi.
+            </li>
+            <li>
+              Baytaş, A. (2008).{" "}
+              <em>Türkiye’nin kelebekleri doğa rehberi.</em> NTV Yayınları.
+            </li>
+            <li>
+              Carbonell, F. (1996). Contribution à la connaissance du genre{" "}
+              <em>Agrodiaetus</em> Hübner (1822): <em>A. lycius</em> n. sp. en
+              Turquie méridionale (Lepidoptera: Lycaenidae).{" "}
+              <em>Linneana Belgica</em>, 15(7), 281–285.
+            </li>
+            <li>
+              Carbonell, F. (1997). Contribution à la connaissance du genre{" "}
+              <em>Agrodiaetus</em> Hübner (1822): <em>A. actis artvinensis</em>{" "}
+              nouvelle sous-espèce en Turquie orientale (Lepidoptera:
+              Lycaenidae). <em>Linneana Belgica</em>, 16(4), 139–142.
+            </li>
+            <li>
+              de Prins, W., van der Poorten, D., Borie, J.-P., van Oorschot, H.,
+              Riemis, A., &amp; Coenen, F. (1991). Rhopalocera of Turkey. 7. On a
+              new species of <em>Polyommatus</em> Latreille, 1804 subgenus{" "}
+              <em>Agrodiaetus</em> Hübner, [1822] from north-eastern Turkey
+              (Lepidoptera: Lycaenidae). <em>Phegea</em>, 19(4), 141–148.
+            </li>
+            <li>
+              Doğa Koruma Merkezi [DKM] &amp; Doğa Koruma ve Milli Parklar Genel
+              Müdürlüğü [DKMPGM]. (2026).{" "}
+              <em>Türkiye canlıları kırmızı listesi – Hızlı değerlendirme veri seti.</em>{" "}
+              Doğa Koruma Merkezi.{" "}
+              <a href="https://www.dkm.org.tr" target="_blank" rel="noreferrer">
+                https://www.dkm.org.tr
+              </a>
+            </li>
+            <li>
+              Dumont, D. (1998). Une nouvelle espèce de Lycaenidae du sud de la
+              Turquie: <em>Polyommatus bollandi</em> n. sp. (Lepidoptera:
+              Lycaenidae). <em>Linneana Belgica</em>, 16(8), 335–338.
+            </li>
+            <li>
+              Eckweiler, W., &amp; Rose, K. (1993). Zwei neue Lycaeniden aus der
+              Südwesttürkei (Lepidoptera: Lycaenidae).{" "}
+              <em>Nachrichten des Entomologischen Vereins Apollo</em>, 13(3a),
+              355–364.
+            </li>
+            <li>
+              Eken, G., Bozdoğan, M., İsfendiyaroğlu, S., Kılıç, D. T., &amp;
+              Lise, Y. (Ed.). (2006).{" "}
+              <em>Türkiye’nin önemli doğa alanları</em> (Cilt 1–2). Doğa Derneği.
+            </li>
+            <li>
+              Esri. (2026). <em>World Imagery Wayback</em> [Uydu görüntüsü
+              arşivi]. ArcGIS Living Atlas of the World.{" "}
+              <a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noreferrer">
+                https://livingatlas.arcgis.com/wayback/
+              </a>
+            </li>
+            <li>
+              GBIF.org. (2026).{" "}
+              <em>
+                GBIF occurrence download (2011–2026 Türkiye endemik kelebek
+                gözlem kayıtları; İndirme No: 0018571-261214114630708)
+              </em>{" "}
+              [Veri seti]. Global Biodiversity Information Facility.{" "}
+              <a href="https://www.gbif.org" target="_blank" rel="noreferrer">
+                https://www.gbif.org
+              </a>
+            </li>
+            <li>
+              Ghazanfar, M., Malik, M. F., Hussain, M., Iqbal, R., &amp; Younas,
+              M. (2016). Butterflies and their contribution in ecosystem: A
+              review. <em>Journal of Entomology and Zoology Studies</em>, 4(2),
+              115–118.
+            </li>
+            <li>
+              Hesselbarth, G., &amp; Siepe, W. (1993).{" "}
+              <em>Polyommatus (Aricia) torulensis</em> – eine bisher nicht
+              bekannte Lycaenide aus Anatolien (Lepidoptera: Lycaenidae).{" "}
+              <em>Phegea</em>, 21(2), 47–53.
+            </li>
+            <li>
+              Hesselbarth, G., van Oorschot, H., &amp; Wagener, S. (1995).{" "}
+              <em>
+                Die Tagfalter der Türkei unter Berücksichtigung der angrenzenden
+                Länder
+              </em>{" "}
+              (Cilt 1–3). Selbstverlag Sigbert Wagener.
+            </li>
+            <li>
+              iNaturalist. (2026).{" "}
+              <em>
+                iNaturalist Research Grade observations: Aricia torulensis ve
+                Polyommatus artvinensis Türkiye kayıtları (Dışa aktarım No:
+                836811, 836813)
+              </em>{" "}
+              [Veri seti].{" "}
+              <a href="https://www.inaturalist.org" target="_blank" rel="noreferrer">
+                https://www.inaturalist.org
+              </a>
+            </li>
+            <li>
+              IUCN. (2026).{" "}
+              <em>The IUCN Red List of Threatened Species (Version 2026-1).</em>{" "}
+              International Union for Conservation of Nature.{" "}
+              <a href="https://www.iucnredlist.org" target="_blank" rel="noreferrer">
+                https://www.iucnredlist.org
+              </a>
+            </li>
+            <li>
+              Karaçetin, E., &amp; Welch, H. J. (2011).{" "}
+              <em>Türkiye’deki kelebeklerin kırmızı kitabı.</em> Doğa Koruma
+              Merkezi.
+            </li>
+            <li>
+              Karaçetin, E., Welch, H. J., Turak, A., Balkız, Ö., &amp; Welch, G.
+              (2011). <em>Türkiye’deki kelebeklerin koruma stratejisi.</em> Doğa
+              Koruma Merkezi.
+            </li>
+            <li>
+              Muluk, Ç. B., Turak, A., Yılmaz, D., Zeydanlı, U., &amp; Bilgin, C.
+              C. (2009).{" "}
+              <em>Hidroelektrik santral etkileri uzman raporu: Barhal Vadisi.</em>{" "}
+              TEMA Vakfı &amp; Doğa Koruma Merkezi.
+            </li>
+            <li>
+              Nazari, V., ten Hagen, W., &amp; Bozano, G. C. (2010). Molecular
+              systematics and phylogeny of the ‘Marbled Whites’ (Lepidoptera:
+              Nymphalidae, Satyrinae, <em>Melanargia</em> Meigen) with support
+              for a new endemic species from Turkey.{" "}
+              <em>Systematic Entomology</em>, 35(1), 136–154.
+            </li>
+            <li>
+              Numa, C., van Swaay, C., Wynhoff, I., Wiemers, M., Barrios, V.,
+              Allen, D., Sayer, C., López Munguira, M., Balletto, E., Benyamini,
+              D., Beshkov, S., Bonelli, S., Caruana, R., Dapporto, L., Franeta,
+              F., Garcia-Pereira, P., Karaçetin, E., Katbeh-Bader, A., Maes, D.,
+              … Warren, M. (2016).{" "}
+              <em>The status and distribution of Mediterranean butterflies.</em>{" "}
+              IUCN Centre for Mediterranean Cooperation.
+            </li>
+            <li>
+              Olivier, A., Puplesiene, J., van der Poorten, D., De Prins, W.,
+              &amp; Wiemers, M. (1999a). Revision of some taxa of the{" "}
+              <em>Polyommatus (Agrodiaetus) transcaspicus</em> group with
+              description of a new species from Central Anatolia (Lepidoptera:
+              Lycaenidae). <em>Phegea</em>, 27(1), 1–24.
+            </li>
+            <li>
+              Olivier, A., van der Poorten, D., Puplesiene, J., &amp; De Prins,
+              W. (1999b). On the identity of{" "}
+              <em>Polyommatus (Agrodiaetus) dama</em>, with lectotype designation
+              and redescription of its karyotype (Lepidoptera: Lycaenidae).{" "}
+              <em>Nota Lepidopterologica</em>, 22(3), 197–211.
+            </li>
+            <li>
+              Schurian, K. G., van Oorschot, H., &amp; van den Brink, H. (1992).{" "}
+              <em>Polyommatus (Agrodiaetus) poseidon</em> (H.-S., [1851]) and{" "}
+              <em>Polyommatus (Agrodiaetus) theresiae</em> sp. nov. from Turkey
+              (Lepidoptera: Lycaenidae).{" "}
+              <em>Nachrichten des Entomologischen Vereins Apollo</em>, 12(4),
+              217–232.
+            </li>
+            <li>
+              TRAKEL. (2026).{" "}
+              <em>
+                Türkiye’nin Anonim Kelebekleri (TRAKEL) ulusal gözlem ve tür
+                veri tabanı.
+              </em>{" "}
+              <a href="https://www.trakel.org" target="_blank" rel="noreferrer">
+                https://www.trakel.org
+              </a>
+            </li>
+            <li>
+              Türkiye Yaban Hayatı. (2026).{" "}
+              <em>Türkiye yaban hayatı ve kelebek türleri dijital arşivi.</em>{" "}
+              <a href="https://www.turkiyeyabanhayati.org" target="_blank" rel="noreferrer">
+                https://www.turkiyeyabanhayati.org
+              </a>
+            </li>
+          </ul>
+        </section>
 
         <section className="reference-section">
           <h2>3B Yerküre ve konum verisi</h2>
@@ -1076,7 +1277,7 @@ function Story({
           }}
         >
           <AtlasMark />
-          <span>Kanat İzleri</span>
+          <span>Türkiye'nin Minik Kanatlarının İzleri</span>
         </a>
       </header>
 
@@ -1156,15 +1357,22 @@ function Story({
                   <PresentationFade step={activeStop}>
                   {activeStop === 0 || !activeTur ? (
                     <div className="story-hero-block">
-                      <h1>Kanat İzleri</h1>
+                      <h1>Türkiye'nin Minik Kanatlarının İzleri</h1>
                       <p className="cover-subtitle">
-                        Anadolu’ya özgü 11 kelebek türünün izini sürün.
-                        Yayılım alanlarını keşfedin, yaşam alanlarına 3B
-                        olarak yaklaşın.
+                        Türkiye, zengin coğrafyası ve çeşitli iklimlerin
+                        görülmesiyle beraber Avrupa'da en fazla kelebek türüne
+                        ev sahipliği yapmaktadır. Toplam yaklaşık 380 türe ev
+                        sahipliği yapan Türkiye'de, bu türlerin yaklaşık
+                        45–50'si Anadolu'ya özgü endemik türlerdir (Karaçetin ve
+                        Welch, 2011). Bu endemik türler arasında IUCN ölçütleri
+                        ile nesli tehlike altında olduğu belgelenmiş 11 türe
+                        çalışmamızda yer vermekteyiz.
                       </p>
                       <p className="hero-context-note">
-                        Dar yayılım alanları olan endemik kelebekler,
-                        çevresel değişimlere karşı özellikle hassastır.
+                        Kelebekler farklı familyalara mensuptur. Çeşitli
+                        renkleri bir arada bulunduran kelebekler, insan gözünü
+                        büyülemekle beraber biyoçeşitlilik açısından önemli
+                        rollere sahiptir. Gelin beraber bu 11 türü inceleyelim.
                       </p>
                       <div
                         className="category-key"
@@ -1819,15 +2027,22 @@ function EmbedView({
                   <PresentationFade step={activeStop}>
                     {activeStop === 0 || !activeTur ? (
                       <div className="story-hero-block">
-                        <h1>Kanat İzleri</h1>
+                        <h1>Türkiye'nin Minik Kanatlarının İzleri</h1>
                         <p className="cover-subtitle">
-                          Anadolu’ya özgü 11 kelebek türünün izini sürün.
-                          Yayılım alanlarını keşfedin, yaşam alanlarına 3B
-                          olarak yaklaşın.
+                          Türkiye, zengin coğrafyası ve çeşitli iklimlerin
+                          görülmesiyle beraber Avrupa'da en fazla kelebek türüne
+                          ev sahipliği yapmaktadır. Toplam yaklaşık 380 türe ev
+                          sahipliği yapan Türkiye'de, bu türlerin yaklaşık
+                          45–50'si Anadolu'ya özgü endemik türlerdir (Karaçetin
+                          ve Welch, 2011). Bu endemik türler arasında IUCN
+                          ölçütleri ile nesli tehlike altında olduğu belgelenmiş
+                          11 türe çalışmamızda yer vermekteyiz.
                         </p>
                         <p className="hero-context-note">
-                          Dar yayılım alanları olan endemik kelebekler,
-                          çevresel değişimlere karşı özellikle hassastır.
+                          Kelebekler farklı familyalara mensuptur. Çeşitli
+                          renkleri bir arada bulunduran kelebekler, insan gözünü
+                          büyülemekle beraber biyoçeşitlilik açısından önemli
+                          rollere sahiptir. Gelin beraber bu 11 türü inceleyelim.
                         </p>
                         <div
                           className="category-key"
