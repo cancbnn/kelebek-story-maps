@@ -763,7 +763,23 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
               ve doğal ortam kelebek klipleri).
             </li>
             <li>
-              Tehdit karşılaştırma uydu görüntüleri:{" "}
+              Tehdit karşılaştırma uydu görüntüleri ve tarım fotoğrafı:{" "}
+              <a
+                href="https://earth.google.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Google Earth Geçmiş Görüntüler
+              </a>{" "}
+              (Yusufeli Barajı ve Çoruh Vadisi: 29.10.2013 / 10.11.2025),{" "}
+              <a
+                href="https://earthexplorer.usgs.gov/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                USGS Landsat 5 TM
+              </a>{" "}
+              (<code>LT05_L2SP_173032_20060811_02_T1</code>, 11.08.2006) ve{" "}
               <a
                 href="https://livingatlas.arcgis.com/wayback/"
                 target="_blank"
@@ -771,12 +787,11 @@ function ReferencePage({ onBack }: { onBack: () => void }) {
               >
                 Esri World Imagery Wayback
               </a>{" "}
-              (Yusufeli Barajı ve Çoruh Vadisi: 2018-07-25 / 2026-12-17; Mastra
-              Altın Madeni, Demirkaynak / Torul: 2018-07-25 / 2026-12-17;
-              Tarsus–Çukurova Hattı, Mersin: 2014-02-20 / 2026-12-17). Koruma
-              görselleri (Wikimedia Commons): Sinan Şahin (CC BY 3.0),
-              Yasinybayol (CC BY-SA 4.0), Dr. Zeynel Cebeci (CC BY-SA 3.0 /
-              4.0).
+              (Mastra Altın Madeni, Demirkaynak / Torul: 17.12.2026);
+              Ceyhan–Çukurova tarım alanları fotoğrafı için Zeynel Cebeci (CC
+              BY-SA 4.0, Wikimedia Commons). Koruma görselleri (Wikimedia
+              Commons): Sinan Şahin (CC BY 3.0), Yasinybayol (CC BY-SA 4.0), Dr.
+              Zeynel Cebeci (CC BY-SA 3.0 / 4.0).
             </li>
           </ul>
         </section>

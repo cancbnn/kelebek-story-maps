@@ -65,9 +65,11 @@ export function useScrollAnimations(scopeRef: RefObject<HTMLElement | null>) {
                 },
               });
             }
-            const swipeStage = row.querySelector(".swipe-stage");
-            if (swipeStage) {
-              gsap.from(swipeStage, {
+            const mediaStage = row.querySelector(
+              ".swipe-stage, .conservation-photo-frame",
+            );
+            if (mediaStage) {
+              gsap.from(mediaStage, {
                 opacity: 0,
                 y: 28,
                 scale: 0.965,

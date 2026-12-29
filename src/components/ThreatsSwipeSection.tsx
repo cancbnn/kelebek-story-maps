@@ -2,12 +2,16 @@ import { useMemo, useRef, useState } from "react";
 import { TURLER } from "@/data";
 import { RENK } from "@/theme";
 
-interface ThreatCase {
+interface ThreatCaseBase {
   id: string;
   title: string;
   location: string;
   paragraphs: string[];
   speciesNumbers: number[];
+}
+
+interface ThreatSwipeCase extends ThreatCaseBase {
+  mode: "swipe";
   beforeSrc: string;
   afterSrc: string;
   beforeLabel: string;
@@ -16,11 +20,21 @@ interface ThreatCase {
   afterCredit: string;
 }
 
+interface ThreatPhotoCase extends ThreatCaseBase {
+  mode: "photo";
+  photoSrc: string;
+  caption: string;
+  credit: string;
+}
+
+type ThreatCase = ThreatSwipeCase | ThreatPhotoCase;
+
 const BASE = import.meta.env.BASE_URL;
 
 const THREAT_CASES: ThreatCase[] = [
   {
     id: "coruh",
+    mode: "swipe",
     title: "Baraj ve Enerji Santrallerinin Etkisi",
     location: "Yusufeli Barajı ve Çoruh Vadisi, Artvin (40.82° K, 41.64° D)",
     paragraphs: [
@@ -29,13 +43,14 @@ const THREAT_CASES: ThreatCase[] = [
     speciesNumbers: [6, 7],
     beforeSrc: `${BASE}threats/coruh-before.jpg`,
     afterSrc: `${BASE}threats/coruh-after.jpg`,
-    beforeLabel: "2018 · Uydu (Önce)",
-    afterLabel: "2026 · Uydu (Sonra)",
-    beforeCredit: "Esri World Imagery Wayback (2018-07-25)",
-    afterCredit: "Esri World Imagery Wayback (2026-12-17)",
+    beforeLabel: "29 Eki 2013 · Baraj öncesi",
+    afterLabel: "10 Kas 2025 · Baraj gölü sonrası",
+    beforeCredit: "Google Earth (29.10.2013)",
+    afterCredit: "Google Earth (10.11.2025)",
   },
   {
     id: "maden",
+    mode: "swipe",
     title: "Madencilik Faaliyetleri ve Taş Ocaklarının Etkisi",
     location: "Mastra Altın Madeni, Demirkaynak / Torul, Gümüşhane (40.50° K, 39.39° D)",
     paragraphs: [
@@ -44,26 +59,24 @@ const THREAT_CASES: ThreatCase[] = [
     speciesNumbers: [2, 1, 5, 10],
     beforeSrc: `${BASE}threats/maden-before.jpg`,
     afterSrc: `${BASE}threats/maden-after.jpg`,
-    beforeLabel: "2018 · Uydu (Önce)",
-    afterLabel: "2026 · Uydu (Sonra)",
-    beforeCredit: "Esri World Imagery Wayback (2018-07-25)",
-    afterCredit: "Esri World Imagery Wayback (2026-12-17)",
+    beforeLabel: "11 Ağu 2006 · Maden öncesi (USGS)",
+    afterLabel: "17 Ara 2026 · Maden sonrası",
+    beforeCredit: "USGS Landsat 5 TM (11.08.2006)",
+    afterCredit: "Esri World Imagery Wayback (17.12.2026)",
   },
   {
     id: "toros",
+    mode: "photo",
     title: "Tarımsal Alanlar, Biyolojik Kaynakların Aşırı Kullanımı ve Kaçakçılığın Etkisi",
-    location: "Tarsus–Çukurova Hattı, Mersin (36.93° K, 34.91° D)",
+    location: "Ceyhan–Çukurova Tarım Alanları, Adana",
     paragraphs: [
       "Kelebeklerin kendini yenileme hızı yüksek olduğundan yasa dışı kelebek kaçakçılığının tek başına yaygın türler üzerinde yıkıcı etkisi olmayacağı düşünülse de, kelebeklerin besinleri için gerekli konakçı bitkilerin ticari satış amacıyla toplanmasının daha fazla etki bıraktığı bilinmektedir. Bununla birlikte Mezopotamya Çokgözlüsü gibi yaşam alanı tahribatını ağır yaşayan dar yayılışlı kelebek türlerinin, ek bir toplayıcılık baskısı ile popülasyonlarında gözle görülür düşüş yaşaması öngörülmektedir (Karaçetin ve Welch, 2011; Ambarlı ve Bursalı Karakaş, 2011).",
       "Türkiye’de tehlike altındaki her üç kelebek türünden biri yoğun monokültür tarım veya tarım ilacı (pestisit/herbisit) kirliliği tehdidi altındadır (Carbonell Mavisi, Wiskott’un Akdeniz Melikesi) (Karaçetin vd., 2011, s. 25). Öte yandan kelebeklerin mineral ve nektar koridoru olarak kullandığı dağ yollarının doğa koruma gözetilmeden genişletilmesi (P. theresiae, P. dama, A. torulensis) mikro-habitatları bir gecede kazıyabilmektedir.",
     ],
     speciesNumbers: [3, 4, 8, 10, 2],
-    beforeSrc: `${BASE}threats/toros-before.jpg`,
-    afterSrc: `${BASE}threats/toros-after.jpg`,
-    beforeLabel: "2014 · Uydu (Önce)",
-    afterLabel: "2026 · Uydu (Sonra)",
-    beforeCredit: "Esri World Imagery Wayback (2014-02-20)",
-    afterCredit: "Esri World Imagery Wayback (2026-12-17)",
+    photoSrc: `${BASE}threats/tarim-cukurova.jpg`,
+    caption: "Ceyhan–Hakkıbeyli hattında sürülmüş tarım parselleri ve arka planda Toroslar",
+    credit: "Zeynel Cebeci (CC BY-SA 4.0, Wikimedia Commons)",
   },
 ];
 
@@ -114,71 +127,86 @@ function ThreatSwipeRow({ item }: { item: ThreatCase }) {
       </div>
 
       <div className="editorial-right-pane">
-        <div
-          ref={stageRef}
-          className="swipe-stage"
-          onPointerDown={(e) => {
-            draggingRef.current = true;
-            e.currentTarget.setPointerCapture(e.pointerId);
-            updateFromClientX(e.clientX);
-          }}
-          onPointerMove={(e) => {
-            if (!draggingRef.current) return;
-            updateFromClientX(e.clientX);
-          }}
-          onPointerUp={() => {
-            draggingRef.current = false;
-          }}
-          onPointerCancel={() => {
-            draggingRef.current = false;
-          }}
-        >
-          <img
-            src={item.afterSrc}
-            alt={`${item.title} — ${item.afterLabel}`}
-            className="swipe-img swipe-after-img"
-            loading="lazy"
-            draggable={false}
-          />
+        {item.mode === "swipe" ? (
           <div
-            className="swipe-before-layer"
-            style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+            ref={stageRef}
+            className="swipe-stage"
+            onPointerDown={(e) => {
+              draggingRef.current = true;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              updateFromClientX(e.clientX);
+            }}
+            onPointerMove={(e) => {
+              if (!draggingRef.current) return;
+              updateFromClientX(e.clientX);
+            }}
+            onPointerUp={() => {
+              draggingRef.current = false;
+            }}
+            onPointerCancel={() => {
+              draggingRef.current = false;
+            }}
           >
             <img
-              src={item.beforeSrc}
-              alt={`${item.title} — ${item.beforeLabel}`}
-              className="swipe-img"
+              src={item.afterSrc}
+              alt={`${item.title} — ${item.afterLabel}`}
+              className="swipe-img swipe-after-img"
               loading="lazy"
               draggable={false}
             />
+            <div
+              className="swipe-before-layer"
+              style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+            >
+              <img
+                src={item.beforeSrc}
+                alt={`${item.title} — ${item.beforeLabel}`}
+                className="swipe-img"
+                loading="lazy"
+                draggable={false}
+              />
+            </div>
+
+            <div
+              className="swipe-divider"
+              style={{ left: `${pos}%` }}
+              aria-hidden="true"
+            >
+              <span className="swipe-handle">‹ ›</span>
+            </div>
+
+            <span className="swipe-badge is-left">{item.beforeLabel}</span>
+            <span className="swipe-badge is-right">{item.afterLabel}</span>
+
+            <input
+              type="range"
+              min={4}
+              max={96}
+              value={Math.round(pos)}
+              aria-label={`${item.title}: önce ve sonra görseli karşılaştır`}
+              className="swipe-range-input"
+              onChange={(e) => setPos(Number(e.target.value))}
+            />
+
+            <div className="swipe-credit-bar">
+              <span>{item.beforeCredit}</span>
+              <span>{item.afterCredit}</span>
+            </div>
           </div>
-
-          <div
-            className="swipe-divider"
-            style={{ left: `${pos}%` }}
-            aria-hidden="true"
-          >
-            <span className="swipe-handle">‹ ›</span>
+        ) : (
+          <div className="conservation-photo-frame">
+            <img
+              src={item.photoSrc}
+              alt={item.caption}
+              className="conservation-photo-img"
+              loading="lazy"
+            />
+            <div className="conservation-photo-caption">
+              <strong>{item.caption}</strong>
+              <small>{item.credit}</small>
+            </div>
           </div>
-
-          <span className="swipe-badge is-left">{item.beforeLabel}</span>
-          <span className="swipe-badge is-right">{item.afterLabel}</span>
-
-          <input
-            type="range"
-            min={4}
-            max={96}
-            value={Math.round(pos)}
-            aria-label={`${item.title}: önce ve sonra görseli karşılaştır`}
-            className="swipe-range-input"
-            onChange={(e) => setPos(Number(e.target.value))}
-          />
-
-          <div className="swipe-credit-bar">
-            <span>{item.beforeCredit}</span>
-            <span>{item.afterCredit}</span>
-          </div>
-        </div>
+        )}
       </div>
     </article>
   );

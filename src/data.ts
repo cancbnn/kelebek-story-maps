@@ -239,14 +239,14 @@ const turKayitlari: Omit<
     ozet:
       "Kuzeydoğu Anadolu'nun taşlık yamaçlarında yaz ortasında kısa bir uçuş penceresine sahip endemik tür. Kayıtlı popülasyonları özellikle madencilik faaliyetlerinin doğrudan etkisi altında.",
     fiziksel:
-      "Küçük yapılı (~3,0 cm); kanat üstü koyu kahverengi ve kenarları turuncu ayçıklı, alt yüz krem-boz zeminde belirgin koyu benekler ve arka kanatta beyaz kama izi taşır.",
+      "Küçük yapılı (~3,0 cm); erkeklerde kanat üstü parlak gök mavisi, dişilerde koyu kahverengi ve kenarları turuncu lekeli; alt yüz siyah beneklidir.",
     yasamAlani:
       "1100–1200 m bandındaki kuru, taşlık ve seyrek çalılıklı dağ etekleri ile vadi yamaçlarında uçar.",
     nedenTehlikede:
       "Toplam yayılım alanı yaklaşık 12 km²'dir; çok kısa yaz uçuş dönemi nedeniyle madencilik kaynaklı habitat tahribatı yerel kolonileri hızla yok edebilir.",
     anlatim: [
       "Bu türümüz Aricia cinsine ait olduğu kabul edilmekle birlikte aslen Polyommatus [Aricia] torulensis olarak tanımlanmıştır (Hesselbarth ve Siepe, 1993).",
-      "Bu türün genel görünüşü olarak erkeklerde ve dişilerde kanat üstü koyu kahverengi olup kenarlarında turuncu lekeler yer alır (bazı yerel popülasyonlarda koyu mavimsi yansıma görülebilir). Kanat altında siyah beneklerden oluşan bir görünüme sahiptir. Temmuz sonu ve Ağustos ortası arasında uçan bu türümüz, genellikle 1100 ila 1200 metre rakımda sarp kayalık dağ yamaçlarında uçmaktadır. Bölgede bulunan yoğun madencilikten dolayı en son gözlemlerin 2019 yılında yapıldığı görülmüştür ve son 7 yıldır gözlemlenmemiştir. Gümüşhane Demirkaynak'taki ilk keşif vadisi altın madeni nedeniyle yok olduğundan yaşam alanı 12 km²'ye gerilemiş ve EN (Tehlikede) olarak sınıflandırılmıştır (Karaçetin ve Welch, 2011).",
+      "Bu türün genel görünüşü olarak erkeklerde parlak gök mavisi iken, dişilerde kanat üstü koyu kahverengi olup kenarlarında turuncu lekeler yer alır (bazı yerel popülasyonlarda koyu mavimsi yansıma görülebilir). Kanat altında siyah beneklerden oluşan bir görünüme sahiptir. Temmuz sonu ve Ağustos ortası arasında uçan bu türümüz, genellikle 1100 ila 1200 metre rakımda sarp kayalık dağ yamaçlarında uçmaktadır. Bölgede bulunan yoğun madencilikten dolayı en son gözlemlerin 2019 yılında yapıldığı görülmüştür ve son 7 yıldır gözlemlenmemiştir. Gümüşhane Demirkaynak'taki ilk keşif vadisi altın madeni nedeniyle yok olduğundan yaşam alanı 12 km²'ye gerilemiş ve EN (Tehlikede) olarak sınıflandırılmıştır (Karaçetin ve Welch, 2011).",
     ],
     ysaKm2: 12,
     yaricapKm: 1.95,

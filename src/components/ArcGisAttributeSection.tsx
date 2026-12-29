@@ -277,6 +277,7 @@ export function ArcGisAttributeSection({
 }: ArcGisAttributeSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const tileGroupRef = useRef<L.LayerGroup | null>(null);
   const graticuleRef = useRef<L.LayerGroup | null>(null);
   const provinceLayerRef = useRef<L.GeoJSON | null>(null);
@@ -342,6 +343,34 @@ export function ArcGisAttributeSection({
         setLoadError("ArcGIS katman verileri yüklenemedi.");
       });
 
+    const onContainerPointerDown = () => {
+      map.scrollWheelZoom.enable();
+    };
+    const onContainerMouseLeave = () => {
+      map.scrollWheelZoom.disable();
+    };
+    const onDocumentPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target && !frameRef.current?.contains(target)) {
+        map.scrollWheelZoom.disable();
+      }
+    };
+    el.addEventListener("pointerdown", onContainerPointerDown);
+    el.addEventListener("mouseleave", onContainerMouseLeave);
+    document.addEventListener("pointerdown", onDocumentPointerDown);
+
+    // Haritanın boş alanına tıklayınca Türkiye geneline geri küçül ve tekerlek zoom'u etkinleştir
+    map.on("click", () => {
+      map.scrollWheelZoom.enable();
+      setFocusedView(false);
+      setPanelOpen(false);
+      map.flyToBounds(TURKEY_BOUNDS, {
+        padding: [20, 20],
+        animate: true,
+        duration: 0.7,
+      });
+    });
+
     const resizeObserver =
       typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(() => {
@@ -352,6 +381,9 @@ export function ArcGisAttributeSection({
 
     return () => {
       cancelled = true;
+      el.removeEventListener("pointerdown", onContainerPointerDown);
+      el.removeEventListener("mouseleave", onContainerMouseLeave);
+      document.removeEventListener("pointerdown", onDocumentPointerDown);
       resizeObserver?.disconnect();
       tileGroupRef.current = null;
       graticuleRef.current = null;
@@ -472,11 +504,28 @@ export function ArcGisAttributeSection({
           sticky: true,
         });
       }
-      circle.on("click", () => {
+      circle.on("click", (e) => {
+        L.DomEvent.stopPropagation(e);
+        map.scrollWheelZoom.enable();
         if (sira >= 1 && sira <= TURLER.length) {
           onSelectRef.current(sira - 1);
           setLayerTab("yya");
           setPanelOpen(true);
+          setFocusedView(true);
+          const dLat = yyaKm / 111.32;
+          const dLon =
+            yyaKm / (111.32 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)));
+          const bounds = L.latLngBounds(
+            [lat - dLat, lon - dLon],
+            [lat + dLat, lon + dLon],
+          );
+          if (bounds.isValid()) {
+            map.flyToBounds(bounds.pad(0.65), {
+              maxZoom: 11,
+              animate: true,
+              duration: 0.7,
+            });
+          }
         }
       });
       circle.addTo(group);
@@ -529,11 +578,28 @@ export function ArcGisAttributeSection({
           sticky: true,
         });
       }
-      circle.on("click", () => {
+      circle.on("click", (e) => {
+        L.DomEvent.stopPropagation(e);
+        map.scrollWheelZoom.enable();
         if (sira >= 1 && sira <= TURLER.length) {
           onSelectRef.current(sira - 1);
           setLayerTab("ysa");
           setPanelOpen(true);
+          setFocusedView(true);
+          const dLat = ysaKm / 111.32;
+          const dLon =
+            ysaKm / (111.32 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)));
+          const bounds = L.latLngBounds(
+            [lat - dLat, lon - dLon],
+            [lat + dLat, lon + dLon],
+          );
+          if (bounds.isValid()) {
+            map.flyToBounds(bounds.pad(0.65), {
+              maxZoom: 12,
+              animate: true,
+              duration: 0.7,
+            });
+          }
         }
       });
       circle.addTo(group);
@@ -579,11 +645,32 @@ export function ArcGisAttributeSection({
           offset: [0, -8],
         });
       }
-      marker.on("click", () => {
+      marker.on("click", (e) => {
+        L.DomEvent.stopPropagation(e);
+        const map = mapRef.current;
+        map?.scrollWheelZoom.enable();
         if (sira >= 1 && sira <= TURLER.length) {
           onSelectRef.current(sira - 1);
           setLayerTab("nokta");
           setPanelOpen(true);
+          setFocusedView(true);
+          const radiusKm = Number(props.Yaricap_km ?? props.YYA_buffer ?? 3);
+          if (map && radiusKm > 0) {
+            const dLat = radiusKm / 111.32;
+            const dLon =
+              radiusKm / (111.32 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)));
+            const bounds = L.latLngBounds(
+              [lat - dLat, lon - dLon],
+              [lat + dLat, lon + dLon],
+            );
+            if (bounds.isValid()) {
+              map.flyToBounds(bounds.pad(0.65), {
+                maxZoom: 12,
+                animate: true,
+                duration: 0.7,
+              });
+            }
+          }
         }
       });
     }
@@ -666,7 +753,7 @@ export function ArcGisAttributeSection({
         <h2 id="arcgis-heading">Yayılım Haritası</h2>
       </div>
 
-      <div className="arcgis-frame">
+      <div className="arcgis-frame" ref={frameRef}>
         <div
           className={`arcgis-map-pane${baseLayer === "arcgis" && theme === "dark" ? " is-arcgis-dark" : ""}${baseLayer === "atlas" && theme === "dark" ? " is-atlas-dark" : ""}${theme === "light" ? " is-light" : ""}`}
         >
